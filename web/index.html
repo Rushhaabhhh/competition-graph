@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Competition Graph</title>
+  <meta name="description" content="Look up business competitors and talent peers in the company catalog.">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Competition Graph</div>
+  </header>
+  <main class="container">
+    <section class="search-panel" aria-labelledby="page-title">
+      <h1 id="page-title">Company lookup</h1>
+      <p>Find direct competitors and companies that may hire from the same talent pool.</p>
+      <form id="search-form">
+        <label for="company">Company name</label>
+        <div class="search-row">
+          <input id="company" name="company" type="search" placeholder="Enter a company name" maxlength="200" required>
+          <button class="primary" type="submit">Search</button>
+        </div>
+      </form>
+      <div class="examples" id="examples">
+        <span>Try</span>
+        <button type="button" data-company="ShakShuka Media">ShakShuka Media</button>
+        <button type="button" data-company="LeadIT Digital Marketing">LeadIT Digital Marketing</button>
+        <button type="button" data-company="Unniss">Unniss</button>
+        <button type="button" data-company="iDotcommers Digital LLP">iDotcommers Digital LLP</button>
+      </div>
+    </section>
+
+    <p id="notice" aria-live="polite" hidden></p>
+    <div id="choices" class="examples" hidden></div>
+
+    <section id="results" aria-labelledby="result-heading" hidden>
+      <div class="result-heading">
+        <h2 id="result-heading"></h2>
+        <p id="result-date"></p>
+      </div>
+      <div class="result-grid">
+        <section class="result-panel" aria-labelledby="business-heading">
+          <header><h3 id="business-heading">Direct competitors</h3><span id="business-count" class="count"></span></header>
+          <div id="business-list"></div>
+        </section>
+        <section class="result-panel" aria-labelledby="talent-heading">
+          <header><h3 id="talent-heading">Talent peers</h3><span id="talent-count" class="count"></span></header>
+          <div id="talent-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
