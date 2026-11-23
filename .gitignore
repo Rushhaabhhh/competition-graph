@@ -1,0 +1,60 @@
+# Raw and private datasets
+/data/
+*.jsonl
+*.csv
+*.xlsx
+*.xls
+
+# Generated releases and databases
+/releases/
+*.sqlite
+*.sqlite3
+*.db
+
+# Generated reports and audits
+/reports/
+
+# Private documents and exports
+*.pdf
+*.doc
+*.docx
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# Credentials and keys
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+
+# Python and build artifacts
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.so
+.build/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+
+# Test/runtime output
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+/tmp/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
