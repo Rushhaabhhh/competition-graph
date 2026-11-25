@@ -85,6 +85,15 @@ document.addEventListener('click', event => {
   if (!suggestions.contains(event.target) && event.target !== query) hideSuggestions();
 });
 
+function formatItems(items) {
+  if (!Array.isArray(items) || !items.length) return null;
+  return items.map(item => String(item).replace(/^\d+\.\d+\.\d+-pilot\//, '').replaceAll('_', ' ').replaceAll('-', ' ')).join(', ');
+}
+
+function formatScore(value) {
+  return typeof value === 'number' && Number.isFinite(value) ? value.toFixed(3) : null;
+}
+
 function renderList(id, countId, rows) {
   const list = document.querySelector(id);
   document.querySelector(countId).textContent = `${rows.length} / 25`;
@@ -103,32 +112,55 @@ function renderList(id, countId, rows) {
     rank.className = 'rank';
     rank.textContent = row.rank;
     const content = document.createElement('div');
+    const heading = document.createElement('div');
+    heading.className = 'item-heading';
     const name = document.createElement('span');
     name.className = 'name';
     name.textContent = row.name;
-    content.append(name);
+    const score = document.createElement('span');
+    score.className = 'score';
+    score.textContent = `Score ${Number(row.score || 0).toFixed(3)}`;
+    heading.append(name, score);
+    content.append(heading);
     if (row.confidence === 'low') {
       const chip = document.createElement('span');
       chip.className = 'chip';
-      chip.textContent = 'low confidence';
+      chip.textContent = 'Low-confidence hiring evidence';
       content.append(chip);
     }
-    const explanation = document.createElement('div');
+    const explanation = document.createElement('p');
     explanation.className = 'ex';
-    explanation.textContent = row.explanation;
-    const scorebar = document.createElement('div');
-    scorebar.className = 'scorebar';
-    const track = document.createElement('div');
-    track.className = 'track';
-    const bar = document.createElement('i');
-    const score = Number(row.score) || 0;
-    bar.style.width = `${Math.max(0, Math.min(100, score * 100))}%`;
-    track.append(bar);
-    const value = document.createElement('span');
-    value.className = 'val';
-    value.textContent = score.toFixed(3);
-    scorebar.append(track, value);
-    content.append(explanation, scorebar);
+    explanation.textContent = row.explanation || '';
+    content.append(explanation);
+
+    const features = row.features || {};
+    const detailRows = id === '#biz' ? [
+      ['Shared offerings', formatItems(features.shared_offerings)],
+      ['Offering overlap', formatScore(features.offering_overlap)],
+      ['Customer compatibility', formatScore(features.customer_sim)],
+      ['Market overlap', formatScore(features.market_overlap)],
+      ['BM25 text match', formatScore(features.bm25)],
+      ['Text similarity', formatScore(features.cosine)]
+    ] : [
+      ['Shared skills', formatItems(features.shared_skills)],
+      ['Skill overlap', formatScore(features.skill_overlap)],
+      ['Role mix similarity', formatScore(features.role_sim)],
+      ['Seniority similarity', formatScore(features.seniority_sim)],
+      ['Profile text similarity', formatScore(features.cosine)]
+    ];
+    const details = document.createElement('dl');
+    details.className = 'details';
+    detailRows.forEach(([label, value]) => {
+      if (value === null) return;
+      const detail = document.createElement('div');
+      const term = document.createElement('dt');
+      const description = document.createElement('dd');
+      term.textContent = label;
+      description.textContent = value;
+      detail.append(term, description);
+      details.append(detail);
+    });
+    content.append(details);
     item.append(rank, content);
     list.append(item);
   });
@@ -174,7 +206,7 @@ form.addEventListener('submit', async event => {
   setBanner('');
   renderList('#biz', '#bcount', []);
   renderList('#tal', '#tcount', []);
-  document.querySelector('#results-title').textContent = company;
+  document.querySelector('#results-title').textContent = `Results for ${company}`;
   progress.hidden = false;
   document.querySelector('#pbar').style.width = '0%';
   message.textContent = 'Starting search…';

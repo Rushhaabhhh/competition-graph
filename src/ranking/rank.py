@@ -223,6 +223,24 @@ def _persist_candidates(con, ip, profiles):
 
 # ---------- business ranking ----------
 
+def _shared_offers(left, right):
+    """Compare the buyer and known markets for each offering the companies share."""
+    candidates = {offer["name"]: offer for offer in right.get("offerings", [])}
+    matches = []
+    for offer in left.get("offerings", []):
+        if (peer := candidates.get(offer["name"])) is None:
+            continue
+        markets = set(offer.get("markets") or [])
+        peer_markets = set(peer.get("markets") or [])
+        if markets and peer_markets and not markets & peer_markets:
+            continue
+        left_buyer = offer.get("customer_type") or left.get("customer_type")
+        right_buyer = peer.get("customer_type") or right.get("customer_type")
+        if compatibility := _customer_sim(left_buyer, right_buyer):
+            matches.append((offer["name"], compatibility, left_buyer, right_buyer, _set_jaccard(markets, peer_markets)))
+    return matches
+
+
 def rank_business(ip, profiles):
     corpus = [_doc(ip, business=True)] + [_doc(p, business=True) for p in profiles]
     idf, _, _ = _idf(corpus)
@@ -235,19 +253,21 @@ def rank_business(ip, profiles):
     for p in profiles:
         d = _doc(p, business=True)
         off = _weighted_overlap(ia, _wtags(p))
-        cust = _customer_sim(ip.get("customer_type"), p.get("customer_type"))
-        mkt = _set_jaccard(ip.get("geography"), p.get("geography"))
+        matches = _shared_offers(ip, p)
+        best = max(matches, key=lambda row: (row[1], row[4]), default=None)
+        cust = best[1] if best else _customer_sim(ip.get("customer_type"), p.get("customer_type"))
+        mkt = max(_set_jaccard(ip.get("geography"), p.get("geography")), best[4] if best else 0.0)
         bm = _bm25(qdoc, d, idf, avgdl, CONFIG["k1"], CONFIG["b"])
         cos = _cosine(qvec, _tfidf_vec(d, idf))
         bm_n = bm / (bm + 3.0)  # squash to 0-1
         score = (w["offering"] * off + w["customer"] * cust + w["market"] * mkt +
                  w["bm25"] * bm_n + w["cosine"] * cos)
-        shared = sorted(set(ia) & set(_wtags(p)),
-                        key=lambda t: -(ia[t] + _wtags(p)[t]))
+        shared = sorted((match[0] for match in matches), key=lambda t: (-(ia[t] + _wtags(p)[t]), t))
+        buyer_a, buyer_b = best[2:4] if best else (ip.get("customer_type"), p.get("customer_type"))
         # spec: require evidence of a substitutable offering for comparable customers
         qualifies = bool(shared) and cust > 0 and evidence.trusted_business(ip) and evidence.trusted_business(p)
         expl = (f"Shares {len(shared)} offering(s): {', '.join(shared[:4]) or '—'}; "
-                f"{ip.get('customer_type','?')}↔{p.get('customer_type','?')} customers; "
+                f"{buyer_a or '?'}↔{buyer_b or '?'} customers; "
                 f"offering-overlap {off:.2f}, text-cosine {cos:.2f}.")
         scored.append({"name": p["name"], "score": round(score, 4), "qualifies": qualifies,
                        "explanation": expl,

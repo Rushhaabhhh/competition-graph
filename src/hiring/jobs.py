@@ -27,6 +27,11 @@ ROLE_PATTERNS = {
     "security": r"security engineer|security analyst|cybersecurity",
     "frontend": r"front[ -]?end|web developer",
     "backend": r"back[ -]?end|distributed systems|server software",
+    "semiconductor": r"silicon|asic|physical design|semiconductor|chip design",
+    "manufacturing": r"manufactur|process engineer|maintenance technician",
+    "finance": r"accountant|financial analyst|credit analyst|audit|investment bank",
+    "clinical": r"clinical|nurs(?:e|ing)|pharmacist|medical technologist",
+    "supply-chain": r"supply chain|procurement|logistics|warehouse",
     "engineering": r"engineer|developer|software",
     "design": r"design|\bux\b",
     "sales": r"sales|account executive|business development",
@@ -52,6 +57,32 @@ SKILL_ALIASES = {
     "ux-design": r"ux design|user experience design", "sre": r"site reliability|sre",
     "cybersecurity": r"cybersecurity|cyber security",
     "solutions-engineering": r"solutions? engineering",
+    "asic-design": r"asic design|chip design",
+    "verilog": r"systemverilog|system verilog|verilog",
+    "rtl-design": r"rtl design|register.transfer level",
+    "network-engineering": r"network engineering|routing and switching",
+    "credit-risk": r"credit risk",
+    "financial-modeling": r"financial modell?ing",
+    "financial-reporting": r"financial reporting",
+    "internal-audit": r"internal audit",
+    "clinical-trials": r"clinical trials?",
+    "good-manufacturing-practice": r"good manufacturing practices?|cgmp|gmp",
+    "regulatory-affairs": r"regulatory affairs",
+    "quality-management": r"quality management systems?|iso 9001",
+    "lean-manufacturing": r"lean manufacturing|six sigma",
+    "supply-chain-planning": r"supply chain planning|demand planning",
+    "inventory-management": r"inventory management",
+    "preventive-maintenance": r"preventive maintenance|preventative maintenance",
+    "cash-handling": r"cash handling|cash register operation",
+    "visual-merchandising": r"visual merchandising",
+    "food-safety": r"food safety|haccp",
+    "hotel-property-management": r"hotel property management systems?|opera pms|opera cloud",
+    "hotel-revenue-management": r"hotel revenue management|yield management",
+    "field-service": r"field service engineer|field service engineering",
+    "industrial-controls": r"programmable logic controllers?|industrial automation",
+    "material-handling": r"material handling|package handl(?:er|ing)",
+    "customs-clearance": r"customs clearance|customs brokerage",
+    "commercial-driving": r"commercial driver.s licen[cs]e|c1 licen[cs]e",
 }
 
 
@@ -74,8 +105,8 @@ def summarize(raw):
     for row in rows:
         if not isinstance(row, dict):
             continue
-        requisition = row.get("requisition_id") or row.get("requisitionId") or row.get("internal_job_id") or row.get("id") or row.get("jobUrl")
-        title = row.get("title") or row.get("text")
+        requisition = row.get("requisition_id") or row.get("requisitionId") or row.get("internal_job_id") or row.get("jobReqId") or row.get("refNumber") or row.get("id") or row.get("jobUrl")
+        title = row.get("title") or row.get("text") or row.get("name")
         if not requisition or not isinstance(title, str) or str(requisition) in seen:
             continue
         seen.add(str(requisition))
@@ -88,16 +119,22 @@ def summarize(raw):
         if role and level:
             role_seniority[f"{role}/{level}"] += 1
         description = next(
-            (row[k] for k in ("content", "descriptionPlain", "descriptionHtml", "description")
+            (row[k] for k in ("content", "descriptionPlain", "descriptionHtml", "description", "jobDescription")
              if isinstance(row.get(k), str) and row[k]), "",
         )
+        if not description and isinstance(row.get("jobAd"), dict):
+            sections = row["jobAd"].get("sections") or {}
+            description = " ".join(
+                section.get("text", "") for key in ("jobDescription", "qualifications")
+                if isinstance(section := sections.get(key), dict)
+            )
         text = f"{title} {_clean(description)}"
         for skill, aliases in SKILL_ALIASES.items():
             if re.search(rf"(?<!\w)(?:{aliases})(?!\w)", text, re.I):
                 skills[skill] += 1
         location = row.get("location") or (row.get("categories") or {}).get("location")
         if isinstance(location, dict):
-            location = location.get("name")
+            location = location.get("name") or ", ".join(location[k] for k in ("city", "country") if location.get(k))
         if isinstance(location, str) and location.strip():
             geographies[location.strip()] += 1
     return {
@@ -116,6 +153,10 @@ def save_snapshot(con, company_id, raw, source_url, provider, when):
     when = date.fromisoformat(when).isoformat()
     record = summarize(raw)
     record.update(career_site=provider, hiring_evidence="observed", hiring_source_url=source_url, hiring_snapshot_date=when)
+    if provider in ("workday", "smartrecruiters") and isinstance(raw, dict) and "sample_limit" in raw:
+        record["sample_limit"] = raw["sample_limit"]
+        listing = raw.get("listing", {})
+        record["source_openings"] = listing.get("total", listing.get("totalFound"))
     with con:
         con.execute(
             """INSERT INTO job_snapshots VALUES(?,?,?,?)

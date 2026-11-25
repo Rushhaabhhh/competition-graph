@@ -206,7 +206,8 @@ def import_reviewed(con, path: Path) -> int:
 def main():
     """Import normalized input and verified external profiles into the local catalog."""
     parser = argparse.ArgumentParser(description=__doc__)
-    from .paths import ROOT
+    from src.profiling import verified_offerings
+    from src.storage.paths import ROOT
 
     parser.add_argument("source", nargs="?", type=Path)
     parser.add_argument("--reviewed", type=Path, default=ROOT / "config/reviewed_company_profiles.json")
@@ -216,6 +217,7 @@ def main():
         report = import_catalog(con, args.source) if args.source else {}
         if args.reviewed.is_file():
             report["reviewed"] = import_reviewed(con, args.reviewed)
+        report["verified_offerings"] = verified_offerings.load(con)
         print(json.dumps(report, indent=2))
 
 
@@ -245,8 +247,13 @@ def local_pool(con, input_name: str) -> list[dict]:
         key = db.canonical(row["name"])
         if key in pool:
             existing = pool[key]
-            extra = [p for p in profile.get("offerings", []) if p["name"] not in {o["name"] for o in existing["offerings"]}]
-            merged = {**profile, **existing, "offerings": [*existing["offerings"], *extra]}
+            offers = {item["name"]: item for item in existing["offerings"]}
+            for item in profile.get("offerings", []):
+                if item["name"] not in offers:
+                    offers[item["name"]] = item
+                elif item.get("source_url"):
+                    offers[item["name"]] = {**item, **offers[item["name"]]}
+            merged = {**profile, **existing, "offerings": list(offers.values())}
         else:
             merged = {"name": row["name"], "offerings": [], "skills": [], **profile}
         merged = company_details.merge_profile(merged, details)

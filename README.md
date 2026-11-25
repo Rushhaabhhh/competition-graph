@@ -71,12 +71,19 @@ to obtain that track's input profile before expanding candidates.
 
 ```bash
 .venv/bin/python -m src.discovery.inventory
-.venv/bin/python -m src.hiring.careers
+make hiring
 ```
 
 The first command indexes existing trusted catalog and hiring records.
 The second snapshots the reviewed public boards listed in
-`config/career_boards.json` and reports any unsupported or unavailable feed.
+`config/career_boards.json` and reports unavailable feeds separately from empty
+boards. Reviewed SmartRecruiters mappings use the public posting API and check
+the employer name. Workday mappings use reviewed public employer career sites and collect
+up to 15 distinct job descriptions per employer. SQLite stores the dated source
+response and normalized skill and role profile. These Workday samples describe
+observed skills and roles. The sample size measures collected postings.
+To refresh a single employer, run
+`.venv/bin/python -m src.hiring.careers --company 'NVIDIA'`.
 Exhausted budgets, missing first-party or hiring evidence, and too few
 eligible peers are distinct reasons for an incomplete result.
 
@@ -115,8 +122,8 @@ from generated `results`.
 - The 500-company directory includes profiles with missing fields, offering
   evidence or hiring evidence. The search reports how many candidates qualified
   when either list falls short.
-- Public Greenhouse, Lever and Ashby feeds can supply observed jobs. Workday
-  and custom sites use imported posting snapshots. Talent ranking uses
+- Public Greenhouse, Lever and Ashby feeds and reviewed Workday career sites
+  can supply observed jobs. Custom sites use imported posting snapshots. Talent ranking uses
   hiring-profile similarity. Aggregate mobility-flow data is still missing.
 
 
@@ -173,7 +180,10 @@ Import the existing profiling data when the sibling project is available:
 ```
 
 The import matches original workbook IDs and names and retains scoped external
-candidates. It preserves specific offerings and evidence quotes. Broad
+candidates. At startup the app also imports `data/verified_offerings.json`.
+That snapshot records specific products with source URLs and buyer types for
+directory companies and reusable external candidates. When both records
+include markets for a shared offering, they must overlap to qualify. It preserves specific offerings and evidence quotes. Broad
 industry labels provide query context. The importer does not convert an L2
 industry label into a direct offering claim.
 
@@ -183,7 +193,7 @@ Collect a public posting board after verifying its employer mapping:
 .venv/bin/python -m src.hiring.jobs Cloudflare --provider greenhouse --board cloudflare
 ```
 
-For Workday, custom sources, or already collected data, pass `--file` and the
+To import an existing Workday or custom snapshot, pass `--file` and the
 official `--source-url`. The importer stores dated raw postings and derives
 skills and role/seniority mix after requisition deduplication. Observed hiring
 profiles take precedence over inferred or curated skills. Public posting
@@ -198,8 +208,9 @@ Audit every original input against stored evidence:
 .venv/bin/python -m unittest discover -s tests
 ```
 
-The audit makes zero provider calls and exits nonzero until all workbook
-inputs meet both targets. The full-coverage rollout needs verified offerings
+The audit makes zero provider calls. Run `make coverage` to check the target
+of 300 workbook companies with both lists of 25. Override the target with
+`make coverage MIN_COMPLETE=500` to check the entire directory. The full-coverage rollout needs verified offerings
 for sparse inputs, substantially more observed job boards, and a shared
 graded set to check relevance as recall expands. A result count alone does
 not establish ranking quality.

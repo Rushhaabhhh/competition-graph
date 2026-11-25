@@ -3,42 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peer Finder | Company intelligence</title>
+  <title>Company Peer Finder</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="/" aria-label="Peer Finder home"><span class="brand-mark">P<span>.</span></span><span>peer finder</span></a>
-      <span class="topbar-label"><span class="status-dot"></span> Company intelligence</span>
-    </div>
-  </header>
-
+  <header><div class="container"><h1>Company Peer Finder</h1></div></header>
   <main class="container">
-    <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow"><span></span> COMPETITIVE LANDSCAPE</p>
-      <h1 id="page-title">See who you’re <em>up against.</em></h1>
-      <p class="intro">Explore the companies competing for your customers and your talent, all in one place.</p>
-      <form id="search-form" class="search-panel">
-        <label for="q">Choose a company</label>
-        <div class="search-row">
-          <div class="field">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="q" autocomplete="off" placeholder="Search the 500-company directory" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac">
-            <div id="ac" role="listbox" hidden></div>
-          </div>
-          <button id="go" type="submit">Find peers <span aria-hidden="true">↗</span></button>
+    <form id="search-form">
+      <label for="q">Company</label>
+      <div class="search-row">
+        <div class="field">
+          <input id="q" autocomplete="off" placeholder="Search the company directory" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac">
+          <div id="ac" role="listbox" hidden></div>
         </div>
-        <p class="search-hint">Start typing to select a company from the directory.</p>
-      </form>
-    </section>
-
-    <section class="results" aria-label="Search results">
-      <div class="results-heading">
-        <div><p class="eyebrow">YOUR RESULTS</p><h2 id="results-title">The competitive picture</h2></div>
-        <span class="results-caption">Two perspectives. One search.</span>
+        <button id="go" type="submit">Search</button>
       </div>
+    </form>
+    <section aria-label="Search results">
+      <h2 id="results-title">Results</h2>
       <div id="status" aria-live="polite">
         <div class="prog" hidden><span id="pbar"></span></div>
         <p class="msg" id="msg"></p>
@@ -46,16 +29,15 @@
       </div>
       <div class="cols">
         <section class="card" aria-labelledby="business-heading">
-          <div class="card-heading"><div><span class="card-icon business-icon" aria-hidden="true">↗</span><div><h3 id="business-heading">Business competitors</h3><p>Companies with similar offerings</p></div></div><span class="count" id="bcount">0 / 25</span></div>
-          <div class="list" id="biz"><div class="empty"><span aria-hidden="true">◌</span><p>Your competitor list will appear here.</p></div></div>
+          <div class="card-heading"><h3 id="business-heading">Business competitors</h3><span class="count" id="bcount">0 / 25</span></div>
+          <div class="list" id="biz"><p class="empty">Search for a company to see results.</p></div>
         </section>
         <section class="card" aria-labelledby="talent-heading">
-          <div class="card-heading"><div><span class="card-icon talent-icon" aria-hidden="true">✳</span><div><h3 id="talent-heading">Talent peers</h3><p>Employers seeking similar skills</p></div></div><span class="count" id="tcount">0 / 25</span></div>
-          <div class="list" id="tal"><div class="empty"><span aria-hidden="true">◌</span><p>Your talent peer list will appear here.</p></div></div>
+          <div class="card-heading"><h3 id="talent-heading">Talent peers</h3><span class="count" id="tcount">0 / 25</span></div>
+          <div class="list" id="tal"><p class="empty">Search for a company to see results.</p></div>
         </section>
       </div>
     </section>
   </main>
-  <footer class="container"><span>Peer Finder</span><span>Business competitors &amp; talent peers</span></footer>
 </body>
 </html>

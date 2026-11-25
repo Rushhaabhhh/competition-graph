@@ -1,0 +1,2956 @@
+[
+  {
+    "name": "Accenture",
+    "directory_id": 48,
+    "website": "https://accenture.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.accenture.com/en/services/cloud/application-managed-services",
+        "quote": "Application Management Services & Solutions",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Actian",
+    "directory_id": null,
+    "website": "https://actian.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://docs.actian.com/actiandataplatform/User/Introducing_Actian_Warehouse.html",
+        "quote": "Introducing Actian Warehouse",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Adyen",
+    "directory_id": null,
+    "website": "https://adyen.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://docs.adyen.com/standard/integration",
+        "quote": "accept online payments",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Airwallex",
+    "directory_id": null,
+    "website": "https://airwallex.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.airwallex.com/docs/payments/payment-methods",
+        "quote": "Payment methods",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Akamai",
+    "directory_id": null,
+    "website": "https://akamai.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.akamai.com/cloud",
+        "quote": "Akamai Cloud",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Akasa Air",
+    "directory_id": 467,
+    "website": "https://akasaair.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.akasaair.com/",
+        "quote": "Book Flights",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Alibaba Cloud",
+    "directory_id": null,
+    "website": "https://alibabacloud.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.alibabacloud.com/en/product/ecs",
+        "quote": "Cloud Servers",
+        "markets": []
+      },
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-mysql/getting-started/getting-started-for-data-warehouse",
+        "quote": "AnalyticDB Data Warehouse Edition",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Ally Bank",
+    "directory_id": null,
+    "website": "https://ally.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.ally.com/bank/interest-checking-account/",
+        "quote": "Ally Bank Spending Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Amalgamated Bank",
+    "directory_id": null,
+    "website": "https://amalgamatedbank.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.amalgamatedbank.com/purpose-checking",
+        "quote": "Amalgamated Bank Purpose Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Amazon Web Services",
+    "directory_id": 51,
+    "website": "https://aws.amazon.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Instances.html",
+        "quote": "Amazon EC2 instances",
+        "markets": []
+      },
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
+        "quote": "Amazon Redshift",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Atlantic.Net",
+    "directory_id": null,
+    "website": "https://atlantic.net/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.atlantic.net/cloud-platform/",
+        "quote": "Cloud Platform: Servers, Storage and API",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Authorize.net",
+    "directory_id": null,
+    "website": "https://authorize.net/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.authorize.net/sign-up/pricing.html",
+        "quote": "Payment gateway",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Axis Bank",
+    "directory_id": 124,
+    "website": "https://axisbank.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://cug.axisbank.com/business-banking/internet-payment-gateway",
+        "quote": "Internet Payment Gateway Solutions",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "BancFirst",
+    "directory_id": null,
+    "website": "https://bancfirst.bank/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.bancfirst.bank/Personal/Banking/Personal-Checking-Accounts/E-Connect-Checking-Account",
+        "quote": "BancFirst E-Connect Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Bangor Savings Bank",
+    "directory_id": null,
+    "website": "https://bangor.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.bangor.com/personal-banking/checking/benefit-promise-account/",
+        "quote": "Bangor Savings Bank Benefit Promise℠ Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Bank of America",
+    "directory_id": 105,
+    "website": "https://bankofamerica.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.bankofamerica.com/deposits/checking/advantage-banking/",
+        "quote": "Bank of America SafeBalance Banking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Banner Bank",
+    "directory_id": null,
+    "website": "https://bannerbank.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.bannerbank.com/personal/personal-checking/banners-digital-account",
+        "quote": "Banner Bank Banner's Digital Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Berkshire Bank",
+    "directory_id": null,
+    "website": "https://berkshirebank.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.berkshirebank.com/personal/checking-savings/in-branch-banking",
+        "quote": "Berkshire Bank MyFreedom Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Birlasoft",
+    "directory_id": 36,
+    "website": "https://birlasoft.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.birlasoft.com/services/application-infrastructure-services/application-services",
+        "quote": "Managed Application Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "BMO Bank US",
+    "directory_id": null,
+    "website": "https://bmo.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.bmo.com/en-us/main/personal/checking-accounts/smart-money/",
+        "quote": "BMO Smart Money Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Broadcom",
+    "directory_id": 81,
+    "website": "https://broadcom.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum-k8s/1-0/tgp-for-kubernetes.html",
+        "quote": "Tanzu Greenplum",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Busey Bank",
+    "directory_id": null,
+    "website": "https://busey.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.busey.com/personal/products-and-services/banking/checkingservices",
+        "quote": "Busey Bank Bridge Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "C.H. Robinson",
+    "directory_id": null,
+    "website": "https://chrobinson.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.chrobinson.com/en-gb/shippers/freight-services/ocean/",
+        "quote": "Ocean Shipping and Freight Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Capital One",
+    "directory_id": null,
+    "website": "https://capitalone.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.capitalone.com/bank/checking-accounts/online-checking-account/",
+        "quote": "Capital One 360 Checking Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Cashfree Payments",
+    "directory_id": null,
+    "website": "https://cashfree.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.cashfree.com/",
+        "quote": "Payment Gateway",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cathay Bank",
+    "directory_id": null,
+    "website": "https://cathaybank.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.cathaybank.com/personal/checking/everyday-checking",
+        "quote": "Cathay Bank Everyday Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "CCAvenue",
+    "directory_id": null,
+    "website": "https://ccavenue.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.ccavenue.com/faq",
+        "quote": "Technical & Other Integration Details",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CEVA Logistics",
+    "directory_id": 432,
+    "website": "https://cevalogistics.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.cevalogistics.com/en/what-we-do/ocean-freight",
+        "quote": "Ocean freight forwarder",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "CGI",
+    "directory_id": null,
+    "website": "https://cgi.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.cgi.com/en/application-services",
+        "quote": "Application development and maintenance services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Charles Schwab",
+    "directory_id": null,
+    "website": "https://schwab.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.schwab.com/checking",
+        "quote": "online checking account",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Checkout.com",
+    "directory_id": null,
+    "website": "https://checkout.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.checkout.com/products/accept-online",
+        "quote": "Accept online payments",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Cherry Servers",
+    "directory_id": null,
+    "website": "https://cherryservers.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.cherryservers.com/knowledge/docs/compute/virtual-servers",
+        "quote": "Virtual Servers",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "CIBC Bank USA",
+    "directory_id": null,
+    "website": "https://us.cibc.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://us.cibc.com/en/personal/checking/easypath-access.html",
+        "quote": "CIBC Bank USA EasyPath Access Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Citigroup",
+    "directory_id": 104,
+    "website": "https://citi.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://online.citi.com/US/banking/checking/citi.action",
+        "quote": "Citi Access Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Citizens Bank",
+    "directory_id": null,
+    "website": "https://citizensbank.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.citizensbank.com/checking/evervalue.aspx",
+        "quote": "Citizens EverValue Checking Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Cloudera",
+    "directory_id": 58,
+    "website": "https://cloudera.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://www.cloudera.com/products/data-warehouse.html",
+        "quote": "Cloudera Data Warehouse",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "CloudSigma",
+    "directory_id": null,
+    "website": "https://cloudsigma.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.cloudsigma.com/pages/cloud-servers",
+        "quote": "Cloud Servers",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Coforge",
+    "directory_id": 34,
+    "website": "https://coforge.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.coforge.com/capabilities/engineering/modern-application-management-services",
+        "quote": "Modern Application Management Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Cognizant",
+    "directory_id": 47,
+    "website": "https://cognizant.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.cognizant.com/us/en/services/application-services",
+        "quote": "AI-led Application Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Columbia Bank",
+    "directory_id": null,
+    "website": "https://columbiabank.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.columbiabank.com/personal-banking/checking/foundation/",
+        "quote": "Columbia Bank Foundation Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Contabo",
+    "directory_id": null,
+    "website": "https://contabo.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://docs.contabo.com/docs/products/cloud-vps/",
+        "quote": "Cloud VPS",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "DACHSER",
+    "directory_id": null,
+    "website": "https://dachser.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.dachser.com/en/air-sea-logistics-network-53",
+        "quote": "Air & Sea Logistics Network",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Darwinbox",
+    "directory_id": 20,
+    "website": "https://darwinbox.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Human capital management",
+        "customer_type": "B2B",
+        "industry": "Enterprise software",
+        "source_url": "https://www.darwinbox.com/",
+        "quote": "HR Software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Databricks",
+    "directory_id": 54,
+    "website": "https://databricks.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://docs.databricks.com/aws/en/sql/",
+        "quote": "Data warehousing on Databricks",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "deugro",
+    "directory_id": null,
+    "website": "https://deugro.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://deugro.com/services/ocean-freight/",
+        "quote": "Ocean Freight",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "DHL Group",
+    "directory_id": 426,
+    "website": "https://dhl.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://group.dhl.com/en/about-us/corporate-divisions/global-forwarding-freight.html",
+        "quote": "Global Forwarding",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "DigitalOcean",
+    "directory_id": null,
+    "website": "https://digitalocean.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.digitalocean.com/products/droplets",
+        "quote": "virtual machines",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "dLocal",
+    "directory_id": null,
+    "website": "https://dlocal.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.dlocal.com/faqs/",
+        "quote": "payments in emerging markets",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Dollar Bank",
+    "directory_id": null,
+    "website": "https://dollar.bank/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://dollar.bank/personal/banking/start-smart-banking",
+        "quote": "Dollar Bank Smart Start Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "DP World",
+    "directory_id": 436,
+    "website": "https://dpworld.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.dpworld.com/en/supply-chain-solutions/freight-forwarding/ocean",
+        "quote": "Ocean Freight Services and Solutions",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "DreamHost",
+    "directory_id": null,
+    "website": "https://dreamhost.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://help.dreamhost.com/hc/en-us/articles/115001728332-DreamCompute-FAQs",
+        "quote": "DreamCompute",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Dremio",
+    "directory_id": null,
+    "website": "https://dremio.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://www.dremio.com/wp-content/uploads/2024/01/Data-Warehouse-to-Data-Lakehouse-Migration-Playbook.pdf",
+        "quote": "Data Warehouse to Data Lakehouse Migration",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "DSV",
+    "directory_id": 430,
+    "website": "https://dsv.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.dsv.com/en/our-solutions/modes-of-transport/sea-freight",
+        "quote": "Sea freight services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "DXC Technology",
+    "directory_id": 49,
+    "website": "https://dxc.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://dxc.com/solutions/application-services/software-development",
+        "quote": "Custom Software Development",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Easebuzz",
+    "directory_id": null,
+    "website": "https://easebuzz.in/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://easebuzz.in/pricing/",
+        "quote": "Payment Gateway Charges",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Endava",
+    "directory_id": null,
+    "website": "https://endava.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.endava.com/capabilities/modern-managed-services/modern-application-management",
+        "quote": "Modern Application Management",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "EPAM Systems",
+    "directory_id": null,
+    "website": "https://epam.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.epam.com/services/engineering",
+        "quote": "Engineering Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Exasol",
+    "directory_id": null,
+    "website": "https://exasol.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://www.exasol.com/use-cases/data-warehouse/",
+        "quote": "Modern Data Warehouses",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Exoscale",
+    "directory_id": null,
+    "website": "https://exoscale.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.exoscale.com/compute/",
+        "quote": "Cloud Servers",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Expeditors",
+    "directory_id": null,
+    "website": "https://expeditors.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.expeditors.com/services/transportation/ocean",
+        "quote": "Ocean",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "FedEx",
+    "directory_id": 427,
+    "website": "https://fedex.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.fedex.com/en-us/logistics/ocean-freight-forwarding.html",
+        "quote": "International Ocean Freight Shipping for Businesses",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Fifth Third Bank",
+    "directory_id": null,
+    "website": "https://53.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.53.com/content/fifth-third/en/personal-banking/bank/checking-accounts/express-banking.html",
+        "quote": "Fifth Third Bank Express Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Firebolt",
+    "directory_id": null,
+    "website": "https://firebolt.io/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://www.firebolt.io/",
+        "quote": "Analytical Database for Engineers",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "First Citizens Bank",
+    "directory_id": null,
+    "website": "https://firstcitizens.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.firstcitizens.com/personal/checking",
+        "quote": "Personal Checking Account",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "First Financial Bank",
+    "directory_id": null,
+    "website": "https://bankatfirst.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.bankatfirst.com/personal/bank/checking.html",
+        "quote": "First Financial Bank NoWorry Rebuild",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Fiserv",
+    "directory_id": 144,
+    "website": "https://fiserv.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.fiserv.com/",
+        "quote": "merchant acquiring",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Flagstar Bank",
+    "directory_id": null,
+    "website": "https://flagstar.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.flagstar.com/personal/bank/checking/flagstar-one-checking.html",
+        "quote": "Flagstar Bank Flagstar One Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Flexport",
+    "directory_id": null,
+    "website": "https://flexport.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.flexport.com/products/ocean-freight/",
+        "quote": "Ocean Freight Forwarding",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "FPT Software",
+    "directory_id": null,
+    "website": "https://fptsoftware.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://fptsoftware.com/services/it-services/application-services",
+        "quote": "Application development & modernization",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Fulton Bank",
+    "directory_id": null,
+    "website": "https://fultonbank.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.fultonbank.com/Personal/Banking/Checking/Xpress-Account",
+        "quote": "Fulton Bank Xpress Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Gcore",
+    "directory_id": null,
+    "website": "https://gcore.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://gcore.com/cloud/virtual-machines",
+        "quote": "Cloud Virtual Machine Hosting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Gebrüder Weiss",
+    "directory_id": null,
+    "website": "https://gw-world.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.gw-world.com/solutions/transport/sea-freight",
+        "quote": "Global Sea Freight Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "GEODIS",
+    "directory_id": null,
+    "website": "https://geodis.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://geodis.com/transport-services/ocean-freight",
+        "quote": "Ocean Freight",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Globant",
+    "directory_id": null,
+    "website": "https://globant.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://now.globant.com/en/software-development-service/",
+        "quote": "Software Development Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "GoCardless",
+    "directory_id": null,
+    "website": "https://gocardless.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://gocardless.com/",
+        "quote": "Online Payment Processing",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Google Cloud",
+    "directory_id": null,
+    "website": "https://cloud.google.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://cloud.google.com/products/compute",
+        "quote": "Virtual machines",
+        "markets": []
+      },
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://docs.cloud.google.com/bigquery/docs/introduction",
+        "quote": "BigQuery",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Happiest Minds Technologies",
+    "directory_id": 41,
+    "website": "https://happiestminds.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.happiestminds.com/services/application-maintenance-support-ams/",
+        "quote": "Application Maintenance & Support",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "HCLTech",
+    "directory_id": 29,
+    "website": "https://hcltech.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.hcltech.com/en-us/application-development-services",
+        "quote": "Application Development Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "HDFC Bank",
+    "directory_id": 122,
+    "website": "https://hdfcbank.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://smartgateway.hdfcbank.com/docs/",
+        "quote": "HDFC SmartGateway",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Helcim",
+    "directory_id": null,
+    "website": "https://helcim.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.helcim.com/ach-payment-processing/",
+        "quote": "Accept Online ACH Payments",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Hellmann Worldwide Logistics",
+    "directory_id": null,
+    "website": "https://hellmann.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.hellmann.com/en/products/seafreight",
+        "quote": "Seafreight",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Hetzner",
+    "directory_id": null,
+    "website": "https://hetzner.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.hetzner.com/cloud/",
+        "quote": "Cloud Server",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Hostinger",
+    "directory_id": null,
+    "website": "https://hostinger.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.hostinger.com/support/6988144-what-is-kvm-virtualization-at-hostinger/",
+        "quote": "KVM Virtualization",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Huawei Cloud",
+    "directory_id": null,
+    "website": "https://huaweicloud.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.huaweicloud.com/intl/en-us/product/ecs.html",
+        "quote": "Cloud Server",
+        "markets": []
+      },
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://support.huaweicloud.com/eu/wtsnew-dws/index.html",
+        "quote": "Data Warehouse Service",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Huntington Bank",
+    "directory_id": null,
+    "website": "https://huntington.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.huntington.com/Personal/checking",
+        "quote": "Open a Checking Account",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "IBM",
+    "directory_id": 52,
+    "website": "https://ibm.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.ibm.com/products/virtual-servers",
+        "quote": "Cloud Virtual Server",
+        "markets": []
+      },
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://www.ibm.com/products/db2-warehouse",
+        "quote": "IBM Db2 Warehouse",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Instamojo",
+    "directory_id": null,
+    "website": "https://instamojo.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.instamojo.com/payment-gateway/",
+        "quote": "Payment Gateway",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Interglobo",
+    "directory_id": null,
+    "website": "https://interglobo.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.interglobo.com/",
+        "quote": "INTERNATIONAL FREIGHT FORWARDERS",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "IONOS",
+    "directory_id": null,
+    "website": "https://cloud.ionos.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://cloud.ionos.com/compute",
+        "quote": "infrastructure as a service",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "JPMorgan Chase",
+    "directory_id": 101,
+    "website": "https://chase.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://chase.com/securebanking",
+        "quote": "Chase Secure Banking Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Kamatera",
+    "directory_id": null,
+    "website": "https://kamatera.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.kamatera.com/products/cloud-servers/",
+        "quote": "Cloud Servers",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "KeyBank",
+    "directory_id": null,
+    "website": "https://key.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.key.com/personal/checking/key-bank-hassle-free-account.jsp",
+        "quote": "KeyBank Hassle-Free Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Kinetica",
+    "directory_id": null,
+    "website": "https://kinetica.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://legacydocs.kinetica.com/latest/overview/",
+        "quote": "Kinetica database for analytics",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Kintetsu World Express",
+    "directory_id": null,
+    "website": "https://kwe.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.kwe.com/local/japan/en/services/",
+        "quote": "Ocean freight",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Kuehne+Nagel",
+    "directory_id": 431,
+    "website": "https://kuehne-nagel.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.kuehne-nagel.com/services/sea-freight",
+        "quote": "Sea freight shipping solutions",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Kyndryl",
+    "directory_id": null,
+    "website": "https://kyndryl.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.kyndryl.com/us/en/services/applications/application-management",
+        "quote": "Application Management Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "LeadSquared",
+    "directory_id": 24,
+    "website": "https://leadsquared.com/",
+    "offerings": [
+      {
+        "name": "crm",
+        "title": "Customer relationship management",
+        "customer_type": "B2B",
+        "industry": "Enterprise software",
+        "source_url": "https://www.leadsquared.com/",
+        "quote": "CRM software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Leaseweb",
+    "directory_id": null,
+    "website": "https://leaseweb.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.leaseweb.com/en/Public-Cloud/c/public-cloud",
+        "quote": "Public Cloud",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "M&T Bank",
+    "directory_id": null,
+    "website": "https://www3.mtb.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www3.mtb.com/personal/personal-banking/checking-accounts-mandt-bank/myway-banking",
+        "quote": "M&T Bank MyWay Banking Checking Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Maersk",
+    "directory_id": 429,
+    "website": "https://maersk.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://delivers.maersk.com/services/global-transportation/",
+        "quote": "Global Freight Transportation",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Mahindra Logistics",
+    "directory_id": 443,
+    "website": "https://mahindralogistics.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://mahindralogistics.com/freight-forwarding-solutions/ocean-freight/",
+        "quote": "Ocean Freight Forwarding Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Mainfreight",
+    "directory_id": null,
+    "website": "https://mainfreight.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.mainfreight.com/services/air-and-ocean",
+        "quote": "Worldwide freight",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Microsoft",
+    "directory_id": 1,
+    "website": "https://microsoft.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://azure.microsoft.com/en-us/pricing/details/virtual-machines/windows/",
+        "quote": "Windows Virtual Machines",
+        "markets": []
+      },
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/",
+        "quote": "Fabric Data Warehouse",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Mollie",
+    "directory_id": null,
+    "website": "https://mollie.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.mollie.com/payments",
+        "quote": "accept payments",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "MotherDuck",
+    "directory_id": null,
+    "website": "https://motherduck.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://motherduck.com/product/",
+        "quote": "Serverless Data Warehouse Built on DuckDB",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Mphasis",
+    "directory_id": 32,
+    "website": "https://mphasis.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.mphasis.com/home/services/application-services/application-management-services.html",
+        "quote": "Application Development and Maintenance Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Nagarro",
+    "directory_id": null,
+    "website": "https://nagarro.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.nagarro.com/en/services/ams",
+        "quote": "Application Development and Managed Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "netcup",
+    "directory_id": null,
+    "website": "https://netcup.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.netcup.com/en/server/vps",
+        "quote": "VPS hosting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Nippon Express",
+    "directory_id": 450,
+    "website": "https://nipponexpress.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.nipponexpress.com/service/transportation/ocean/",
+        "quote": "International Ocean Freight Shipping",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "NTT DATA",
+    "directory_id": 50,
+    "website": "https://nttdata.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.nttdata.com/global/en/services/adm",
+        "quote": "ADM Technology Focus Areas",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Nuvei",
+    "directory_id": null,
+    "website": "https://nuvei.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://docs.nuvei.com/api/v2/main/docs/introduction/",
+        "quote": "create a payment",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Ocient",
+    "directory_id": null,
+    "website": "https://ocient.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://ocient.com/core-data-warehouse/",
+        "quote": "Core Data Warehouse",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Old National Bank",
+    "directory_id": null,
+    "website": "https://oldnational.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.oldnational.com/personal/bank/checking/onb-ez-access",
+        "quote": "Old National Bank EZ Access Checking Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "OpenText",
+    "directory_id": null,
+    "website": "https://opentext.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://community.opentext.com/data-analytics/analytics-db",
+        "quote": "OpenText Analytics Database (Vertica)",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Oracle",
+    "directory_id": 5,
+    "website": "https://oracle.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/instances.htm",
+        "quote": "Working with Instances",
+        "markets": []
+      },
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://docs.oracle.com/en/cloud/paas/autonomous-data-warehouse-cloud/cloud_architect.html",
+        "quote": "Autonomous Data Warehouse",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "OVHcloud",
+    "directory_id": null,
+    "website": "https://ovhcloud.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.ovhcloud.com/en/public-cloud/prices/",
+        "quote": "Virtual Machine Instances",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Park National Bank",
+    "directory_id": null,
+    "website": "https://parknationalbank.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://parknationalbank.com/safe-start-checking/",
+        "quote": "Park National Bank Safe Start Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "PayPal",
+    "directory_id": 146,
+    "website": "https://paypal.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://developer.paypal.com/api/nvp-soap/payflow/payflow-gateway/",
+        "quote": "Payflow Gateway",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Paytm",
+    "directory_id": null,
+    "website": "https://paytm.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://business.paytm.com/support/how-can-i-start-collecting-payments-on-my-website-and-mobile-app-with-paytm-payment-gateway",
+        "quote": "Paytm Payment Gateway",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "PayU India",
+    "directory_id": null,
+    "website": "https://payu.in/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://payu.in/payment-gateway/",
+        "quote": "Payment Gateway",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Persistent Systems",
+    "directory_id": 33,
+    "website": "https://persistent.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.persistent.com/services/application-development-and-management/",
+        "quote": "Application Development and Management Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "PhonePe",
+    "directory_id": 147,
+    "website": "https://phonepe.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://business.phonepe.com/payment-gateway",
+        "quote": "Payment Gateway",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pine Labs",
+    "directory_id": 149,
+    "website": "https://pinelabs.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.pinelabs.com/online-payment-gateway",
+        "quote": "Payment Gateway in India for Online Payments",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "PNC Bank",
+    "directory_id": null,
+    "website": "https://pnc.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.pnc.com/simplechecking",
+        "quote": "PNC Bank Simple Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Rackspace Technology",
+    "directory_id": null,
+    "website": "https://rackspace.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://spot.rackspace.com/docs/en/virtual-machines",
+        "quote": "Virtual Machines",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Rapyd",
+    "directory_id": null,
+    "website": "https://rapyd.net/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.rapyd.net/products/payments/gateway/",
+        "quote": "Payment Gateway",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Razorpay",
+    "directory_id": 148,
+    "website": "https://razorpay.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://razorpay.com/payment-gateway/",
+        "quote": "Payment Gateway",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Rhenus Logistics",
+    "directory_id": null,
+    "website": "https://rhenus.group/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.rhenus.group/in/en/ocean-freight/",
+        "quote": "Ocean freight solutions",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Santander Bank US",
+    "directory_id": null,
+    "website": "https://santanderbank.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.santanderbank.com/personal/checking/essential-checking",
+        "quote": "Santander Bank Santander Essential Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "SAP",
+    "directory_id": 3,
+    "website": "https://sap.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://www.sap.com/datasphere",
+        "quote": "SAP Datasphere",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Scaleway",
+    "directory_id": null,
+    "website": "https://scaleway.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.scaleway.com/en/virtual-instances/",
+        "quote": "Virtual Instances",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Scan Global Logistics",
+    "directory_id": null,
+    "website": "https://scangl.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.scangl.com/services/ocean-freight/",
+        "quote": "Ocean freight shipping services worldwide",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "SEKO Logistics",
+    "directory_id": null,
+    "website": "https://sekologistics.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.sekologistics.com/en/services/freight-forwarding/ocean-freight-forwarding/",
+        "quote": "Ocean Freight Forwarding",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Servers.com",
+    "directory_id": null,
+    "website": "https://servers.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.servers.com/products/cloud-servers",
+        "quote": "Cloud Server",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Shadowfax",
+    "directory_id": 441,
+    "website": "https://shadowfax.in/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_courier",
+        "title": "Express parcel delivery",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.shadowfax.in/",
+        "quote": "express parcel delivery",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Shipco Transport",
+    "directory_id": null,
+    "website": "https://shipco.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.shipco.com/ocean-freight/ict",
+        "quote": "International Cargo Terminals",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Singapore Airlines",
+    "directory_id": 472,
+    "website": "https://singaporeair.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.singaporeair.com/en_UK/in/home/",
+        "quote": "Book flight",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "SingleStore",
+    "directory_id": null,
+    "website": "https://singlestore.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://docs.singlestore.com/",
+        "quote": "SingleStore Helios",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Skrill",
+    "directory_id": null,
+    "website": "https://skrill.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.skrill.com/en/business/shopping-carts/",
+        "quote": "Payment Gateway",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Snowflake",
+    "directory_id": 53,
+    "website": "https://snowflake.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://docs.snowflake.com/en/user-guide/warehouses",
+        "quote": "Virtual warehouses",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Sonata Software",
+    "directory_id": 39,
+    "website": "https://sonata-software.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.sonata-software.com/platformation-services/application-management-services",
+        "quote": "Custom Application Management Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Sopra Steria",
+    "directory_id": null,
+    "website": "https://soprasteria.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.soprasteria.com/services/systems-integration/smart-application-management",
+        "quote": "Smart Application Modernization",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "SpiceJet",
+    "directory_id": 468,
+    "website": "https://spicejet.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.spicejet.com/",
+        "quote": "Flight Booking",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Square",
+    "directory_id": null,
+    "website": "https://squareup.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://squareup.com/us/en/payments",
+        "quote": "Accept Payments",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "STACKIT",
+    "directory_id": null,
+    "website": "https://stackit.de/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.stackit.de/en/general-terms-and-conditions/service-certificates/stackit-compute-engine/",
+        "quote": "STACKIT Compute Engine",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Starburst",
+    "directory_id": null,
+    "website": "https://starburst.io/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://www.starburst.io/starburst-galaxy/",
+        "quote": "Managed Trino and data lakehouse",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Stripe",
+    "directory_id": null,
+    "website": "https://stripe.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://stripe.com/in/payments",
+        "quote": "payment gateway",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Synovus Bank",
+    "directory_id": null,
+    "website": "https://synovus.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.synovus.com/personal/bank/checking-account/budget-checking/",
+        "quote": "Synovus Bank Budget Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Sysmex",
+    "directory_id": 225,
+    "website": "https://sysmex.co.jp/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/health_diagnostic_equipment",
+        "title": "Diagnostic equipment",
+        "customer_type": "B2B",
+        "industry": "Medical equipment",
+        "source_url": "https://www.sysmex.co.jp/en/",
+        "quote": "diagnostic instruments",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "TD Bank US",
+    "directory_id": null,
+    "website": "https://td.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.td.com/us/en/personal-banking/checking-accounts/essential-banking/",
+        "quote": "TD Bank TD Essential Banking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Tech Mahindra",
+    "directory_id": 30,
+    "website": "https://techmahindra.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.techmahindra.com/services/application-services/",
+        "quote": "Application Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Tencent Cloud",
+    "directory_id": null,
+    "website": "https://tencentcloud.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://indonesia.tencentcloud.com/products/tchousep",
+        "quote": "Tencent Cloud TCHouse-P",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Teradata",
+    "directory_id": 59,
+    "website": "https://teradata.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://docs.teradata.com/r/Teradata-VantageCloud-Enterprise/Welcome-to-VantageCloud-Enterprise",
+        "quote": "VantageCloud Enterprise",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Toll Group",
+    "directory_id": null,
+    "website": "https://tollgroup.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.tollgroup.com/locations/emea/netherlands/ocean-freight",
+        "quote": "Ocean Freight",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Truist",
+    "directory_id": null,
+    "website": "https://truist.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.truist.com/checking/truist-confidence-banking",
+        "quote": "Truist Confidence Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "U.S. Bank",
+    "directory_id": null,
+    "website": "https://usbank.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.usbank.com/bank-accounts/checking-accounts/checkless-checking.html",
+        "quote": "U.S. Bank Safe Debit Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Unisys",
+    "directory_id": null,
+    "website": "https://unisys.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.unisys.com/solutions/cai/application-development-transformation-management/",
+        "quote": "Application Development and Transformation",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "UpCloud",
+    "directory_id": null,
+    "website": "https://upcloud.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://upcloud.com/global/products/linux-cloud-servers/",
+        "quote": "Cloud Servers",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "UPS",
+    "directory_id": 428,
+    "website": "https://ups.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://www.ups.com/us/en/supplychain/freight/ocean",
+        "quote": "Ocean Freight Shipping",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "UST",
+    "directory_id": 44,
+    "website": "https://ust.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.ust.com/en/what-we-do/strategy-implementation-operations/custom-application-engineering",
+        "quote": "Custom Application Development Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Valley National Bank",
+    "directory_id": null,
+    "website": "https://valley.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.valley.com/personal/banking/checking/journey-checking",
+        "quote": "Valley National Bank Valley Journey Checking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Verifone",
+    "directory_id": null,
+    "website": "https://verifone.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.verifone.com/verifone-payment-services/payment-gateway",
+        "quote": "Payment Gateway",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Virtusa",
+    "directory_id": 45,
+    "website": "https://virtusa.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.virtusa.com/services/engineer-automate/enterprise-platforms/sap-services/sap-application-management",
+        "quote": "SAP Application Management Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Vodafone Idea",
+    "directory_id": 378,
+    "website": "https://myvi.in/",
+    "offerings": [
+      {
+        "name": "mobile-consumer",
+        "title": "Consumer mobile plans",
+        "customer_type": "B2C",
+        "industry": "Telecommunications",
+        "source_url": "https://www.myvi.in/",
+        "quote": "mobile plans for you",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Vultr",
+    "directory_id": null,
+    "website": "https://vultr.com/",
+    "offerings": [
+      {
+        "name": "cloud-iaas",
+        "title": "Cloud virtual servers",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://docs.vultr.com/product-overviews/cloud-compute",
+        "quote": "Shared-CPU Cloud Virtual Machines",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Washington Trust",
+    "directory_id": null,
+    "website": "https://washtrust.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.washtrust.com/personal/checking-accounts",
+        "quote": "Washington Trust Simply Free Account",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Wells Fargo",
+    "directory_id": 106,
+    "website": "https://wellsfargo.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.wellsfargo.com/checking/clear-access-banking",
+        "quote": "Wells Fargo Clear Access Banking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Worldpay",
+    "directory_id": null,
+    "website": "https://worldpay.com/",
+    "offerings": [
+      {
+        "name": "payments",
+        "title": "Online payment processing",
+        "customer_type": "B2B",
+        "industry": "Payments",
+        "source_url": "https://www.worldpay.com/en-GB/products/worldpay-ecommerce",
+        "quote": "Online Payment Processing",
+        "markets": [
+          "GB"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Yellowbrick Data",
+    "directory_id": null,
+    "website": "https://yellowbrick.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Enterprise SQL data warehousing",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://docs.yellowbrick.com/6.9.3/getting_started/provisioning_data_warehouse.html",
+        "quote": "Provisioning the Data Warehouse",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Yusen Logistics",
+    "directory_id": null,
+    "website": "https://yusen-logistics.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Freight forwarding",
+        "customer_type": "B2B",
+        "industry": "Logistics",
+        "source_url": "https://blogs.yvf.yusen-logistics.com/ca/ocean-freight-forwarding",
+        "quote": "Ocean Freight Forwarding",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Zensar Technologies",
+    "directory_id": 38,
+    "website": "https://zensar.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.zensar.com/newsroom/press-releases/zensars-smart-application-development-and-maintenance-services-incorporate-artificial-intelligence",
+        "quote": "Application Development and Maintenance services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Zions Bank",
+    "directory_id": null,
+    "website": "https://zionsbank.com/",
+    "offerings": [
+      {
+        "name": "us-personal-checking",
+        "title": "US personal checking accounts",
+        "customer_type": "B2C",
+        "industry": "Banking",
+        "source_url": "https://www.zionsbank.com/personal/personal-checking/onbudget-banking/",
+        "quote": "Zions Bank OnBudget Banking",
+        "markets": [
+          "US"
+        ],
+        "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  }
+]

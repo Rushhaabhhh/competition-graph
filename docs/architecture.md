@@ -81,7 +81,7 @@ erDiagram
 | `runs`, `results` | Progress, terminal status, ranks, scores, feature values, explanations, and blockers |
 | `gold_pairs` | Separate storage for human relevance judgments |
 
-All runtime tables live in `data/src.storage.db`. The current interactive pool is assembled from the seed, catalog, local company details, observed hiring profiles, and provider discovery and enrichment. The `candidates` table records candidates associated with runs. The separate `peer_evidence` and `peer_signals` tables index reusable profiles by exact offering or observed skill. [SQLite schema](../src/storage/db.py) · [Persistence](../src/app/pipeline.py)
+All runtime tables live in `data/peerfinder.db`. The current interactive pool is assembled from the seed, catalog, local company details, observed hiring profiles, and provider discovery and enrichment. The `candidates` table records candidates associated with runs. The separate `peer_evidence` and `peer_signals` tables index reusable profiles by exact offering or observed skill. [SQLite schema](../src/storage/db.py) · [Persistence](../src/app/pipeline.py)
 
 ## 3. Company enrichment and weighted offering profiles
 
@@ -108,13 +108,15 @@ The catalog importer opens the upstream database read-only. It matches original 
 
 The logical hierarchy is **sector → industry → specific offering**. Each offering has a weight and a core or adjacent role. For example, the catalog translates an upstream `saas_crm` label into the seed’s `crm` tag. Other specific offering IDs retain their upstream taxonomy version to avoid accidental collisions. A broad industry label or a system-generated unspecified offering contributes context for discovery while leaving the specific-offering list empty. External catalog candidates remain scoped to their original discovery inputs.
 
+The app loads `data/verified_offerings.json` at startup. It stores source URLs, excerpts, buyer types, and known markets for reviewed directory companies and external providers. The US checking cohort uses first-party product pages and the Bank On certification directory. [Bank On certified accounts](https://joinbankon.org/accounts/)
+
 The local pool preserves the curated seed’s richer offerings and can add distinct imported offerings. It can also retrieve previously indexed candidates through their matching offering tags, including previously scoped external candidates. Observed hiring data is merged independently. During expansion, first-party company pages can fill missing business offerings, and supported public career boards can fill missing hiring evidence. A company's evidence can support one track while leaving the other track sparse. [Curated profiles](../src/profiling/seed.py) · [Catalog import and merge](../src/profiling/catalog.py) · [Profile enrichment](../src/discovery/providers.py)
 
 ## 4. Hiring ingestion and talent preprocessing
 
 ```mermaid
 flowchart LR
-    A["Verified employer and board mapping"] --> B["Greenhouse, Lever, Ashby<br/>or supplied Workday/custom JSON"]
+    A["Verified employer and board mapping"] --> B["Greenhouse, Lever, Ashby, Workday,<br/>SmartRecruiters or supplied JSON"]
     B --> C[("Dated raw snapshot")]
     C --> D["Deduplicate by requisition or job identifier"]
     D --> E["Normalize titles, HTML text, and locations"]
@@ -126,7 +128,7 @@ flowchart LR
     I --> J["Reusable skills index and talent ranking"]
 ```
 
-`src.hiring.jobs` collects published postings for a specified employer and board slug using the documented Greenhouse, Lever, or Ashby feed. Workday and custom sources can be imported as supplied JSON with an official source URL. Board mappings are explicit inputs. Coverage therefore depends on the employer boards that have been identified and collected.
+`src.hiring.jobs` collects published postings for a specified employer and board slug using the documented Greenhouse, Lever, or Ashby feed. The reviewed batch collector also samples postings from public Workday career sites where crawler rules allow collection. Each Workday snapshot retains the listing response and up to 15 distinct job descriptions. The batch collector also reads public SmartRecruiters postings, checks employer identities, and samples up to 15 descriptions. Custom sources can be imported as supplied JSON with an official source URL. Board mappings are explicit inputs. Coverage therefore depends on the employer boards that have been identified and collected.
 
 For each snapshot, preprocessing:
 
@@ -194,7 +196,7 @@ Both tracks score against the current candidate pool. The scoring corpus include
 | BM25 | 18% | Lexical relevance with `k1=1.5` and `b=0.75`, scaled as `BM25 / (BM25 + 3)` |
 | Text cosine | 20% | Cosine between the two TF-IDF profile vectors |
 
-The current business eligibility gate requires **first-party or trusted catalog evidence, at least one shared offering tag, and positive customer compatibility**. Unknown customer types contribute zero. Core and adjacent tags both participate. Geography raises the score when it overlaps. The implemented gate does not enforce a separate minimum weighted overlap or shared-country requirement. That distinction matters when interpreting the label **Direct Business Competitors** in the UI.
+The current business eligibility gate requires **first-party or trusted catalog evidence, at least one shared offering tag, and positive customer compatibility**. Each shared offering uses its own customer type when recorded and falls back to the company-level type. A shared offering qualifies only if its markets overlap when both records specify markets. Market similarity uses the stronger overlap between the shared offering and company geography. Core and adjacent tags both participate.
 
 ### Talent peers
 
@@ -233,21 +235,21 @@ The stdlib HTTP server serves a plain HTML/CSS/JavaScript app on loopback. The p
 
 `src.ranking.coverage` counts qualifying local candidates for each original company. It reads the stored catalog, seed, and observed hiring profiles. It performs no provider calls and exits nonzero when any input lacks 25 on either track. This measures **completion coverage**. Human judgments are needed to measure relevance. [Server routes](../src/app/server.py) · [Browser UI](../web/index.html) · [Offline coverage audit](../src/ranking/coverage.py)
 
-### Inspected snapshot
+### Offline coverage on 25 November 2026
 
 | Measure | Count |
 | --- | ---: |
 | Original input companies | 500 |
-| Catalog records | 525, including 25 scoped external candidates |
-| Catalog records with specific offering evidence | 153 |
-| Employer snapshots in the current observed hiring profiles | 5 |
-| Inputs with at least one business result in the offline audit | 116 |
-| Inputs with 25 business results | 13 |
-| Inputs with 25 talent results | 12 |
-| Inputs with both lists complete | 2 |
+| Catalog records | 636 |
+| Catalog records with specific offering evidence | 294 |
+| Directory employers with observed hiring and extracted skills | 113 |
+| Distinct postings across 114 directory employers with snapshots | 4,847 |
+| Inputs with at least one business result | 145 |
+| Inputs with at least one talent result | 121 |
+| Inputs with 25 business results | 53 |
+| Inputs with 25 talent results | 113 |
+| Inputs with both lists complete | 19 |
 | Human-graded pairs | 0 |
-
-The complete offline examples are **Salesforce** and **Microsoft**. **Tata Consultancy Services** has 25 business results and no qualifying talent peers in the inspected local pool. The observed snapshots contain 1,228 distinct postings across Cloudflare, Stripe, GitLab, Twilio, and Zscaler. Stripe is an external candidate and is outside the original 500-company picker.
 
 The main path to wider coverage is better source evidence. For business ranking, that means multiple specific offerings, customer and market facts, and larger verified pools for sparse sectors. For talent ranking, it means more verified career-board mappings and observed postings. A representative human-graded set can then determine whether changes such as a stricter substitution gate, local embeddings, or a cross-encoder actually improve quality.
 
@@ -270,7 +272,7 @@ From the Comp-Finder project root:
 
 # Index existing evidence and refresh the reviewed career-board manifest.
 .venv/bin/python -m src.discovery.inventory
-.venv/bin/python -m src.hiring.careers
+make hiring
 
 # Measure workbook coverage and run the tests.
 .venv/bin/python -m src.ranking.coverage --output data/coverage.json

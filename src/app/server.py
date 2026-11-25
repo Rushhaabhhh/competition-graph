@@ -17,6 +17,7 @@ import src.profiling.company_details as company_details
 import src.storage.db as db
 import src.app.pipeline as pipeline
 import src.discovery.providers as providers
+from src.profiling import verified_offerings
 from src.storage.paths import INDEX, ROOT
 
 def _ensure_directory(con):
@@ -25,6 +26,7 @@ def _ensure_directory(con):
     reviewed = ROOT / "config/reviewed_company_profiles.json"
     if reviewed.is_file():
         catalog.import_reviewed(con, reviewed)
+    verified_offerings.load(con)
 
 
 class Handler(BaseHTTPRequestHandler):
