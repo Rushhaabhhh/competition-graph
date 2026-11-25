@@ -4,6 +4,7 @@ Shared company IDs, caches, and results across both ranking tracks. Progress is
 tracked in the runs table so the UI can poll it.
 """
 import json
+import os
 import time
 import uuid
 
@@ -46,8 +47,15 @@ def _persist_profile(con, p):
                    VALUES(?,?,?,?,?,?,?,?,?)""",
                 (cid_, p.get("career_site"), json.dumps(p.get("roles")),
                  json.dumps(p.get("seniority")), json.dumps(p.get("skills")),
-                 json.dumps({"observed": [], "inferred": p.get("skills", [])}),
-                 json.dumps(p.get("geography")), json.dumps({}), time.time()))
+                 json.dumps({
+                       "observed": p.get("skills") or [] if p.get("hiring_evidence") == "observed" else [],
+                       "inferred": p.get("skills") or [] if p.get("hiring_evidence") != "observed" else [],
+                       "source_url": p.get("hiring_source_url"),
+                       "snapshot_date": p.get("hiring_snapshot_date"),
+                   }),
+                 json.dumps(p.get("hiring_geography") or p.get("geography")),
+                   json.dumps({p["hiring_snapshot_date"]: p["posting_count"]} if p.get("hiring_snapshot_date") else {}),
+                   time.time()))
     con.commit()
     return cid_
 
@@ -66,7 +74,19 @@ def _store_results(con, run_id, input_id, track, rows, blocker):
     con.commit()
 
 
+MAX_DISCOVERY_ROUNDS = 2
+
+
 def run(con, input_name, run_id=None):
+    """Run a search under a request budget shared by both tracks."""
+    limit = int(os.environ.get("PEERFINDER_MAX_PROVIDER_REQUESTS", "32"))
+    if not 0 <= limit <= 100:
+        raise ValueError("PEERFINDER_MAX_PROVIDER_REQUESTS must be between 0 and 100")
+    with providers.request_budget(limit):
+        return _run(con, input_name, run_id)
+
+
+def _run(con, input_name, run_id=None):
     run_id = run_id or uuid.uuid4().hex[:12]
     co = db.get_company(con, input_name)
     con.execute("""INSERT OR REPLACE INTO runs(id,input_company_id,status,progress,stage,
@@ -89,29 +109,50 @@ def run(con, input_name, run_id=None):
     _set(con, run_id, progress=0.5, stage="ranking (free seed pool)")
     biz_top, biz_block, tal_top, tal_block = _rank()
 
-    # Expand with paid providers only if the free pool fell short (spec item 4).
     diagnostics = []
-    if (biz_block or tal_block) and (providers.llm_available() or providers.websearch_available()):
-        _set(con, run_id, progress=0.65, stage="expanding candidate discovery")
-        ip, profiles = rank.build_pool(con, input_name, allow_web=True, diagnostics=diagnostics)
-        biz_top, biz_block, tal_top, tal_block = _rank()
+    pool = {db.canonical(p["name"]): p for p in profiles}
+    for round_number in range(MAX_DISCOVERY_ROUNDS):
+        for track in ("business", "talent"):
+            short = biz_block if track == "business" else tal_block
+            if not short or providers.budget_exhausted():
+                continue
+            if not (providers.llm_available() or providers.websearch_available()):
+                continue
+            _set(con, run_id, progress=0.65 + round_number * 0.1, stage=f"expanding {track} candidates")
+            updated, more = rank.build_pool(
+                con, input_name, allow_web=True, diagnostics=diagnostics, track=track, round_number=round_number, known_pool=pool,
+            )
+            ip = rank._extend_profile(ip, updated)
+            for p in more:
+                key = db.canonical(p["name"])
+                pool[key] = rank._extend_profile(pool.get(key), p)
+            profiles = list(pool.values())
+            biz_top, biz_block, tal_top, tal_block = _rank()
+        if not (biz_block or tal_block) or providers.budget_exhausted():
+            break
 
     if not tal_top and not ip.get("skills"):
         tal_block = "Talent peers: no hiring-skill evidence in the input profile."
 
     _set(con, run_id, progress=0.85, stage="persisting")
     _persist_profile(con, ip)
+    result_names = {db.canonical(row["name"]) for row in [*biz_top, *tal_top]}
     for p in profiles:
-        _persist_profile(con, p)
+        if db.canonical(p["name"]) in result_names:
+            _persist_profile(con, p)
+    rank._persist_candidates(con, ip, [p for p in profiles if db.canonical(p["name"]) in result_names])
     _store_results(con, run_id, co["id"] if co else None, "business", biz_top, biz_block)
     _store_results(con, run_id, co["id"] if co else None, "talent", tal_top, tal_block)
 
     messages = [item for item in (biz_block, tal_block) if item]
     if messages:
-        messages.extend(diagnostics)
+        messages.extend(dict.fromkeys(diagnostics))
+        if providers.budget_exhausted():
+            messages.append("Provider request budget exhausted.")
         messages.append(providers.provider_status())
     blocker = " ".join(messages) or None
-    _set(con, run_id, status="done", progress=1.0, stage="done", blocker=blocker)
+    status = "incomplete" if blocker else "done"
+    _set(con, run_id, status=status, progress=1.0, stage=status, blocker=blocker)
     return run_id
 
 

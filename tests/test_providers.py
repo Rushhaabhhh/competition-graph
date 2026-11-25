@@ -26,9 +26,9 @@ class ProviderExpansionTests(TestCase):
                 patch.object(providers, "_llm_json", side_effect=reply) as gateway,
             ):
                 first = pipeline.results(con, pipeline.run(con, "Stripe"))
-                self.assertEqual(gateway.call_count, 2)
+                self.assertEqual(gateway.call_count, 3)
                 second = pipeline.results(con, pipeline.run(con, "Stripe"))
-                self.assertEqual(gateway.call_count, 2)
+                self.assertEqual(gateway.call_count, 3)
             self.assertIn("Fixture Payments", [row["name"] for row in first["business"]])
             self.assertEqual(first["business"], second["business"])
             self.assertIn("AI Gateway configured", first["blocker"])
@@ -43,9 +43,10 @@ class ProviderExpansionTests(TestCase):
             ):
                 first = pipeline.results(con, pipeline.run(con, "Stripe"))
                 pipeline.run(con, "Stripe")
-            self.assertEqual(gateway.call_count, 2)
+            self.assertEqual(gateway.call_count, 4)
             self.assertIn("AI Gateway discovery failed (TimeoutError).", first["blocker"])
             self.assertIn("Business competitors: 2 of 25 qualified.", first["blocker"])
+            self.assertEqual(first["status"], "incomplete")
 
     def test_gateway_model_lookup_rejection_disables_calls_for_process(self):
         error = HTTPError(providers.GATEWAY, 403, "denied", None, None)

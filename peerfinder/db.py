@@ -28,7 +28,7 @@ def _load_env():
 
 _load_env()
 DB_PATH = os.environ.get("PEERFINDER_DB") or DATABASE
-CONFIG_VERSION = "cfg-v1"
+CONFIG_VERSION = "cfg-v2"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS companies (
@@ -64,6 +64,22 @@ CREATE TABLE IF NOT EXISTS talent_profiles (
     requirements_json TEXT,        -- observed vs inferred
     geo_json TEXT, hiring_volume_json TEXT,
     created_at REAL
+);
+CREATE TABLE IF NOT EXISTS catalog_profiles (
+    company_id INTEGER PRIMARY KEY REFERENCES companies(id),
+    record_json TEXT NOT NULL CHECK(json_valid(record_json))
+);
+CREATE TABLE IF NOT EXISTS job_snapshots (
+    company_id INTEGER NOT NULL REFERENCES companies(id),
+    snapshot_date TEXT NOT NULL,
+    source_url TEXT NOT NULL,
+    raw_json TEXT NOT NULL CHECK(json_valid(raw_json)),
+    PRIMARY KEY(company_id, snapshot_date, source_url)
+);
+CREATE TABLE IF NOT EXISTS observed_talent (
+    company_id INTEGER PRIMARY KEY REFERENCES companies(id),
+    snapshot_date TEXT NOT NULL,
+    record_json TEXT NOT NULL CHECK(json_valid(record_json))
 );
 CREATE TABLE IF NOT EXISTS cache (
     provider TEXT, query_hash TEXT, params_hash TEXT,
@@ -153,7 +169,7 @@ def get_company(con, name_or_id):
 
 def search_companies(con, q, limit=20):
     rows = con.execute(
-        "SELECT id,name FROM companies WHERE name LIKE ? ORDER BY length(name) LIMIT ?",
+        "SELECT id,name FROM companies WHERE sno IS NOT NULL AND name LIKE ? ORDER BY length(name),name LIMIT ?",
         (f"%{q}%", limit)).fetchall()
     return [{"id": r["id"], "name": r["name"]} for r in rows]
 

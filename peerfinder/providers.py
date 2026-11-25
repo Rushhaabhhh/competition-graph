@@ -14,6 +14,8 @@ import re
 import time
 import urllib.error
 import urllib.request
+from contextlib import contextmanager
+from contextvars import ContextVar
 
 from . import db
 from . import seed
@@ -22,6 +24,37 @@ GATEWAY = "https://ai-gateway.vercel.sh/v1"
 FIRECRAWL = "https://api.firecrawl.dev/v2/search"
 _MODEL_CACHE = {}
 _LLM_DEAD = None   # set to the reason string after a hard failure (e.g. 403 billing)
+
+
+_remaining_requests = ContextVar("remaining_provider_requests", default=None)
+
+
+class ProviderBudgetExhausted(RuntimeError):
+    """The current run has used its configured provider request allowance."""
+
+
+@contextmanager
+def request_budget(limit):
+    """Bound outbound requests for one search, including provider model lookup."""
+    token = _remaining_requests.set(limit)
+    try:
+        yield
+    finally:
+        _remaining_requests.reset(token)
+
+
+def budget_exhausted():
+    """Return whether the current run can start another outbound request."""
+    return _remaining_requests.get() == 0
+
+
+def _open(request, **options):
+    remaining = _remaining_requests.get()
+    if remaining == 0:
+        raise ProviderBudgetExhausted("Provider request limit reached")
+    if remaining is not None:
+        _remaining_requests.set(remaining - 1)
+    return urllib.request.urlopen(request, **options)
 
 
 # ---------- LLM provider ----------
@@ -41,7 +74,7 @@ def _pick_model():
         return _MODEL_CACHE["id"]
     req = urllib.request.Request(f"{GATEWAY}/models",
                                  headers={"Authorization": f"Bearer {_api_key()}"})
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with _open(req, timeout=20) as r:
         data = json.load(r)
     models = data if isinstance(data, list) else data.get("data", [])
     ids = [m["id"] for m in models]
@@ -97,7 +130,7 @@ def _chat(prompt, model):
     req = urllib.request.Request(f"{GATEWAY}/chat/completions", data=body,
                                  headers={"Authorization": f"Bearer {_api_key()}",
                                           "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as response:
+    with _open(req, timeout=120) as response:
         resp = json.load(response)
     return json.loads(resp["choices"][0]["message"]["content"]), model
 
@@ -125,7 +158,7 @@ def web_search(con, query, limit=5, scrape=False):
     req = urllib.request.Request(FIRECRAWL, data=json.dumps(body).encode(),
                                  headers={"Authorization": f"Bearer {_search_key()}",
                                           "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with _open(req, timeout=60) as r:
         resp = json.load(r)
     web = (resp.get("data") or {}).get("web", []) if isinstance(resp.get("data"), dict) else []
     hits = [{"title": h.get("title", ""), "description": h.get("description", ""),
@@ -217,12 +250,21 @@ def _websearch_enrich(con, name):
     return prof
 
 
-def _websearch_discover(con, name):
+def _websearch_discover(con, name, *, profile=None, track="business", round_number=0):
     """Propose candidate company names from competitor-list search results.
     Noisy by design; each name is re-enriched downstream and dropped if it has
     no verifiable offering evidence (self-verifying)."""
     names, qname = [], name.lower()
-    for q in (f"{name} competitors and alternatives", f"companies like {name}"):
+    context = profile or {}
+    offering = context.get("offering") or context.get("industry") or ""
+    if track == "talent":
+        terms = " ".join(context.get("skills", [])[:3])
+        queries = (f'"{name}" hiring competitors {terms}', f'{terms} {offering} employers hiring')
+    elif round_number:
+        queries = (f'"{name}" {offering} competitor market alternatives', f'{offering} service providers alternatives to "{name}"')
+    else:
+        queries = (f"{name} competitors and alternatives", f"companies like {name}")
+    for q in dict.fromkeys(queries):
         for h in web_search(con, q, limit=6):
             for m in _CAP.findall(f"{h['title']} {h['description']}"):
                 cand = m.strip()
@@ -255,13 +297,16 @@ def _offline_profile(name, aka):
 
 # ---------- public API ----------
 
-def enrich_company(con, name, aka=None, force=False):
+def enrich_company(con, name, aka=None, force=False, *, prefer_talent=False):
     """Return a normalized profile dict, with provider + confidence. Cached."""
     params = {"taxonomy": seed.TAXONOMY_VERSION, "op": "enrich"}
+    cached = None
     if not force:
         cached = db.cache_get(con, "enrich", name, params)
         if cached and not cached.get("unavailable"):
-            return cached
+            upgrade = prefer_talent and cached.get("provider") == "websearch" and llm_available()
+            if not upgrade:
+                return cached
 
     result = None
     # Prefer the free, curated seed before any paid provider (better + $0).
@@ -278,6 +323,8 @@ def enrich_company(con, name, aka=None, force=False):
             result["provider"] = "llm"
         except Exception:  # fall through to next provider
             result = None
+    if result is None and cached and not cached.get("unavailable"):
+        return cached
     if result is None and websearch_available():
         try:
             result = _websearch_enrich(con, name)
@@ -292,7 +339,9 @@ def enrich_company(con, name, aka=None, force=False):
     return result
 
 
-def discover_candidates(con, profile, limit=120, allow_web=False, diagnostics=None):
+def discover_candidates(
+    con, profile, limit=120, allow_web=False, diagnostics=None, *, track="business", round_number=0
+):
     """Companies beyond the input to consider. The free seed cluster is always
     included; paid providers (LLM/web) fire only when `allow_web` is set — i.e.
     the caller found the free pool couldn't fill 25 (spec item 4 expansion).
@@ -300,7 +349,10 @@ def discover_candidates(con, profile, limit=120, allow_web=False, diagnostics=No
     name = profile["name"]
     params = {"op": "discover", "sector": profile.get("sector"), "web": allow_web}
     if allow_web:
-        params.update(cache_version=2, gateway=llm_available(), firecrawl=websearch_available())
+        params.update(
+            cache_version=3, gateway=llm_available(), firecrawl=websearch_available(),
+            track=track, round=round_number, offering=profile.get("offering"),
+        )
     cached = db.cache_get(con, "discover", name, params)
     if cached is not None:
         return cached
@@ -309,7 +361,7 @@ def discover_candidates(con, profile, limit=120, allow_web=False, diagnostics=No
     failed = False
     if allow_web and llm_available():
         try:
-            raw, model = _llm_json(_discover_prompt(profile), {**params, "model": "pick"})
+            raw, model = _llm_json(_discover_prompt(profile, track, round_number), {**params, "model": "pick"})
             db.cache_put(con, "llm", f"discover:{name}", {**params, "model": model}, raw)
             names = [c.get("name") for c in raw.get("candidates", []) if c.get("name")]
         except Exception as exc:
@@ -318,7 +370,7 @@ def discover_candidates(con, profile, limit=120, allow_web=False, diagnostics=No
                 diagnostics.append(f"AI Gateway discovery failed ({_error_summary(exc)}).")
     if allow_web and len(names) < 25 and websearch_available():
         try:
-            names += _websearch_discover(con, name)
+            names += _websearch_discover(con, name, profile=profile, track=track, round_number=round_number)
         except Exception as exc:
             failed = True
             if diagnostics is not None:
@@ -351,11 +403,19 @@ def _enrich_prompt(name):
             'seniority (object fractions), career_site, confidence 0-1, evidence.')
 
 
-def _discover_prompt(profile):
-    return (f'List up to 40 real companies that are either direct competitors or '
-            f'talent competitors of "{profile["name"]}" (sector {profile.get("sector")}, '
-            f'offerings {[o["name"] for o in profile.get("offerings", [])][:6]}). '
-            'Return JSON {"candidates":[{"name":...}]}. Real companies only; no duplicates.')
+def _discover_prompt(profile, track, round_number):
+    peer = (
+        "employers with similar hiring requirements and skills" if track == "talent"
+        else "direct competitors with substitutable offerings for the same customers"
+    )
+    focus = "Prioritize specialist and regional matches." if round_number else "Prioritize strongest matches."
+    return (
+        f'List up to 40 real companies that are {peer} for "{profile["name"]}". '
+        f'Industry {profile.get("industry")}; offering {profile.get("offering")}; '
+        f'customer type {profile.get("customer_type")}; markets {profile.get("geography", [])[:6]}; '
+        f'skills {profile.get("skills", [])[:8]}. {focus} '
+        'Return JSON {"candidates":[{"name":...}]}. Real companies only; no duplicates.'
+    )
 
 
 def _normalize_llm_profile(name, raw):

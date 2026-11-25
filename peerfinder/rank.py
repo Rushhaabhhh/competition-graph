@@ -19,7 +19,7 @@ import re
 import time
 from collections import Counter
 
-from . import db
+from . import catalog, db
 from . import providers
 
 CONFIG = {
@@ -116,26 +116,58 @@ def _customer_sim(a, b):
 
 # ---------- pool ----------
 
-def build_pool(con, input_name, allow_web=False, diagnostics=None):
-    """Enrich input + discovered candidates; return (input_profile, [candidate_profiles]).
-    allow_web=True permits paid discovery/enrichment of non-seed candidates."""
-    ip = providers.enrich_company(con, input_name)
-    if ip.get("unavailable"):
-        return ip, []
-    cand_names = providers.discover_candidates(con, ip, allow_web=allow_web, diagnostics=diagnostics)
-    profiles, seen = [], set()
-    input_fam = db.canonical(ip["name"])
-    for nm in cand_names:
-        prof = providers.enrich_company(con, nm)
-        if prof.get("unavailable"):
-            continue
-        cid = db.canonical(prof["name"])
-        if cid == input_fam or cid in seen:   # remove corporate family + dedup
-            continue
-        seen.add(cid)
-        profiles.append(prof)
-    _persist_candidates(con, ip, profiles)
-    return ip, profiles
+def _extend_profile(local, remote):
+    if not local:
+        return remote
+    if not remote or remote.get("unavailable"):
+        return local
+    merged = {**local}
+    if not local.get("offerings"):
+        for key in ("offerings", "offering", "sector", "industry", "customer_type", "business_model", "capabilities", "evidence"):
+            if remote.get(key):
+                merged[key] = remote[key]
+        if remote.get("geography"):
+            merged["geography"] = sorted(set(local.get("geography", [])) | set(remote["geography"]))
+    if not local.get("skills") and remote.get("skills") and local.get("hiring_evidence") != "observed":
+        merged.update(
+            skills=remote["skills"], roles=remote.get("roles") or {},
+            seniority=remote.get("seniority") or {}, hiring_evidence="inferred",
+        )
+    return merged
+
+
+def build_pool(con, input_name, allow_web=False, diagnostics=None, *, track="business", round_number=0, known_pool=None):
+    """Reuse the shared local pool and extend it with candidates for one track."""
+    local = {db.canonical(p["name"]): p for p in catalog.local_pool(con, input_name)}
+    for key, profile in (known_pool or {}).items():
+        local[key] = _extend_profile(local.get(key), profile)
+    key = db.canonical(input_name)
+    ip = local.get(key)
+    has_evidence = ip and (ip.get("offerings") or ip.get("skills") or ip.get("industry") or ip.get("description"))
+    if not has_evidence or allow_web and not ip.get("offerings" if track == "business" else "skills"):
+        remote = providers.enrich_company(con, input_name, prefer_talent=track == "talent")
+        ip = _extend_profile(ip, remote)
+    if not ip or ip.get("unavailable"):
+        return ip or {"name": input_name, "unavailable": True}, []
+    if allow_web:
+        candidates = providers.discover_candidates(
+            con, ip, allow_web=True, diagnostics=diagnostics, track=track, round_number=round_number,
+        )
+        enriched = 0
+        for name in candidates:
+            candidate_id = db.canonical(name)
+            profile = local.get(candidate_id)
+            field = "offerings" if track == "business" else "skills"
+            if candidate_id == key or profile and profile.get(field):
+                continue
+            if providers.budget_exhausted() or enriched >= 12:
+                break
+            enriched += 1
+            fetched = providers.enrich_company(con, name, prefer_talent=track == "talent")
+            if fetched.get("unavailable"):
+                continue
+            local[candidate_id] = _extend_profile(profile, fetched)
+    return ip, [p for cid, p in local.items() if cid != key]
 
 
 def _persist_candidates(con, ip, profiles):
@@ -219,11 +251,13 @@ def rank_talent(ip, profiles):
         score = w["skills"] * skill + w["roles"] * roles + w["seniority"] * sen + w["cosine"] * cos
         # spec: talent competition evidence = overlapping distinctive hiring skills
         qualifies = bool(shared)
+        observed = ip.get("hiring_evidence") == p.get("hiring_evidence") == "observed"
+        evidence = "observed job postings" if observed else "inferred or curated hiring profiles"
         expl = (f"Competes for {len(shared)} skill(s): {', '.join(sorted(shared)[:4]) or '—'}; "
                 f"role-mix sim {roles:.2f}, seniority sim {sen:.2f}. "
-                f"[hiring-profile similarity — no authorized mobility-flow data, lower confidence]")
+                f"Hiring evidence: {evidence}.")
         scored.append({"name": p["name"], "score": round(score, 4), "qualifies": qualifies,
-                       "explanation": expl, "confidence": "low",
+                       "explanation": expl, "confidence": "medium" if observed else "low",
                        "features": {"skill_overlap": round(skill, 3),
                                     "role_sim": round(roles, 3), "seniority_sim": round(sen, 3),
                                     "cosine": round(cos, 3), "shared_skills": sorted(shared)[:6]}})

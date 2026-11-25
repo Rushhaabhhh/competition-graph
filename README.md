@@ -1,5 +1,7 @@
 # Company & Talent Peer Finder
 
+[Architecture guide](docs/architecture.md) walks through ingestion, both ranking tracks, and the browser workflow.
+
 Pick one company from the supplied 500-company workbook; get two ranked lists of
 25 — **direct business competitors** and **talent peers** — each row with rank,
 score, and an evidence-based explanation.
@@ -133,3 +135,66 @@ from generated `results`.
 A mobility graph and a new reranker need additional data or evidence of
 benefit. The offline app can use the first three improvements with its current
 scoring model.
+
+## Coverage rebuild and acceptance
+
+The browser submits one search. The worker ranks a shared local pool first,
+then expands business and talent separately for up to two rounds when either
+track is short. The LLM and web adapters reuse cached queries and share the
+`PEERFINDER_MAX_PROVIDER_REQUESTS` ceiling for the run (32 by default).
+Only workbook companies appear in the picker. A run is complete when both
+tracks contain 25 qualifying results.
+
+```mermaid
+flowchart LR
+  A[500 workbook companies] --> B[SQLite company directory]
+  C[Evidence-backed company profiles] --> D[Shared profile catalog]
+  E[Official job snapshots] --> F[Observed hiring profiles]
+  B --> G[Build local candidate pool]
+  D --> G
+  F --> G
+  G --> H[Rank business and talent]
+  H --> I{Both have 25}
+  I -- No --> J[Bounded expansion for short track]
+  J --> H
+  I -- Yes --> K[Store completed results]
+  J --> L[Store incomplete results if evidence runs out]
+```
+
+Import the existing profiling data when the sibling project is available:
+
+```bash
+.venv/bin/python -m peerfinder.catalog ../Competiton-Finder/data/db/profiling.sqlite3
+```
+
+The import matches original workbook IDs and names and retains scoped external
+candidates. It preserves specific offerings and evidence quotes. Broad
+industry labels provide query context. The importer does not convert an L2
+industry label into a direct offering claim.
+
+Collect a public posting board after verifying its employer mapping:
+
+```bash
+.venv/bin/python -m peerfinder.jobs Cloudflare --provider greenhouse --board cloudflare
+```
+
+For Workday, custom sources, or already collected data, pass `--file` and the
+official `--source-url`. The importer stores dated raw postings and derives
+skills and role/seniority mix after requisition deduplication. Observed hiring
+profiles take precedence over inferred or curated skills. Public posting
+sources include [Greenhouse](https://developers.greenhouse.io/job-board.html),
+[Lever](https://github.com/Lever/postings-api), and
+[Ashby](https://developers.ashbyhq.com/docs/public-job-posting-api).
+
+Audit every original input against stored evidence:
+
+```bash
+.venv/bin/python -m peerfinder.coverage --output data/coverage.json
+.venv/bin/python -m unittest discover -s tests
+```
+
+The audit makes zero provider calls and exits nonzero until all workbook
+inputs meet both targets. The full-coverage rollout needs verified offerings
+for sparse inputs, substantially more observed job boards, and a shared
+graded set to check relevance as recall expands. A result count alone does
+not establish ranking quality.

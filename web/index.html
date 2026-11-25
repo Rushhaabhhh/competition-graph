@@ -160,6 +160,8 @@ async function poll(id){
   const d = await (await fetch('/api/run?id=' + id)).json();
   $('#pbar').style.width = Math.round((d.progress||0)*100) + '%';
   $('#msg').textContent = d.status==='done' ? 'Done.'
+    : d.status==='incomplete' ? 'Search ended with fewer than 25 qualifying matches.'
+    : d.status==='blocked' ? 'Search blocked.'
     : d.status==='error' ? 'Error.' : 'Working — ' + (d.stage||'…');
   renderList($('#biz'), $('#bcount'), d.business);
   renderList($('#tal'), $('#tcount'), d.talent);

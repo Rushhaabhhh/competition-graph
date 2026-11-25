@@ -1,0 +1,264 @@
+# Comp-Finder architecture
+
+Comp-Finder accepts one company from a fixed 500-company workbook and ranks two independent candidate lists. **Business competitors** sell overlapping offerings to compatible customers. **Talent peers** compete for similar skills, roles, and seniority. The UI targets 25 companies per list and displays the rank, score, and reasoning. A run reaches completion when both tracks reach 25.
+
+This document describes the implementation and the data snapshot inspected on **25 November 2026**. The sibling **Competiton-Finder** project supplies an optional business-profile catalog. Comp-Finder runs its own search, ranking, API, and browser UI.
+
+## 1. Workflow at a glance
+
+```mermaid
+flowchart TD
+    A["Workbook<br/>500 company IDs and names"] --> B["Validate and normalize ID + name"]
+    B --> C["data/companies.json"]
+    C --> D[("SQLite company directory")]
+    E["Competiton-Finder profiles<br/>source evidence and weighted labels"] --> F["Verify input identity<br/>map equivalent offering tags"]
+    F --> G[("Shared business catalog")]
+    S["Curated seed profiles"] --> P["Build input profile and candidate pool"]
+    J["Official job boards or imported job JSON"] --> K["Snapshot, deduplicate, normalize"]
+    K --> L[("Observed hiring profiles")]
+    D --> P
+    G --> P
+    L --> P
+    UI["Browser company picker + Find Peers"] --> H["POST /api/find"]
+    H --> P
+    P --> BR["Business features, eligibility and ranking"]
+    P --> TR["Talent features, eligibility and ranking"]
+    BR --> Gate{"25 qualified on each track?"}
+    TR --> Gate
+    Gate -- Yes --> Complete["Complete run"]
+    Gate -- "Search capacity remains" --> X["Expand the short track<br/>AI Gateway, then Firecrawl"]
+    X <--> Cache[("Provider cache and request budget")]
+    X --> P
+    Gate -- "Evidence or search capacity exhausted" --> Incomplete["Incomplete run + reason"]
+    Complete --> R[("Run and ranked results")]
+    Incomplete --> R
+    R --> AP["GET /api/run?id=…"]
+    AP --> UI2["Two ranked lists with scores,<br/>confidence and explanations"]
+```
+
+The batch path builds durable input data. The interactive path reads those inputs, reuses cached evidence, and expands the candidate pool on demand. Retrieval determines which companies can be considered. Eligibility determines which can appear in a list. The weighted scorers order the companies that qualify.
+
+## 2. Inputs, ingestion, and storage
+
+### Directory ingestion
+
+The usable workbook is `data/raw/500 Companies list(1).xlsx`. Its two columns are `S.No.` and `Company Name`. `data/raw/500 companies data.xlsx` is an empty file retained with the originals.
+
+1. `peerfinder.directory` reads the workbook with `openpyxl` in read-only mode.
+2. It validates positive integer IDs, normalizes names to Unicode NFC, collapses whitespace, and rejects duplicate IDs or normalized names.
+3. It writes `data/companies.json` with **only** `id` and `name`.
+4. `peerfinder.db` loads that JSON into SQLite. The workbook ID becomes `companies.sno`. The SQLite primary key `companies.id` links profiles, snapshots, and results. Re-import uses the canonical identity to retain existing SQLite IDs.
+5. The search API filters to `sno IS NOT NULL`. An external company can have a canonical ID and appear in results independently of the original directory.
+
+The workbook establishes membership and identity. It has no company descriptions, offering labels, job postings, or headcount fields. [Directory validation](../peerfinder/directory.py) · [Directory loader](../peerfinder/db.py)
+
+### Database relationships
+
+```mermaid
+erDiagram
+    COMPANIES ||--o| CATALOG_PROFILES : imported_company_evidence
+    COMPANIES ||--o| PROFILES : persisted_business_profile
+    COMPANIES ||--o| TALENT_PROFILES : persisted_talent_profile
+    COMPANIES ||--o{ JOB_SNAPSHOTS : historical_postings
+    COMPANIES ||--o| OBSERVED_TALENT : latest_normalized_snapshot
+    COMPANIES ||--o{ CANDIDATES : discovered_for_input
+    COMPANIES ||--o{ RUNS : queried_company
+    RUNS ||--o{ RESULTS : business_and_talent_rows
+    COMPANIES ||--o{ RESULTS : ranked_candidate
+```
+
+| Table | Purpose |
+| --- | --- |
+| `companies` | Canonical identity, workbook number where applicable, website, scale fields, and source metadata |
+| `catalog_profiles` | Imported offering tags, sector, industry, business attributes, provenance, and optional external input scope |
+| `profiles`, `talent_profiles` | Profiles saved for the selected input and companies shown in results |
+| `job_snapshots` | Raw posting payloads by employer, date, and source URL |
+| `observed_talent` | Latest normalized hiring features from posting snapshots |
+| `cache` | Provider, query and parameter hashes, plus responses used by enrichment and discovery |
+| `candidates` | Logged associations between a query company and candidates, including source and offering context |
+| `runs`, `results` | Progress, terminal status, ranks, scores, feature values, explanations, and blockers |
+| `gold_pairs` | Separate storage for human relevance judgments |
+
+All runtime tables live in `data/peerfinder.db`. The current interactive pool is assembled from the seed, catalog, observed hiring profiles, and provider discovery and enrichment. The `candidates` table records candidates persisted by completed or incomplete runs. Its bucket and market indexes are available for a future cross-query lookup. [SQLite schema](../peerfinder/db.py) · [Persistence](../peerfinder/pipeline.py)
+
+## 3. Company enrichment and weighted offering profiles
+
+Comp-Finder has three business evidence paths.
+
+| Source | How it enters the system |
+| --- | --- |
+| Curated seed | 36 profiles with company names, weighted offering tags, customer types, capabilities, geography, and curated hiring features |
+| Imported catalog | Reads evidence from the sibling project’s profiling SQLite database, including active taxonomy labels and already verified, scoped external candidates |
+| On-demand provider | Uses cached enrichment or queries AI Gateway. Firecrawl can use search results and page text to produce keyword-based business features. |
+
+The catalog importer opens the upstream database read-only. It matches original rows on workbook source ID and normalized name. Upstream `label_run` precedence is human, then LLM, then rules, with the newest valid run preferred within a source. Comp-Finder imports the specific offering labels and supporting quotes from that run.
+
+The logical hierarchy is **sector → industry → specific offering**. Each offering has a weight and a core or adjacent role. For example, the catalog translates an upstream `saas_crm` label into the seed’s `crm` tag. Other specific offering IDs retain their upstream taxonomy version to avoid accidental collisions. A broad industry label or a system-generated unspecified offering contributes context for discovery while leaving the specific-offering list empty. External catalog candidates remain scoped to their original discovery inputs.
+
+The local pool preserves the curated seed’s richer offerings and can add distinct imported offerings. Observed hiring data is merged independently. When a track needs evidence during expansion, a remote profile can fill missing offerings or inferred hiring skills. A company's evidence can support one track while leaving the other track sparse. [Curated profiles](../peerfinder/seed.py) · [Catalog import and merge](../peerfinder/catalog.py) · [Profile enrichment](../peerfinder/providers.py)
+
+## 4. Hiring ingestion and talent preprocessing
+
+```mermaid
+flowchart LR
+    A["Verified employer and board mapping"] --> B["Greenhouse, Lever, Ashby<br/>or supplied Workday/custom JSON"]
+    B --> C[("Dated raw snapshot")]
+    C --> D["Deduplicate by requisition or job identifier"]
+    D --> E["Normalize titles, HTML text, and locations"]
+    E --> F["Rule-based role and seniority categories"]
+    E --> G["Controlled skill aliases"]
+    F --> H["Normalized employer hiring profile"]
+    G --> H
+    H --> I["Prefer observed evidence over<br/>curated or inferred hiring signals"]
+    I --> J["Talent candidate ranking"]
+```
+
+`peerfinder.jobs` collects published postings for a specified employer and board slug using the documented Greenhouse, Lever, or Ashby feed. Workday and custom sources can be imported as supplied JSON with an official source URL. Board mappings are explicit inputs. Coverage therefore depends on the employer boards that have been identified and collected.
+
+For each snapshot, preprocessing:
+
+1. Stores the raw JSON and snapshot date.
+2. Keeps one posting per requisition identifier, falling back to other source posting identifiers where necessary.
+3. Removes markup from descriptions and matches role families such as backend, data, ML, SRE, and design from titles.
+4. Maps explicit seniority terms and normalizes the recognized role and seniority counts into separate distributions.
+5. Extracts skills using a controlled dictionary, including aliases such as `K8s → kubernetes`. It counts each skill once per distinct posting.
+6. Retains hiring locations, posting count, normalized features, and source URL. The latest observed snapshot supplies the hiring profile for ranking.
+
+The talent scorer uses the **set of observed skills** and the normalized distributions. Posting counts, skill counts, and hiring geography remain available for analysis. They have no direct weight in the current formula. Historical snapshots provide the data needed for future trend features. A current recorded snapshot can be small because only positions exposed by that feed are counted. [Job collectors and preprocessing](../peerfinder/jobs.py) · [Talent scoring](../peerfinder/rank.py#L233)
+
+## 5. Search orchestration, expansion, and caching
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant S as HTTP server
+    participant W as Search worker
+    participant D as SQLite
+    participant P as Providers
+
+    B->>S: GET /api/search?q=…
+    S->>D: Look up original directory names
+    S-->>B: Matching names and IDs
+    B->>S: POST /api/find with company
+    S-->>B: run_id
+    S->>W: Start background search
+    W->>D: Build profile and local pool
+    W->>W: Rank both tracks
+    loop Up to two rounds for short tracks
+        W->>D: Look up cached discovery and enrichment
+        opt Cache miss and request budget available
+            W->>P: Track-specific LLM or web search
+            P-->>W: Candidate names and company evidence
+            W->>D: Cache usable responses
+        end
+        W->>W: Merge candidates and rerank both lists
+    end
+    W->>D: Save results and terminal status
+    B->>S: GET /api/run?id=…
+    S-->>B: Progress, result lists, and blocker if present
+```
+
+**Initial pass.** The ranker loads the shared local pool, excludes the input itself, and matches by canonical name. For an input with very little local evidence, the worker can use the configured enrichment provider before ranking. The local pass uses the already imported or curated profiles, including scoped external catalog candidates and observed hiring profiles.
+
+**Track expansion.** Each round checks the actual number of qualified business and talent results. Business discovery looks for substitutable offerings and compatible customers. Talent discovery uses hiring and skill context. An LLM candidate request includes the company, industry, offering, markets, or skills as appropriate. Firecrawl can propose names from related-company results and then enrich candidates from returned text. The discovery path can fall back to Firecrawl when the LLM is unavailable or proposes too few names. Candidate names still pass through the profile and ranker before they can qualify.
+
+**Cost and retries.** Both tracks share a per-search request ceiling. The default is 32 and is configured with `PEERFINDER_MAX_PROVIDER_REQUESTS`. The worker allows up to two rounds and caps candidate enrichment attempts within a track expansion. Cache lookups occur before provider requests. Expanded cache keys include track, round, provider availability, offering context, and a cache version. Failed and seed-only expanded lists are eligible for retry. A rejected Gateway key or quota response can disable that provider for the remainder of the server process. Provider errors and candidate shortfalls appear as distinct messages.
+
+**Limit of verification.** Imported external catalog records come from the upstream verified pool. On-demand LLM and web profiles have weaker evidence in some cases. The web path uses keyword matches over search and scraped text. True corporate-family resolution and independently checked offering evidence for every live discovery candidate are still coverage and quality work. [Search worker](../peerfinder/pipeline.py) · [Provider code](../peerfinder/providers.py) · [Candidate pool](../peerfinder/rank.py#L139)
+
+## 6. Scoring, qualification, and reranking
+
+Both tracks score against the current candidate pool. The scoring corpus includes the selected input and the available candidates. Text consists of industry, sector, offering tags, capabilities, and business model. Tokens are lowercased alphanumeric terms. This is a local lexical/vector implementation with BM25 and **TF-IDF cosine**. Scores and explanations can change as the candidate pool changes because document frequencies are recalculated for that pool.
+
+### Business competitors
+
+| Feature | Weight | Calculation |
+| --- | ---: | --- |
+| Offering overlap | 40% | Weighted Jaccard, the sum of minimum tag weights divided by the sum of maximum tag weights |
+| Customer compatibility | 12% | 1 for equal nonblank types, 0.5 for B2B versus B2B2C, otherwise 0 |
+| Market overlap | 10% | Jaccard overlap between normalized geography strings |
+| BM25 | 18% | Lexical relevance with `k1=1.5` and `b=0.75`, scaled as `BM25 / (BM25 + 3)` |
+| Text cosine | 20% | Cosine between the two TF-IDF profile vectors |
+
+The current business eligibility gate requires **at least one shared offering tag and positive customer compatibility**. Core and adjacent tags both participate. Geography raises the score when it overlaps. The implemented gate does not enforce a separate minimum weighted overlap or shared-country requirement. That distinction matters when interpreting the label **Direct Business Competitors** in the UI.
+
+### Talent peers
+
+| Feature | Weight | Calculation |
+| --- | ---: | --- |
+| Skill overlap | 45% | IDF-weighted Jaccard over skill sets, reducing the influence of widely shared skills |
+| Role mix | 20% | One minus normalized L1 distance between role distributions |
+| Seniority mix | 15% | One minus normalized L1 distance between seniority distributions |
+| Text cosine | 20% | TF-IDF cosine from company profile text |
+
+The talent gate requires a shared skill. If both profiles have observed postings, the explanation cites observed hiring evidence and returns medium confidence. If either uses curated or inferred features, the result is low confidence. The implementation has no mobility-flow or PageRank component, and the score is a similarity measure rather than a calibrated probability.
+
+### Final ordering
+
+1. Compute features and the weighted score for each candidate, then round the score to four decimals.
+2. Sort by score descending and company name as the deterministic tie-breaker.
+3. Filter to candidates that pass the track’s eligibility rule.
+4. Take the first 25 and assign contiguous ranks. Record a blocker if fewer qualify.
+5. Store the component values and generate the displayed sentence from the shared offerings, customers, or hiring signals.
+
+For one offline **Salesforce → Zendesk** example from the current catalog, Zendesk has offering overlap **0.486**, customer compatibility **1.000**, market overlap **1.000**, scaled BM25 **0.890**, and cosine **0.379**. The weighted score is **0.6506**, placing it first in that business run. Salesforce’s first talent match in the same run was **ServiceNow**, with **0.8953** and low confidence because the profile features were curated or inferred. [Scoring and reranking code](../peerfinder/rank.py)
+
+## 7. Storage, browser output, and measurement
+
+Each run has an ID and stores its input company, progress, stage, configuration version, and blocker. Result rows store candidate IDs, rank, score, explanation, confidence, and the feature breakdown for each track. Generated results are separate from human `gold_pairs`.
+
+The stdlib HTTP server serves a plain HTML/CSS/JavaScript app on loopback. The page autocompletes company names, starts a run with one button, and polls for progress and results. Each panel shows its own count and ranked rows. The user sees partial evidence when a run is incomplete, with a distinct explanation.
+
+| Status | Meaning |
+| --- | --- |
+| `running` | Input profiling, ranking, expansion, or persistence is underway |
+| `done` | Both lists have 25 qualifying results |
+| `incomplete` | At least one list is short after available expansion |
+| `blocked` | The worker could not build a usable input profile |
+| `error` | The worker encountered an unexpected failure |
+
+`peerfinder.coverage` counts qualifying local candidates for each original company. It reads the stored catalog, seed, and observed hiring profiles. It performs no provider calls and exits nonzero when any input lacks 25 on either track. This measures **completion coverage**. Human judgments are needed to measure relevance. [Server routes](../peerfinder/server.py) · [Browser UI](../web/index.html) · [Offline coverage audit](../peerfinder/coverage.py)
+
+### Inspected snapshot
+
+| Measure | Count |
+| --- | ---: |
+| Original input companies | 500 |
+| Catalog records | 525, including 25 scoped external candidates |
+| Catalog records with specific offering evidence | 150 |
+| Employer snapshots in the current observed hiring profiles | 2 |
+| Inputs with at least one business result in the offline audit | 126 |
+| Inputs with 25 business results | 3 |
+| Inputs with 25 talent results | 11 |
+| Inputs with both lists complete | 2 |
+| Human-graded pairs | 0 |
+
+The complete offline examples are **Salesforce** and **Microsoft**. **Tata Consultancy Services** has 25 business results and no qualifying talent peers in the inspected local pool. The observed snapshots contain 480 distinct Cloudflare postings and 2 Stripe postings. Stripe is an external candidate and is outside the original 500-company picker.
+
+The main path to wider coverage is better source evidence. For business ranking, that means multiple specific offerings, customer and market facts, and larger verified pools for sparse sectors. For talent ranking, it means more verified career-board mappings and observed postings. A representative human-graded set can then determine whether changes such as a stricter substitution gate, local embeddings, or a cross-encoder actually improve quality.
+
+## 8. Run and inspect the pipeline
+
+From the Comp-Finder project root:
+
+```bash
+# Recreate the two-field directory from the source workbook if needed.
+.venv/bin/python -m peerfinder.directory
+.venv/bin/python -m peerfinder.db
+
+# Refresh business catalog evidence from the sibling project.
+.venv/bin/python -m peerfinder.catalog ../Competiton-Finder/data/db/profiling.sqlite3
+
+# Collect a dated snapshot for a known public employer board.
+.venv/bin/python -m peerfinder.jobs Cloudflare --provider greenhouse --board cloudflare
+
+# Measure workbook coverage and run the tests.
+.venv/bin/python -m peerfinder.coverage --output data/coverage.json
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python -m tests.test_app
+
+# Start the browser interface.
+.venv/bin/python -m peerfinder.server
+```
+
+Open `http://127.0.0.1:8000` and select **Salesforce** to trace a complete search. Use **Tata Consultancy Services** to inspect the distinction between a full business list and missing talent evidence. Provider configuration lives in Comp-Finder’s local `.env`. [Installation and provider setup](../README.md)

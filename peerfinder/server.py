@@ -62,7 +62,8 @@ class Handler(BaseHTTPRequestHandler):
         if not company:
             return self._json(400, {"error": "company required"})
         con = db.connect()
-        if not db.get_company(con, company):
+        selected = db.get_company(con, company)
+        if not selected or selected["sno"] is None:
             con.close()
             return self._json(404, {"error": f'"{company}" is not in the 500-company directory'})
         import uuid
@@ -72,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
         def _worker():
             c = db.connect()
             try:
-                pipeline.run(c, company, run_id)
+                pipeline.run(c, selected["name"], run_id)
             except Exception as e:
                 c.execute("UPDATE runs SET status='error', blocker=? WHERE id=?",
                           (f"internal error: {e}", run_id))
