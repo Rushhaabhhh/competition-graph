@@ -19,8 +19,11 @@ import re
 import time
 from collections import Counter
 
-from . import catalog, company_details, db, evidence
-from . import providers
+import src.profiling.catalog as catalog
+import src.profiling.company_details as company_details
+import src.storage.db as db
+import src.profiling.evidence as evidence
+import src.discovery.providers as providers
 
 CONFIG = {
     "business": {"offering": 0.40, "customer": 0.12, "market": 0.10, "bm25": 0.18, "cosine": 0.20},

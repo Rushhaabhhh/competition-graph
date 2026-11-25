@@ -17,7 +17,11 @@ import urllib.request
 from contextlib import contextmanager
 from contextvars import ContextVar
 
-from . import company_details, db, evidence, jobs, seed
+import src.profiling.company_details as company_details
+import src.storage.db as db
+import src.profiling.evidence as evidence
+import src.hiring.jobs as jobs
+import src.profiling.seed as seed
 
 GATEWAY = "https://ai-gateway.vercel.sh/v1"
 FIRECRAWL = "https://api.firecrawl.dev/v2/search"

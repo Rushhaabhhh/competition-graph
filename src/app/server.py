@@ -12,9 +12,12 @@ import threading
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import catalog, company_details, db
-from . import pipeline, providers
-from .paths import INDEX, ROOT
+import src.profiling.catalog as catalog
+import src.profiling.company_details as company_details
+import src.storage.db as db
+import src.app.pipeline as pipeline
+import src.discovery.providers as providers
+from src.storage.paths import INDEX, ROOT
 
 def _ensure_directory(con):
     db.load_directory(con)
@@ -39,16 +42,22 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         qs = urllib.parse.parse_qs(parsed.query)
-        con = db.connect()
-        if parsed.path == "/":
-            with INDEX.open("rb") as f:
-                body = f.read()
+        static_files = {
+            "/": (INDEX, "text/html; charset=utf-8"),
+            "/styles.css": (INDEX.parent / "styles.css", "text/css; charset=utf-8"),
+            "/app.js": (INDEX.parent / "app.js", "text/javascript; charset=utf-8"),
+        }
+        if parsed.path in static_files:
+            path, content_type = static_files[parsed.path]
+            body = path.read_bytes()
             self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
-        elif parsed.path == "/api/search":
+            return
+        con = db.connect()
+        if parsed.path == "/api/search":
             self._json(200, db.search_companies(con, qs.get("q", [""])[0]))
         elif parsed.path == "/api/run":
             res = pipeline.results(con, qs.get("id", [""])[0])

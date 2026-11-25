@@ -10,9 +10,10 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
-from . import db, evidence
-from .directory import read_json, validate_directory
-from .paths import COMPANY_DETAILS, DIRECTORY
+import src.storage.db as db
+import src.profiling.evidence as evidence
+from src.profiling.directory import read_json, validate_directory
+from src.storage.paths import COMPANY_DETAILS, DIRECTORY
 
 
 def _clean(value: str | None, limit: int) -> str | None:

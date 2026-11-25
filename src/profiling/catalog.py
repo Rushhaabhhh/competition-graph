@@ -6,7 +6,10 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from . import company_details, db, evidence, inventory
+import src.profiling.company_details as company_details
+import src.storage.db as db
+import src.profiling.evidence as evidence
+import src.discovery.inventory as inventory
 
 # Translate only equivalent offerings. Broader industry labels remain context.
 OFFERING_MAP = {

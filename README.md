@@ -11,27 +11,23 @@ score, and an evidence-based explanation.
 From the project root:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m peerfinder.company_details
-.venv/bin/python -m tests.test_app
-.venv/bin/python -m peerfinder.server
+make setup
+make web
 ```
 
 Open http://127.0.0.1:8000 and search for **Salesforce** to see both offline
-lists. Use `PORT=8001 .venv/bin/python -m peerfinder.server` if port 8000 is in use.
+lists. Use `PORT=8001 make web` if port 8000 is in use.
 The server listens on loopback. Stop it with Ctrl+C.
 
 ## Data and layout
 
-- `data/raw/500 Companies list(1).xlsx` has 500 unique company IDs and names.
+- `data/raw/500 companies data.xlsx` has 500 unique company IDs and names.
   It is the usable source for this directory. It contains no enrichment fields,
   and this check does not verify the companies' current legal names.
-- `data/raw/500 companies data.xlsx` is a zero-byte file retained for reference.
 - `data/companies.json` contains only `id` and `name`. IDs retain their workbook values.
   The exporter normalizes Unicode and whitespace and rejects duplicate IDs or
   normalized names. The current workbook did not require any display-name edits.
-  Regenerate the JSON with `.venv/bin/python -m peerfinder.directory`.
+  Regenerate the JSON with `.venv/bin/python -m src.profiling.directory`.
 - `data/company_details.json` is the local company snapshot copied from
   Competiton-Finder's `company_info` table. It keeps websites, descriptions,
   reported industries, specialties, headquarters, country codes, size,
@@ -41,7 +37,7 @@ The server listens on loopback. Stop it with Ctrl+C.
 - `data/peerfinder.db` holds the directory, a `company_details` table linked by
   company ID, weighted profiles, cached evidence, and results. The server loads
   both local JSON files at startup. The import preserves existing company IDs.
-- `peerfinder/` contains the Python app, `web/` the browser interface, and
+- `src/` contains the Python app, `web/` the browser interface, and
   `tests/` the offline acceptance checks.
 
 ## How enrichment and discovery work
@@ -74,8 +70,8 @@ If the selected company lacks offering or hiring evidence, the app tries
 to obtain that track's input profile before expanding candidates.
 
 ```bash
-.venv/bin/python -m peerfinder.inventory
-.venv/bin/python -m peerfinder.careers
+.venv/bin/python -m src.discovery.inventory
+.venv/bin/python -m src.hiring.careers
 ```
 
 The first command indexes existing trusted catalog and hiring records.
@@ -173,7 +169,7 @@ flowchart LR
 Import the existing profiling data when the sibling project is available:
 
 ```bash
-.venv/bin/python -m peerfinder.catalog ../Competiton-Finder/data/db/profiling.sqlite3
+.venv/bin/python -m src.profiling.catalog ../Competiton-Finder/data/db/profiling.sqlite3
 ```
 
 The import matches original workbook IDs and names and retains scoped external
@@ -184,7 +180,7 @@ industry label into a direct offering claim.
 Collect a public posting board after verifying its employer mapping:
 
 ```bash
-.venv/bin/python -m peerfinder.jobs Cloudflare --provider greenhouse --board cloudflare
+.venv/bin/python -m src.hiring.jobs Cloudflare --provider greenhouse --board cloudflare
 ```
 
 For Workday, custom sources, or already collected data, pass `--file` and the
@@ -198,7 +194,7 @@ sources include [Greenhouse](https://developers.greenhouse.io/job-board.html),
 Audit every original input against stored evidence:
 
 ```bash
-.venv/bin/python -m peerfinder.coverage --output data/coverage.json
+.venv/bin/python -m src.ranking.coverage --output data/coverage.json
 .venv/bin/python -m unittest discover -s tests
 ```
 

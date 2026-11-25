@@ -3,7 +3,7 @@
 import re
 from urllib.parse import urlsplit
 
-from . import db
+import src.storage.db as db
 
 _DIRECTORY_HOSTS = {
     "linkedin.com", "wikipedia.org", "crunchbase.com", "glassdoor.com", "g2.com",

@@ -7,8 +7,9 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
-from . import db, jobs
-from .paths import ROOT
+import src.storage.db as db
+import src.hiring.jobs as jobs
+from src.storage.paths import ROOT
 
 
 def collect(con, manifest):

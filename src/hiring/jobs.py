@@ -10,7 +10,9 @@ from collections import Counter
 from contextlib import closing
 from datetime import date
 
-from . import db, evidence, inventory
+import src.storage.db as db
+import src.profiling.evidence as evidence
+import src.discovery.inventory as inventory
 
 ENDPOINTS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true",

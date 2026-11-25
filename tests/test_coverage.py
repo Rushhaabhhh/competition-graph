@@ -4,7 +4,10 @@ import json
 from contextlib import closing
 from unittest import TestCase
 
-from peerfinder import catalog, db, jobs, inventory
+import src.profiling.catalog as catalog
+import src.storage.db as db
+import src.hiring.jobs as jobs
+import src.discovery.inventory as inventory
 
 
 class CoverageTests(TestCase):

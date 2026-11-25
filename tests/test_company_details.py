@@ -7,8 +7,12 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from peerfinder import catalog, company_details, db, providers, rank
-from peerfinder.paths import COMPANY_DETAILS
+import src.profiling.catalog as catalog
+import src.profiling.company_details as company_details
+import src.storage.db as db
+import src.discovery.providers as providers
+import src.ranking.rank as rank
+from src.storage.paths import COMPANY_DETAILS
 
 
 class CompanyDetailsTests(TestCase):

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from unicodedata import normalize
 
-from .paths import DIRECTORY, WORKBOOK
+from src.storage.paths import DIRECTORY, WORKBOOK
 
 
 def validate_directory(rows: list[dict]) -> list[dict]:

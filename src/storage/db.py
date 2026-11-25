@@ -9,8 +9,8 @@ import sqlite3
 import time
 from pathlib import Path
 
-from .directory import read_json, read_workbook
-from .paths import DATABASE, DIRECTORY, ROOT
+from src.profiling.directory import read_json, read_workbook
+from src.storage.paths import DATABASE, DIRECTORY, ROOT
 
 def _load_env():
     """Load .env (KEY=VALUE lines) into os.environ without clobbering real env."""

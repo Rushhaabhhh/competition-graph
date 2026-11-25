@@ -4,9 +4,12 @@ Asserts: directory loads 500; a pilot search yields 25 unique per list;
 rankings+explanations are reproducible; an unchanged rerun reuses cached
 source calls; gold pairs stay separate from generated results.
 """
-from peerfinder import company_details, db, pipeline, providers
-from peerfinder.directory import read_json, read_workbook
-from peerfinder.paths import DIRECTORY, WORKBOOK
+import src.profiling.company_details as company_details
+import src.storage.db as db
+import src.app.pipeline as pipeline
+import src.discovery.providers as providers
+from src.profiling.directory import read_json, read_workbook
+from src.storage.paths import DIRECTORY, WORKBOOK
 
 
 def main():

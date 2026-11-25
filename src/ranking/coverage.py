@@ -6,7 +6,9 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from . import catalog, db, rank
+import src.profiling.catalog as catalog
+import src.storage.db as db
+import src.ranking.rank as rank
 
 
 def evaluate(con):

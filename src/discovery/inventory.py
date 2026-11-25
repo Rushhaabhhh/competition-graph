@@ -4,7 +4,8 @@ import argparse
 import json
 from contextlib import closing
 
-from . import db, evidence
+import src.storage.db as db
+import src.profiling.evidence as evidence
 
 
 def signals(profile, track):

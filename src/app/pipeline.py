@@ -8,8 +8,12 @@ import os
 import time
 import uuid
 
-from . import db
-from . import evidence, inventory, providers, rank, seed
+import src.storage.db as db
+import src.profiling.evidence as evidence
+import src.discovery.inventory as inventory
+import src.discovery.providers as providers
+import src.ranking.rank as rank
+import src.profiling.seed as seed
 
 
 def _set(con, run_id, **kw):

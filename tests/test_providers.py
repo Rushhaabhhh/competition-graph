@@ -5,7 +5,10 @@ from unittest import TestCase
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from peerfinder import db, pipeline, providers, seed
+import src.storage.db as db
+import src.app.pipeline as pipeline
+import src.discovery.providers as providers
+import src.profiling.seed as seed
 
 
 class ProviderExpansionTests(TestCase):
@@ -135,8 +138,8 @@ class SearchLatencyTests(TestCase):
     def test_missing_input_skills_skip_talent_candidates_and_publish_local_results(self):
         with closing(db.connect(":memory:")) as con:
             db.load_directory(con)
-            from peerfinder import catalog
-            from peerfinder.paths import ROOT
+            import src.profiling.catalog as catalog
+            from src.storage.paths import ROOT
 
             catalog.import_reviewed(con, ROOT / "config/reviewed_company_profiles.json")
 
