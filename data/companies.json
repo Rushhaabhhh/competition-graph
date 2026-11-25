@@ -1,0 +1,2002 @@
+[
+  {
+    "id": 1,
+    "name": "Microsoft"
+  },
+  {
+    "id": 2,
+    "name": "Adobe"
+  },
+  {
+    "id": 3,
+    "name": "SAP"
+  },
+  {
+    "id": 4,
+    "name": "Salesforce"
+  },
+  {
+    "id": 5,
+    "name": "Oracle"
+  },
+  {
+    "id": 6,
+    "name": "ServiceNow"
+  },
+  {
+    "id": 7,
+    "name": "Atlassian"
+  },
+  {
+    "id": 8,
+    "name": "Intuit"
+  },
+  {
+    "id": 9,
+    "name": "Autodesk"
+  },
+  {
+    "id": 10,
+    "name": "Workday"
+  },
+  {
+    "id": 11,
+    "name": "Zoho"
+  },
+  {
+    "id": 12,
+    "name": "Freshworks"
+  },
+  {
+    "id": 13,
+    "name": "BrowserStack"
+  },
+  {
+    "id": 14,
+    "name": "Postman"
+  },
+  {
+    "id": 15,
+    "name": "Icertis"
+  },
+  {
+    "id": 16,
+    "name": "Druva"
+  },
+  {
+    "id": 17,
+    "name": "Chargebee"
+  },
+  {
+    "id": 18,
+    "name": "Whatfix"
+  },
+  {
+    "id": 19,
+    "name": "HighRadius"
+  },
+  {
+    "id": 20,
+    "name": "Darwinbox"
+  },
+  {
+    "id": 21,
+    "name": "Kissflow"
+  },
+  {
+    "id": 22,
+    "name": "CleverTap"
+  },
+  {
+    "id": 23,
+    "name": "MoEngage"
+  },
+  {
+    "id": 24,
+    "name": "LeadSquared"
+  },
+  {
+    "id": 25,
+    "name": "Capillary Technologies"
+  },
+  {
+    "id": 26,
+    "name": "Tata Consultancy Services"
+  },
+  {
+    "id": 27,
+    "name": "Infosys"
+  },
+  {
+    "id": 28,
+    "name": "Wipro"
+  },
+  {
+    "id": 29,
+    "name": "HCLTech"
+  },
+  {
+    "id": 30,
+    "name": "Tech Mahindra"
+  },
+  {
+    "id": 31,
+    "name": "LTIMindtree"
+  },
+  {
+    "id": 32,
+    "name": "Mphasis"
+  },
+  {
+    "id": 33,
+    "name": "Persistent Systems"
+  },
+  {
+    "id": 34,
+    "name": "Coforge"
+  },
+  {
+    "id": 35,
+    "name": "Hexaware Technologies"
+  },
+  {
+    "id": 36,
+    "name": "Birlasoft"
+  },
+  {
+    "id": 37,
+    "name": "Cyient"
+  },
+  {
+    "id": 38,
+    "name": "Zensar Technologies"
+  },
+  {
+    "id": 39,
+    "name": "Sonata Software"
+  },
+  {
+    "id": 40,
+    "name": "KPIT Technologies"
+  },
+  {
+    "id": 41,
+    "name": "Happiest Minds Technologies"
+  },
+  {
+    "id": 42,
+    "name": "Tata Elxsi"
+  },
+  {
+    "id": 43,
+    "name": "L&T Technology Services"
+  },
+  {
+    "id": 44,
+    "name": "UST"
+  },
+  {
+    "id": 45,
+    "name": "Virtusa"
+  },
+  {
+    "id": 46,
+    "name": "Capgemini"
+  },
+  {
+    "id": 47,
+    "name": "Cognizant"
+  },
+  {
+    "id": 48,
+    "name": "Accenture"
+  },
+  {
+    "id": 49,
+    "name": "DXC Technology"
+  },
+  {
+    "id": 50,
+    "name": "NTT DATA"
+  },
+  {
+    "id": 51,
+    "name": "Amazon Web Services"
+  },
+  {
+    "id": 52,
+    "name": "IBM"
+  },
+  {
+    "id": 53,
+    "name": "Snowflake"
+  },
+  {
+    "id": 54,
+    "name": "Databricks"
+  },
+  {
+    "id": 55,
+    "name": "Confluent"
+  },
+  {
+    "id": 56,
+    "name": "MongoDB"
+  },
+  {
+    "id": 57,
+    "name": "Elastic"
+  },
+  {
+    "id": 58,
+    "name": "Cloudera"
+  },
+  {
+    "id": 59,
+    "name": "Teradata"
+  },
+  {
+    "id": 60,
+    "name": "Palantir Technologies"
+  },
+  {
+    "id": 61,
+    "name": "SAS Institute"
+  },
+  {
+    "id": 62,
+    "name": "Informatica"
+  },
+  {
+    "id": 63,
+    "name": "Couchbase"
+  },
+  {
+    "id": 64,
+    "name": "Redis"
+  },
+  {
+    "id": 65,
+    "name": "Cloudflare"
+  },
+  {
+    "id": 66,
+    "name": "Palo Alto Networks"
+  },
+  {
+    "id": 67,
+    "name": "CrowdStrike"
+  },
+  {
+    "id": 68,
+    "name": "Zscaler"
+  },
+  {
+    "id": 69,
+    "name": "Fortinet"
+  },
+  {
+    "id": 70,
+    "name": "Okta"
+  },
+  {
+    "id": 71,
+    "name": "Proofpoint"
+  },
+  {
+    "id": 72,
+    "name": "Rapid7"
+  },
+  {
+    "id": 73,
+    "name": "Securonix"
+  },
+  {
+    "id": 74,
+    "name": "Rubrik"
+  },
+  {
+    "id": 75,
+    "name": "SentinelOne"
+  },
+  {
+    "id": 76,
+    "name": "Intel"
+  },
+  {
+    "id": 77,
+    "name": "AMD"
+  },
+  {
+    "id": 78,
+    "name": "NVIDIA"
+  },
+  {
+    "id": 79,
+    "name": "Qualcomm"
+  },
+  {
+    "id": 80,
+    "name": "Texas Instruments"
+  },
+  {
+    "id": 81,
+    "name": "Broadcom"
+  },
+  {
+    "id": 82,
+    "name": "NXP Semiconductors"
+  },
+  {
+    "id": 83,
+    "name": "Infineon Technologies"
+  },
+  {
+    "id": 84,
+    "name": "Micron Technology"
+  },
+  {
+    "id": 85,
+    "name": "Applied Materials"
+  },
+  {
+    "id": 86,
+    "name": "Lam Research"
+  },
+  {
+    "id": 87,
+    "name": "KLA"
+  },
+  {
+    "id": 88,
+    "name": "Synopsys"
+  },
+  {
+    "id": 89,
+    "name": "Cadence Design Systems"
+  },
+  {
+    "id": 90,
+    "name": "MediaTek"
+  },
+  {
+    "id": 91,
+    "name": "STMicroelectronics"
+  },
+  {
+    "id": 92,
+    "name": "Analog Devices"
+  },
+  {
+    "id": 93,
+    "name": "Marvell Technology"
+  },
+  {
+    "id": 94,
+    "name": "Microchip Technology"
+  },
+  {
+    "id": 95,
+    "name": "Renesas Electronics"
+  },
+  {
+    "id": 96,
+    "name": "GlobalFoundries"
+  },
+  {
+    "id": 97,
+    "name": "Western Digital"
+  },
+  {
+    "id": 98,
+    "name": "Seagate Technology"
+  },
+  {
+    "id": 99,
+    "name": "Arm"
+  },
+  {
+    "id": 100,
+    "name": "Samsung Electronics"
+  },
+  {
+    "id": 101,
+    "name": "JPMorgan Chase"
+  },
+  {
+    "id": 102,
+    "name": "Goldman Sachs"
+  },
+  {
+    "id": 103,
+    "name": "Morgan Stanley"
+  },
+  {
+    "id": 104,
+    "name": "Citigroup"
+  },
+  {
+    "id": 105,
+    "name": "Bank of America"
+  },
+  {
+    "id": 106,
+    "name": "Wells Fargo"
+  },
+  {
+    "id": 107,
+    "name": "HSBC"
+  },
+  {
+    "id": 108,
+    "name": "Barclays"
+  },
+  {
+    "id": 109,
+    "name": "Deutsche Bank"
+  },
+  {
+    "id": 110,
+    "name": "Standard Chartered"
+  },
+  {
+    "id": 111,
+    "name": "UBS"
+  },
+  {
+    "id": 112,
+    "name": "BNY"
+  },
+  {
+    "id": 113,
+    "name": "State Street"
+  },
+  {
+    "id": 114,
+    "name": "Northern Trust"
+  },
+  {
+    "id": 115,
+    "name": "Societe Generale"
+  },
+  {
+    "id": 116,
+    "name": "BNP Paribas"
+  },
+  {
+    "id": 117,
+    "name": "NatWest Group"
+  },
+  {
+    "id": 118,
+    "name": "Macquarie Group"
+  },
+  {
+    "id": 119,
+    "name": "ANZ"
+  },
+  {
+    "id": 120,
+    "name": "DBS Bank"
+  },
+  {
+    "id": 121,
+    "name": "RBL Bank"
+  },
+  {
+    "id": 122,
+    "name": "HDFC Bank"
+  },
+  {
+    "id": 123,
+    "name": "ICICI Bank"
+  },
+  {
+    "id": 124,
+    "name": "Axis Bank"
+  },
+  {
+    "id": 125,
+    "name": "Kotak Mahindra Bank"
+  },
+  {
+    "id": 126,
+    "name": "Allianz"
+  },
+  {
+    "id": 127,
+    "name": "AXA"
+  },
+  {
+    "id": 128,
+    "name": "Zurich Insurance Group"
+  },
+  {
+    "id": 129,
+    "name": "Swiss Re"
+  },
+  {
+    "id": 130,
+    "name": "Munich Re"
+  },
+  {
+    "id": 131,
+    "name": "AIG"
+  },
+  {
+    "id": 132,
+    "name": "MetLife"
+  },
+  {
+    "id": 133,
+    "name": "Prudential Financial"
+  },
+  {
+    "id": 134,
+    "name": "Prudential plc"
+  },
+  {
+    "id": 135,
+    "name": "Aon"
+  },
+  {
+    "id": 136,
+    "name": "Marsh McLennan"
+  },
+  {
+    "id": 137,
+    "name": "Willis Towers Watson"
+  },
+  {
+    "id": 138,
+    "name": "Chubb"
+  },
+  {
+    "id": 139,
+    "name": "Allstate"
+  },
+  {
+    "id": 140,
+    "name": "The Hartford"
+  },
+  {
+    "id": 141,
+    "name": "Manulife"
+  },
+  {
+    "id": 142,
+    "name": "Sun Life"
+  },
+  {
+    "id": 143,
+    "name": "New York Life"
+  },
+  {
+    "id": 144,
+    "name": "Fiserv"
+  },
+  {
+    "id": 145,
+    "name": "FIS"
+  },
+  {
+    "id": 146,
+    "name": "PayPal"
+  },
+  {
+    "id": 147,
+    "name": "PhonePe"
+  },
+  {
+    "id": 148,
+    "name": "Razorpay"
+  },
+  {
+    "id": 149,
+    "name": "Pine Labs"
+  },
+  {
+    "id": 150,
+    "name": "PB Fintech (Policybazaar)"
+  },
+  {
+    "id": 151,
+    "name": "UnitedHealth Group"
+  },
+  {
+    "id": 152,
+    "name": "CVS Health"
+  },
+  {
+    "id": 153,
+    "name": "Cigna"
+  },
+  {
+    "id": 154,
+    "name": "Elevance Health"
+  },
+  {
+    "id": 155,
+    "name": "Humana"
+  },
+  {
+    "id": 156,
+    "name": "HCA Healthcare"
+  },
+  {
+    "id": 157,
+    "name": "Providence"
+  },
+  {
+    "id": 158,
+    "name": "Kaiser Permanente"
+  },
+  {
+    "id": 159,
+    "name": "Apollo Hospitals"
+  },
+  {
+    "id": 160,
+    "name": "Fortis Healthcare"
+  },
+  {
+    "id": 161,
+    "name": "Max Healthcare"
+  },
+  {
+    "id": 162,
+    "name": "Narayana Health"
+  },
+  {
+    "id": 163,
+    "name": "Manipal Hospitals"
+  },
+  {
+    "id": 164,
+    "name": "Aster DM Healthcare"
+  },
+  {
+    "id": 165,
+    "name": "Rainbow Children's Medicare"
+  },
+  {
+    "id": 166,
+    "name": "KIMS Hospitals"
+  },
+  {
+    "id": 167,
+    "name": "Medanta"
+  },
+  {
+    "id": 168,
+    "name": "Dr. Lal PathLabs"
+  },
+  {
+    "id": 169,
+    "name": "Metropolis Healthcare"
+  },
+  {
+    "id": 170,
+    "name": "Thyrocare"
+  },
+  {
+    "id": 171,
+    "name": "Practo"
+  },
+  {
+    "id": 172,
+    "name": "Tata 1mg"
+  },
+  {
+    "id": 173,
+    "name": "MediBuddy"
+  },
+  {
+    "id": 174,
+    "name": "PharmEasy"
+  },
+  {
+    "id": 175,
+    "name": "HealthCare Global Enterprises"
+  },
+  {
+    "id": 176,
+    "name": "Pfizer"
+  },
+  {
+    "id": 177,
+    "name": "Novartis"
+  },
+  {
+    "id": 178,
+    "name": "Roche"
+  },
+  {
+    "id": 179,
+    "name": "AstraZeneca"
+  },
+  {
+    "id": 180,
+    "name": "Sanofi"
+  },
+  {
+    "id": 181,
+    "name": "GSK"
+  },
+  {
+    "id": 182,
+    "name": "Eli Lilly"
+  },
+  {
+    "id": 183,
+    "name": "Merck & Co."
+  },
+  {
+    "id": 184,
+    "name": "Bristol Myers Squibb"
+  },
+  {
+    "id": 185,
+    "name": "Johnson & Johnson"
+  },
+  {
+    "id": 186,
+    "name": "Amgen"
+  },
+  {
+    "id": 187,
+    "name": "Biogen"
+  },
+  {
+    "id": 188,
+    "name": "AbbVie"
+  },
+  {
+    "id": 189,
+    "name": "Takeda"
+  },
+  {
+    "id": 190,
+    "name": "Bayer"
+  },
+  {
+    "id": 191,
+    "name": "Boehringer Ingelheim"
+  },
+  {
+    "id": 192,
+    "name": "Novo Nordisk"
+  },
+  {
+    "id": 193,
+    "name": "Gilead Sciences"
+  },
+  {
+    "id": 194,
+    "name": "Sun Pharma"
+  },
+  {
+    "id": 195,
+    "name": "Dr. Reddy's Laboratories"
+  },
+  {
+    "id": 196,
+    "name": "Cipla"
+  },
+  {
+    "id": 197,
+    "name": "Lupin"
+  },
+  {
+    "id": 198,
+    "name": "Aurobindo Pharma"
+  },
+  {
+    "id": 199,
+    "name": "Zydus Lifesciences"
+  },
+  {
+    "id": 200,
+    "name": "Biocon"
+  },
+  {
+    "id": 201,
+    "name": "Medtronic"
+  },
+  {
+    "id": 202,
+    "name": "Abbott"
+  },
+  {
+    "id": 203,
+    "name": "Boston Scientific"
+  },
+  {
+    "id": 204,
+    "name": "Stryker"
+  },
+  {
+    "id": 205,
+    "name": "GE HealthCare"
+  },
+  {
+    "id": 206,
+    "name": "Siemens Healthineers"
+  },
+  {
+    "id": 207,
+    "name": "Philips"
+  },
+  {
+    "id": 208,
+    "name": "Becton Dickinson"
+  },
+  {
+    "id": 209,
+    "name": "Baxter International"
+  },
+  {
+    "id": 210,
+    "name": "Edwards Lifesciences"
+  },
+  {
+    "id": 211,
+    "name": "Zimmer Biomet"
+  },
+  {
+    "id": 212,
+    "name": "Smith+Nephew"
+  },
+  {
+    "id": 213,
+    "name": "Olympus"
+  },
+  {
+    "id": 214,
+    "name": "Terumo"
+  },
+  {
+    "id": 215,
+    "name": "Danaher"
+  },
+  {
+    "id": 216,
+    "name": "Thermo Fisher Scientific"
+  },
+  {
+    "id": 217,
+    "name": "Agilent Technologies"
+  },
+  {
+    "id": 218,
+    "name": "Bio-Rad Laboratories"
+  },
+  {
+    "id": 219,
+    "name": "Hologic"
+  },
+  {
+    "id": 220,
+    "name": "ResMed"
+  },
+  {
+    "id": 221,
+    "name": "Dexcom"
+  },
+  {
+    "id": 222,
+    "name": "Intuitive Surgical"
+  },
+  {
+    "id": 223,
+    "name": "Fresenius Medical Care"
+  },
+  {
+    "id": 224,
+    "name": "Alcon"
+  },
+  {
+    "id": 225,
+    "name": "Sysmex"
+  },
+  {
+    "id": 226,
+    "name": "Mercedes-Benz Group"
+  },
+  {
+    "id": 227,
+    "name": "BMW Group"
+  },
+  {
+    "id": 228,
+    "name": "Volkswagen Group"
+  },
+  {
+    "id": 229,
+    "name": "Toyota Motor Corporation"
+  },
+  {
+    "id": 230,
+    "name": "Honda Motor"
+  },
+  {
+    "id": 231,
+    "name": "Hyundai Motor Company"
+  },
+  {
+    "id": 232,
+    "name": "Tata Motors"
+  },
+  {
+    "id": 233,
+    "name": "Mahindra & Mahindra"
+  },
+  {
+    "id": 234,
+    "name": "Maruti Suzuki"
+  },
+  {
+    "id": 235,
+    "name": "Renault Group"
+  },
+  {
+    "id": 236,
+    "name": "Nissan Motor"
+  },
+  {
+    "id": 237,
+    "name": "Volvo Group"
+  },
+  {
+    "id": 238,
+    "name": "Volvo Cars"
+  },
+  {
+    "id": 239,
+    "name": "Bosch"
+  },
+  {
+    "id": 240,
+    "name": "Continental"
+  },
+  {
+    "id": 241,
+    "name": "ZF Friedrichshafen"
+  },
+  {
+    "id": 242,
+    "name": "Valeo"
+  },
+  {
+    "id": 243,
+    "name": "Magna International"
+  },
+  {
+    "id": 244,
+    "name": "Aptiv"
+  },
+  {
+    "id": 245,
+    "name": "Visteon"
+  },
+  {
+    "id": 246,
+    "name": "Ather Energy"
+  },
+  {
+    "id": 247,
+    "name": "Ola Electric"
+  },
+  {
+    "id": 248,
+    "name": "TVS Motor Company"
+  },
+  {
+    "id": 249,
+    "name": "Bajaj Auto"
+  },
+  {
+    "id": 250,
+    "name": "Ashok Leyland"
+  },
+  {
+    "id": 251,
+    "name": "Siemens"
+  },
+  {
+    "id": 252,
+    "name": "Schneider Electric"
+  },
+  {
+    "id": 253,
+    "name": "ABB"
+  },
+  {
+    "id": 254,
+    "name": "Honeywell"
+  },
+  {
+    "id": 255,
+    "name": "Emerson"
+  },
+  {
+    "id": 256,
+    "name": "Eaton"
+  },
+  {
+    "id": 257,
+    "name": "Rockwell Automation"
+  },
+  {
+    "id": 258,
+    "name": "Caterpillar"
+  },
+  {
+    "id": 259,
+    "name": "John Deere"
+  },
+  {
+    "id": 260,
+    "name": "CNH Industrial"
+  },
+  {
+    "id": 261,
+    "name": "Hitachi"
+  },
+  {
+    "id": 262,
+    "name": "Mitsubishi Electric"
+  },
+  {
+    "id": 263,
+    "name": "Panasonic"
+  },
+  {
+    "id": 264,
+    "name": "3M"
+  },
+  {
+    "id": 265,
+    "name": "Bharat Heavy Electricals"
+  },
+  {
+    "id": 266,
+    "name": "Larsen & Toubro"
+  },
+  {
+    "id": 267,
+    "name": "Thermax"
+  },
+  {
+    "id": 268,
+    "name": "Cummins"
+  },
+  {
+    "id": 269,
+    "name": "SKF"
+  },
+  {
+    "id": 270,
+    "name": "Sandvik"
+  },
+  {
+    "id": 271,
+    "name": "Atlas Copco"
+  },
+  {
+    "id": 272,
+    "name": "Saint-Gobain"
+  },
+  {
+    "id": 273,
+    "name": "Jindal Steel & Power"
+  },
+  {
+    "id": 274,
+    "name": "ArcelorMittal"
+  },
+  {
+    "id": 275,
+    "name": "Tata Steel"
+  },
+  {
+    "id": 276,
+    "name": "Boeing"
+  },
+  {
+    "id": 277,
+    "name": "Airbus"
+  },
+  {
+    "id": 278,
+    "name": "GE Aerospace"
+  },
+  {
+    "id": 279,
+    "name": "Rolls-Royce"
+  },
+  {
+    "id": 280,
+    "name": "RTX Corporation"
+  },
+  {
+    "id": 281,
+    "name": "Lockheed Martin"
+  },
+  {
+    "id": 282,
+    "name": "Northrop Grumman"
+  },
+  {
+    "id": 283,
+    "name": "BAE Systems"
+  },
+  {
+    "id": 284,
+    "name": "Thales"
+  },
+  {
+    "id": 285,
+    "name": "Safran"
+  },
+  {
+    "id": 286,
+    "name": "Dassault Aviation"
+  },
+  {
+    "id": 287,
+    "name": "Leonardo"
+  },
+  {
+    "id": 288,
+    "name": "L3Harris Technologies"
+  },
+  {
+    "id": 289,
+    "name": "Hindustan Aeronautics"
+  },
+  {
+    "id": 290,
+    "name": "Bharat Electronics"
+  },
+  {
+    "id": 291,
+    "name": "Bharat Dynamics"
+  },
+  {
+    "id": 292,
+    "name": "Data Patterns (India)"
+  },
+  {
+    "id": 293,
+    "name": "Paras Defence"
+  },
+  {
+    "id": 294,
+    "name": "Astra Microwave Products"
+  },
+  {
+    "id": 295,
+    "name": "Solar Industries India"
+  },
+  {
+    "id": 296,
+    "name": "ideaForge Technology"
+  },
+  {
+    "id": 297,
+    "name": "Zen Technologies"
+  },
+  {
+    "id": 298,
+    "name": "Dynamatic Technologies"
+  },
+  {
+    "id": 299,
+    "name": "MTAR Technologies"
+  },
+  {
+    "id": 300,
+    "name": "Aequs"
+  },
+  {
+    "id": 301,
+    "name": "Shell"
+  },
+  {
+    "id": 302,
+    "name": "BP"
+  },
+  {
+    "id": 303,
+    "name": "Chevron"
+  },
+  {
+    "id": 304,
+    "name": "ExxonMobil"
+  },
+  {
+    "id": 305,
+    "name": "TotalEnergies"
+  },
+  {
+    "id": 306,
+    "name": "Saudi Aramco"
+  },
+  {
+    "id": 307,
+    "name": "SLB"
+  },
+  {
+    "id": 308,
+    "name": "Baker Hughes"
+  },
+  {
+    "id": 309,
+    "name": "Halliburton"
+  },
+  {
+    "id": 310,
+    "name": "Eni"
+  },
+  {
+    "id": 311,
+    "name": "Equinor"
+  },
+  {
+    "id": 312,
+    "name": "RWE"
+  },
+  {
+    "id": 313,
+    "name": "Orsted"
+  },
+  {
+    "id": 314,
+    "name": "Vestas"
+  },
+  {
+    "id": 315,
+    "name": "Siemens Energy"
+  },
+  {
+    "id": 316,
+    "name": "ReNew"
+  },
+  {
+    "id": 317,
+    "name": "Adani Green Energy"
+  },
+  {
+    "id": 318,
+    "name": "Tata Power"
+  },
+  {
+    "id": 319,
+    "name": "NTPC"
+  },
+  {
+    "id": 320,
+    "name": "ONGC"
+  },
+  {
+    "id": 321,
+    "name": "Indian Oil Corporation"
+  },
+  {
+    "id": 322,
+    "name": "Bharat Petroleum"
+  },
+  {
+    "id": 323,
+    "name": "Hindustan Petroleum"
+  },
+  {
+    "id": 324,
+    "name": "JSW Energy"
+  },
+  {
+    "id": 325,
+    "name": "Suzlon Energy"
+  },
+  {
+    "id": 326,
+    "name": "Walmart"
+  },
+  {
+    "id": 327,
+    "name": "Target"
+  },
+  {
+    "id": 328,
+    "name": "Tesco"
+  },
+  {
+    "id": 329,
+    "name": "Carrefour"
+  },
+  {
+    "id": 330,
+    "name": "IKEA"
+  },
+  {
+    "id": 331,
+    "name": "Costco"
+  },
+  {
+    "id": 332,
+    "name": "Lowe's"
+  },
+  {
+    "id": 333,
+    "name": "Home Depot"
+  },
+  {
+    "id": 334,
+    "name": "7-Eleven"
+  },
+  {
+    "id": 335,
+    "name": "Aldi"
+  },
+  {
+    "id": 336,
+    "name": "Lidl"
+  },
+  {
+    "id": 337,
+    "name": "Metro AG"
+  },
+  {
+    "id": 338,
+    "name": "Marks & Spencer"
+  },
+  {
+    "id": 339,
+    "name": "Decathlon"
+  },
+  {
+    "id": 340,
+    "name": "Flipkart"
+  },
+  {
+    "id": 341,
+    "name": "Meesho"
+  },
+  {
+    "id": 342,
+    "name": "Nykaa"
+  },
+  {
+    "id": 343,
+    "name": "DMart (Avenue Supermarts)"
+  },
+  {
+    "id": 344,
+    "name": "Trent"
+  },
+  {
+    "id": 345,
+    "name": "Shoppers Stop"
+  },
+  {
+    "id": 346,
+    "name": "Best Buy"
+  },
+  {
+    "id": 347,
+    "name": "Macy's"
+  },
+  {
+    "id": 348,
+    "name": "Nordstrom"
+  },
+  {
+    "id": 349,
+    "name": "Wayfair"
+  },
+  {
+    "id": 350,
+    "name": "Kroger"
+  },
+  {
+    "id": 351,
+    "name": "Unilever"
+  },
+  {
+    "id": 352,
+    "name": "Procter & Gamble"
+  },
+  {
+    "id": 353,
+    "name": "Nestle"
+  },
+  {
+    "id": 354,
+    "name": "PepsiCo"
+  },
+  {
+    "id": 355,
+    "name": "Coca-Cola"
+  },
+  {
+    "id": 356,
+    "name": "Mondelez International"
+  },
+  {
+    "id": 357,
+    "name": "Mars"
+  },
+  {
+    "id": 358,
+    "name": "General Mills"
+  },
+  {
+    "id": 359,
+    "name": "Kraft Heinz"
+  },
+  {
+    "id": 360,
+    "name": "Reckitt"
+  },
+  {
+    "id": 361,
+    "name": "Colgate-Palmolive"
+  },
+  {
+    "id": 362,
+    "name": "L'Oreal"
+  },
+  {
+    "id": 363,
+    "name": "Kimberly-Clark"
+  },
+  {
+    "id": 364,
+    "name": "Danone"
+  },
+  {
+    "id": 365,
+    "name": "Diageo"
+  },
+  {
+    "id": 366,
+    "name": "AB InBev"
+  },
+  {
+    "id": 367,
+    "name": "Heineken"
+  },
+  {
+    "id": 368,
+    "name": "Carlsberg"
+  },
+  {
+    "id": 369,
+    "name": "ITC"
+  },
+  {
+    "id": 370,
+    "name": "Dabur"
+  },
+  {
+    "id": 371,
+    "name": "Marico"
+  },
+  {
+    "id": 372,
+    "name": "Britannia Industries"
+  },
+  {
+    "id": 373,
+    "name": "Godrej Consumer Products"
+  },
+  {
+    "id": 374,
+    "name": "Tata Consumer Products"
+  },
+  {
+    "id": 375,
+    "name": "Emami"
+  },
+  {
+    "id": 376,
+    "name": "Bharti Airtel"
+  },
+  {
+    "id": 377,
+    "name": "Reliance Jio"
+  },
+  {
+    "id": 378,
+    "name": "Vodafone Idea"
+  },
+  {
+    "id": 379,
+    "name": "BSNL"
+  },
+  {
+    "id": 380,
+    "name": "MTNL"
+  },
+  {
+    "id": 381,
+    "name": "Ericsson"
+  },
+  {
+    "id": 382,
+    "name": "Nokia"
+  },
+  {
+    "id": 383,
+    "name": "Cisco"
+  },
+  {
+    "id": 384,
+    "name": "Juniper Networks"
+  },
+  {
+    "id": 385,
+    "name": "Ciena"
+  },
+  {
+    "id": 386,
+    "name": "Tejas Networks"
+  },
+  {
+    "id": 387,
+    "name": "Sterlite Technologies"
+  },
+  {
+    "id": 388,
+    "name": "HFCL"
+  },
+  {
+    "id": 389,
+    "name": "Ribbon Communications"
+  },
+  {
+    "id": 390,
+    "name": "Arista Networks"
+  },
+  {
+    "id": 391,
+    "name": "Verizon"
+  },
+  {
+    "id": 392,
+    "name": "AT&T"
+  },
+  {
+    "id": 393,
+    "name": "T-Mobile US"
+  },
+  {
+    "id": 394,
+    "name": "BT Group"
+  },
+  {
+    "id": 395,
+    "name": "Orange"
+  },
+  {
+    "id": 396,
+    "name": "Telefonica"
+  },
+  {
+    "id": 397,
+    "name": "Vodafone Group"
+  },
+  {
+    "id": 398,
+    "name": "Rakuten Symphony"
+  },
+  {
+    "id": 399,
+    "name": "Mavenir"
+  },
+  {
+    "id": 400,
+    "name": "Amdocs"
+  },
+  {
+    "id": 401,
+    "name": "The Walt Disney Company"
+  },
+  {
+    "id": 402,
+    "name": "Warner Bros. Discovery"
+  },
+  {
+    "id": 403,
+    "name": "Netflix"
+  },
+  {
+    "id": 404,
+    "name": "Paramount Skydance"
+  },
+  {
+    "id": 405,
+    "name": "Sony Pictures Entertainment"
+  },
+  {
+    "id": 406,
+    "name": "NBCUniversal"
+  },
+  {
+    "id": 407,
+    "name": "Comcast"
+  },
+  {
+    "id": 408,
+    "name": "Omnicom Group"
+  },
+  {
+    "id": 409,
+    "name": "WPP"
+  },
+  {
+    "id": 410,
+    "name": "Publicis Groupe"
+  },
+  {
+    "id": 411,
+    "name": "Dentsu Group"
+  },
+  {
+    "id": 412,
+    "name": "Havas"
+  },
+  {
+    "id": 413,
+    "name": "Zee Entertainment Enterprises"
+  },
+  {
+    "id": 414,
+    "name": "Sun TV Network"
+  },
+  {
+    "id": 415,
+    "name": "Network18 Media & Investments"
+  },
+  {
+    "id": 416,
+    "name": "JioStar"
+  },
+  {
+    "id": 417,
+    "name": "The Times Group"
+  },
+  {
+    "id": 418,
+    "name": "HT Media"
+  },
+  {
+    "id": 419,
+    "name": "Jagran Prakashan"
+  },
+  {
+    "id": 420,
+    "name": "TV Today Network"
+  },
+  {
+    "id": 421,
+    "name": "Saregama India"
+  },
+  {
+    "id": 422,
+    "name": "Balaji Telefilms"
+  },
+  {
+    "id": 423,
+    "name": "Prime Focus"
+  },
+  {
+    "id": 424,
+    "name": "InMobi"
+  },
+  {
+    "id": 425,
+    "name": "Affle"
+  },
+  {
+    "id": 426,
+    "name": "DHL Group"
+  },
+  {
+    "id": 427,
+    "name": "FedEx"
+  },
+  {
+    "id": 428,
+    "name": "UPS"
+  },
+  {
+    "id": 429,
+    "name": "Maersk"
+  },
+  {
+    "id": 430,
+    "name": "DSV"
+  },
+  {
+    "id": 431,
+    "name": "Kuehne+Nagel"
+  },
+  {
+    "id": 432,
+    "name": "CEVA Logistics"
+  },
+  {
+    "id": 433,
+    "name": "CMA CGM"
+  },
+  {
+    "id": 434,
+    "name": "Hapag-Lloyd"
+  },
+  {
+    "id": 435,
+    "name": "MSC Mediterranean Shipping Company"
+  },
+  {
+    "id": 436,
+    "name": "DP World"
+  },
+  {
+    "id": 437,
+    "name": "Aramex"
+  },
+  {
+    "id": 438,
+    "name": "Delhivery"
+  },
+  {
+    "id": 439,
+    "name": "Blue Dart"
+  },
+  {
+    "id": 440,
+    "name": "Xpressbees"
+  },
+  {
+    "id": 441,
+    "name": "Shadowfax"
+  },
+  {
+    "id": 442,
+    "name": "Allcargo Logistics"
+  },
+  {
+    "id": 443,
+    "name": "Mahindra Logistics"
+  },
+  {
+    "id": 444,
+    "name": "Transport Corporation of India"
+  },
+  {
+    "id": 445,
+    "name": "VRL Logistics"
+  },
+  {
+    "id": 446,
+    "name": "Container Corporation of India"
+  },
+  {
+    "id": 447,
+    "name": "Safexpress"
+  },
+  {
+    "id": 448,
+    "name": "TVS Supply Chain Solutions"
+  },
+  {
+    "id": 449,
+    "name": "Snowman Logistics"
+  },
+  {
+    "id": 450,
+    "name": "Nippon Express"
+  },
+  {
+    "id": 451,
+    "name": "Marriott International"
+  },
+  {
+    "id": 452,
+    "name": "Hilton"
+  },
+  {
+    "id": 453,
+    "name": "Hyatt Hotels"
+  },
+  {
+    "id": 454,
+    "name": "IHG Hotels & Resorts"
+  },
+  {
+    "id": 455,
+    "name": "Accor"
+  },
+  {
+    "id": 456,
+    "name": "Radisson Hotel Group"
+  },
+  {
+    "id": 457,
+    "name": "Wyndham Hotels & Resorts"
+  },
+  {
+    "id": 458,
+    "name": "Airbnb"
+  },
+  {
+    "id": 459,
+    "name": "Booking Holdings"
+  },
+  {
+    "id": 460,
+    "name": "Expedia Group"
+  },
+  {
+    "id": 461,
+    "name": "MakeMyTrip"
+  },
+  {
+    "id": 462,
+    "name": "Yatra Online"
+  },
+  {
+    "id": 463,
+    "name": "EaseMyTrip"
+  },
+  {
+    "id": 464,
+    "name": "OYO"
+  },
+  {
+    "id": 465,
+    "name": "IndiGo"
+  },
+  {
+    "id": 466,
+    "name": "Air India"
+  },
+  {
+    "id": 467,
+    "name": "Akasa Air"
+  },
+  {
+    "id": 468,
+    "name": "SpiceJet"
+  },
+  {
+    "id": 469,
+    "name": "Emirates"
+  },
+  {
+    "id": 470,
+    "name": "Qatar Airways"
+  },
+  {
+    "id": 471,
+    "name": "Lufthansa Group"
+  },
+  {
+    "id": 472,
+    "name": "Singapore Airlines"
+  },
+  {
+    "id": 473,
+    "name": "Etihad Airways"
+  },
+  {
+    "id": 474,
+    "name": "British Airways"
+  },
+  {
+    "id": 475,
+    "name": "Air France-KLM"
+  },
+  {
+    "id": 476,
+    "name": "Deloitte"
+  },
+  {
+    "id": 477,
+    "name": "EY"
+  },
+  {
+    "id": 478,
+    "name": "PwC"
+  },
+  {
+    "id": 479,
+    "name": "KPMG"
+  },
+  {
+    "id": 480,
+    "name": "Boston Consulting Group"
+  },
+  {
+    "id": 481,
+    "name": "McKinsey & Company"
+  },
+  {
+    "id": 482,
+    "name": "Bain & Company"
+  },
+  {
+    "id": 483,
+    "name": "Oliver Wyman"
+  },
+  {
+    "id": 484,
+    "name": "Kearney"
+  },
+  {
+    "id": 485,
+    "name": "Alvarez & Marsal"
+  },
+  {
+    "id": 486,
+    "name": "Grant Thornton"
+  },
+  {
+    "id": 487,
+    "name": "BDO"
+  },
+  {
+    "id": 488,
+    "name": "RSM International"
+  },
+  {
+    "id": 489,
+    "name": "Wipfli"
+  },
+  {
+    "id": 490,
+    "name": "Protiviti"
+  },
+  {
+    "id": 491,
+    "name": "ZS Associates"
+  },
+  {
+    "id": 492,
+    "name": "Gartner"
+  },
+  {
+    "id": 493,
+    "name": "Forrester Research"
+  },
+  {
+    "id": 494,
+    "name": "Genpact"
+  },
+  {
+    "id": 495,
+    "name": "EXL"
+  },
+  {
+    "id": 496,
+    "name": "WNS"
+  },
+  {
+    "id": 497,
+    "name": "IQVIA"
+  },
+  {
+    "id": 498,
+    "name": "NielsenIQ"
+  },
+  {
+    "id": 499,
+    "name": "Kantar"
+  },
+  {
+    "id": 500,
+    "name": "FTI Consulting"
+  }
+]
