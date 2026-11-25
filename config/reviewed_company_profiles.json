@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Infosys",
+    "website": "https://www.infosys.com/",
+    "sector": "IT services",
+    "industry": "IT consulting and delivery",
+    "offering": "Application development and maintenance",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.infosys.com/services/application-development-maintenance.html"
+  },
+  {
+    "name": "Wipro",
+    "website": "https://www.wipro.com/",
+    "sector": "IT services",
+    "industry": "IT consulting and delivery",
+    "offering": "Enterprise application management services",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.wipro.com/infrastructure/application-management-services/"
+  },
+  {
+    "name": "Snowflake",
+    "website": "https://www.snowflake.com/",
+    "sector": "Technology",
+    "industry": "Data & Analytics",
+    "offering": "Enterprise cloud data platform",
+    "tag": "data-platform",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.snowflake.com/en/product/platform/"
+  },
+  {
+    "name": "BSNL",
+    "website": "https://www.bsnl.co.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Business broadband and internet leased lines",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "geography": [
+      "IN"
+    ],
+    "evidence_url": "https://eb.bsnl.co.in/"
+  },
+  {
+    "name": "Bharti Airtel",
+    "website": "https://www.airtel.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Business internet leased lines",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "geography": [
+      "IN"
+    ],
+    "evidence_url": "https://www.airtel.in/b2b/internet-leased-line"
+  },
+  {
+    "name": "Reliance Jio",
+    "website": "https://www.jio.com/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Business broadband and high-speed internet",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "geography": [
+      "IN"
+    ],
+    "evidence_url": "https://www.jio.com/business/services/connectivity/high-speed-internet/"
+  },
+  {
+    "name": "Vodafone Idea",
+    "website": "https://www.myvi.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Business internet leased lines",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "geography": [
+      "IN"
+    ],
+    "evidence_url": "https://www.myvi.in/business/connectivity-solutions"
+  },
+  {
+    "name": "Razorpay",
+    "website": "https://razorpay.com/",
+    "sector": "Fintech and payments",
+    "industry": "Digital payment services",
+    "offering": "Payment processing and acceptance",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "geography": [
+      "IN"
+    ],
+    "evidence_url": "https://razorpay.com/payment-gateway/"
+  }
+]

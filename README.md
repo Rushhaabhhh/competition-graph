@@ -13,7 +13,7 @@ From the project root:
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m peerfinder.db
+.venv/bin/python -m peerfinder.company_details
 .venv/bin/python -m tests.test_app
 .venv/bin/python -m peerfinder.server
 ```
@@ -32,49 +32,57 @@ The server listens on loopback. Stop it with Ctrl+C.
   The exporter normalizes Unicode and whitespace and rejects duplicate IDs or
   normalized names. The current workbook did not require any display-name edits.
   Regenerate the JSON with `.venv/bin/python -m peerfinder.directory`.
-- `data/peerfinder.db` holds the local directory, cached evidence, and results.
-  The loader reads `companies.json` and preserves existing canonical IDs.
+- `data/company_details.json` is the local company snapshot copied from
+  Competiton-Finder's `company_info` table. It keeps websites, descriptions,
+  reported industries, specialties, headquarters, country codes, size,
+  headcount, revenue statements and source references where available. Eleven
+  flagged source identities keep their directory entries while the conflicting
+  details are withheld.
+- `data/peerfinder.db` holds the directory, a `company_details` table linked by
+  company ID, weighted profiles, cached evidence, and results. The server loads
+  both local JSON files at startup. The import preserves existing company IDs.
 - `peerfinder/` contains the Python app, `web/` the browser interface, and
   `tests/` the offline acceptance checks.
 
-## How enrichment works
+## How enrichment and discovery work
 
-Keys are read from `.env` (auto-loaded; git-ignored). The enrichment/discovery
-layer is a pluggable provider chain (`providers.py`): **free curated seed →
-LLM → web search**, all cached in SQLite by `(provider, query, params)`.
+The app ranks the seed, imported company catalog, observed hiring profiles,
+and matching records in the reusable offering and skill index. A business
+candidate can enter that index from the trusted catalog or from a profile
+with first-party source URLs. An observed hiring profile enters the talent
+index when its public posting snapshot is saved.
 
-Cost discipline (keys are metered): a search first ranks against the **free**
-seed pool + cache and spends **nothing**; paid providers fire only if that pool
-can't fill 25 (spec item 4's "expand until 25 qualify"). A seed-cluster company
-(e.g. Salesforce) returns 25+25 in ~0.02s with zero network calls. The LLM is
-marked dead after one hard failure so it isn't retried.
+Company details come from the local snapshot. Industries, specialties and
+description excerpts inform business discovery and text similarity. The weighted
+offering labels and buyer compatibility still determine business eligibility.
+When a list is short, AI Gateway is used only to propose candidate names.
+Firecrawl searches the public web for candidate names, official product pages,
+and careers pages. The job pipeline fetches postings from a supported public
+board after confirming which employer owns it. AI-generated names and claims
+without independent business or hiring evidence cannot qualify for a list.
+Provider credentials live in `.env`. Business discovery uses
+`FIRECRAWL_API_KEY` or `SEARCH_API_KEY` to check live evidence. The optional
+`AI_GATEWAY_API_KEY` can improve candidate retrieval. Gateway HTTP 401 means
+the credential was rejected. Replace it with a valid Gateway key and restart
+the server to try it again. Firecrawl HTTP 429 starts a cooldown while
+existing cached evidence remains usable.
 
-- **LLM** — set `AI_GATEWAY_API_KEY` (OpenAI-compatible AI Gateway). The model
-  id is verified against the live `/v1/models` list at runtime (picked
-  `anthropic/claude-sonnet-4.5` here), never hard-coded. Enriches profiles and
-  discovers candidates beyond the 500, including hiring skills for the talent
-  track. **Note:** the supplied key returns `403 customer_verification_required`
-  — Vercel locks even free credits until a credit card is on file, so the LLM
-  path is currently inactive. Add a card to unlock it; no code change needed.
-- **Web search** — set `FIRECRAWL_API_KEY` (or `SEARCH_API_KEY`) to enable the
-  Firecrawl-backed fallback (`providers.web_search` → `POST /v2/search`, cached).
-  It kicks in when the LLM is unavailable or returns fewer than 25 candidates:
-  `_websearch_discover` proposes candidate names from competitor-list results
-  and `_websearch_enrich` structures scraped page text into the controlled
-  offering vocabulary (deterministic keyword match, no LLM, lower confidence).
-  Proposed names are re-enriched and dropped if they yield no verifiable
-  offering — self-verifying. Invalid key → degrades to the offline seed, no crash.
-- **Web search (Firecrawl)** — verified working with the supplied key. Fills
-  the gap while the LLM is unavailable: for a non-seed company it enriches
-  the input and discovers candidates from competitor-list results (~12 metered
-  calls per such search). Keyword-based enrichment is noisier than the LLM and
-  does **not** extract hiring skills, so the talent track stays empty for
-  web-only companies (reported as a blocker). Business ranking still fills 25.
-- **Offline seed (no key)** — a hand-authored ~36-company enterprise-software cluster
-  (`seed.py`) keeps the app fully runnable and deterministic. Dense inputs
-  (Salesforce, Microsoft) fill 25/25; sparse ones (e.g. Intuit) return only the
-  candidates with genuine offering evidence and **report a blocker** — the
-  spec-sanctioned "keep the run incomplete" path, not a crash.
+The browser shows local matches while expansion runs. The live stage defaults
+to 35 seconds and up to 32 outbound requests, configured by
+`PEERFINDER_LIVE_SEARCH_SECONDS` and `PEERFINDER_MAX_PROVIDER_REQUESTS`.
+If the selected company lacks offering or hiring evidence, the app tries
+to obtain that track's input profile before expanding candidates.
+
+```bash
+.venv/bin/python -m peerfinder.inventory
+.venv/bin/python -m peerfinder.careers
+```
+
+The first command indexes existing trusted catalog and hiring records.
+The second snapshots the reviewed public boards listed in
+`config/career_boards.json` and reports any unsupported or unavailable feed.
+Exhausted budgets, missing first-party or hiring evidence, and too few
+eligible peers are distinct reasons for an incomplete result.
 
 ## Ranking
 
@@ -99,7 +107,8 @@ from generated `results`.
 |------|------|
 | `db.py` | SQLite schema, 500-directory loader, cache, stable IDs/dedup |
 | `seed.py` | versioned 3-level taxonomy + offline pilot knowledge base |
-| `providers.py` | LLM / web-search / offline enrichment + discovery, cached |
+| `company_details.py` | Selective offline transfer and local company context |
+| `providers.py` | Candidate discovery and cached first-party evidence |
 | `rank.py` | BM25, overlap, cosine, deterministic rerankers (both tracks) |
 | `pipeline.py` | run orchestration, progress, profile/result persistence |
 | `server.py` + `index.html` | stdlib HTTP API + single-field/one-button UI |
@@ -107,12 +116,12 @@ from generated `results`.
 
 ## Known ceilings (deliberate)
 
-- Offline coverage is a **pilot cluster**, not all 500 — full coverage needs the
-  LLM/web providers (set a key). The blocker message says so.
-- Career-site posting ingestion (Greenhouse/Lever/Ashby/Workday scraping) and
-  authorized mobility-flow data are modeled in the schema and talent profile but
-  not live-scraped here; talent ranking runs on hiring-profile similarity and
-  flags lower confidence accordingly.
+- The 500-company directory includes profiles with missing fields, offering
+  evidence or hiring evidence. The search reports how many candidates qualified
+  when either list falls short.
+- Public Greenhouse, Lever and Ashby feeds can supply observed jobs. Workday
+  and custom sites use imported posting snapshots. Talent ranking uses
+  hiring-profile similarity. Aggregate mobility-flow data is still missing.
 
 
 ## Improvements that preserve the ranking logic
@@ -139,7 +148,7 @@ scoring model.
 ## Coverage rebuild and acceptance
 
 The browser submits one search. The worker ranks a shared local pool first,
-then expands business and talent separately for up to two rounds when either
+then expands business and talent separately for up to three rounds when either
 track is short. The LLM and web adapters reuse cached queries and share the
 `PEERFINDER_MAX_PROVIDER_REQUESTS` ceiling for the run (32 by default).
 Only workbook companies appear in the picker. A run is complete when both

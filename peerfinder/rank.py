@@ -19,7 +19,7 @@ import re
 import time
 from collections import Counter
 
-from . import catalog, db
+from . import catalog, company_details, db, evidence
 from . import providers
 
 CONFIG = {
@@ -37,11 +37,13 @@ def _tok(text):
     return _WORD.findall(text.lower())
 
 
-def _doc(p):
+def _doc(p, *, business=False):
     parts = [p.get("industry") or "", p.get("sector") or "",
              " ".join(o["name"] for o in p.get("offerings", [])),
              " ".join(p.get("capabilities", [])),
              p.get("business_model") or ""]
+    if business:
+        parts.append(company_details.business_context(p))
     return _tok(" ".join(parts))
 
 
@@ -109,7 +111,7 @@ def _set_jaccard(a, b):
 
 
 def _customer_sim(a, b):
-    if not a or not b:
+    if a not in {"B2B", "B2C", "B2B2C"} or b not in {"B2B", "B2C", "B2B2C"}:
         return 0.0
     return 1.0 if a == b else (0.5 if "B2B" in (a, b) and "B2B2C" in (a, b) else 0.0)
 
@@ -126,30 +128,42 @@ def _extend_profile(local, remote):
         for key in ("offerings", "offering", "sector", "industry", "customer_type", "business_model", "capabilities", "evidence"):
             if remote.get(key):
                 merged[key] = remote[key]
+        for field in ("website", "provider"):
+            if remote.get(field):
+                merged[field] = remote[field]
         if remote.get("geography"):
             merged["geography"] = sorted(set(local.get("geography", [])) | set(remote["geography"]))
     if not local.get("skills") and remote.get("skills") and local.get("hiring_evidence") != "observed":
-        merged.update(
-            skills=remote["skills"], roles=remote.get("roles") or {},
-            seniority=remote.get("seniority") or {}, hiring_evidence="inferred",
-        )
+        for field in (
+            "skills", "roles", "seniority", "hiring_evidence", "hiring_source_url",
+            "hiring_snapshot_date", "posting_count", "career_site", "hiring_geography",
+            "skill_counts", "role_seniority",
+        ):
+            if field in remote:
+                merged[field] = remote[field]
     return merged
 
 
-def build_pool(con, input_name, allow_web=False, diagnostics=None, *, track="business", round_number=0, known_pool=None):
+def build_pool(con, input_name, allow_web=False, diagnostics=None, *, track="business", round_number=0,
+               known_pool=None, attempted=None, input_profile=None):
     """Reuse the shared local pool and extend it with candidates for one track."""
     local = {db.canonical(p["name"]): p for p in catalog.local_pool(con, input_name)}
     for key, profile in (known_pool or {}).items():
         local[key] = _extend_profile(local.get(key), profile)
     key = db.canonical(input_name)
-    ip = local.get(key)
-    has_evidence = ip and (ip.get("offerings") or ip.get("skills") or ip.get("industry") or ip.get("description"))
-    if not has_evidence or allow_web and not ip.get("offerings" if track == "business" else "skills"):
-        remote = providers.enrich_company(con, input_name, prefer_talent=track == "talent")
-        ip = _extend_profile(ip, remote)
-    if not ip or ip.get("unavailable"):
-        return ip or {"name": input_name, "unavailable": True}, []
+    ip = _extend_profile(local.get(key), input_profile)
+    if ip is None:
+        ip = {"name": input_name, "offerings": [], "skills": []}
+    field = "offerings" if track == "business" else "skills"
     if allow_web:
+        if attempted is None:
+            attempted = set()
+        if not ip.get(field) and key not in attempted:
+            attempted.add(key)
+            remote = providers.enrich_company(con, input_name, prefer_talent=track == "talent", diagnostics=diagnostics)
+            ip = _extend_profile(ip, remote)
+        if not ip.get(field) or providers.budget_exhausted():
+            return ip, unique_candidates(ip, local.values())
         candidates = providers.discover_candidates(
             con, ip, allow_web=True, diagnostics=diagnostics, track=track, round_number=round_number,
         )
@@ -157,17 +171,38 @@ def build_pool(con, input_name, allow_web=False, diagnostics=None, *, track="bus
         for name in candidates:
             candidate_id = db.canonical(name)
             profile = local.get(candidate_id)
-            field = "offerings" if track == "business" else "skills"
-            if candidate_id == key or profile and profile.get(field):
+            if candidate_id == key or candidate_id in attempted or (profile and profile.get(field)):
                 continue
             if providers.budget_exhausted() or enriched >= 12:
                 break
+            attempted.add(candidate_id)
             enriched += 1
-            fetched = providers.enrich_company(con, name, prefer_talent=track == "talent")
+            fetched = providers.enrich_company(con, name, prefer_talent=track == "talent", diagnostics=diagnostics)
             if fetched.get("unavailable"):
                 continue
             local[candidate_id] = _extend_profile(profile, fetched)
-    return ip, [p for cid, p in local.items() if cid != key]
+    return ip, unique_candidates(ip, local.values())
+
+
+def unique_candidates(ip, candidates):
+    """Exclude the input and collapse matches on canonical name or website."""
+    key = db.canonical(ip["name"])
+    input_site = evidence.host(ip.get("website"))
+    pool = []
+    visited_domains = set()
+    visited_names = set()
+    for profile in candidates:
+        candidate_id = db.canonical(profile["name"])
+        site = evidence.host(profile.get("website"))
+        if candidate_id == key or candidate_id in visited_names or evidence.same_site(input_site, site):
+            continue
+        if site and any(evidence.same_site(site, seen) for seen in visited_domains):
+            continue
+        if site:
+            visited_domains.add(site)
+        visited_names.add(candidate_id)
+        pool.append(profile)
+    return pool
 
 
 def _persist_candidates(con, ip, profiles):
@@ -186,16 +221,16 @@ def _persist_candidates(con, ip, profiles):
 # ---------- business ranking ----------
 
 def rank_business(ip, profiles):
-    corpus = [_doc(ip)] + [_doc(p) for p in profiles]
+    corpus = [_doc(ip, business=True)] + [_doc(p, business=True) for p in profiles]
     idf, _, _ = _idf(corpus)
     avgdl = sum(len(d) for d in corpus) / len(corpus)
-    qdoc = _doc(ip)
+    qdoc = _doc(ip, business=True)
     qvec = _tfidf_vec(qdoc, idf)
     ia = _wtags(ip)
     w = CONFIG["business"]
     scored = []
     for p in profiles:
-        d = _doc(p)
+        d = _doc(p, business=True)
         off = _weighted_overlap(ia, _wtags(p))
         cust = _customer_sim(ip.get("customer_type"), p.get("customer_type"))
         mkt = _set_jaccard(ip.get("geography"), p.get("geography"))
@@ -207,7 +242,7 @@ def rank_business(ip, profiles):
         shared = sorted(set(ia) & set(_wtags(p)),
                         key=lambda t: -(ia[t] + _wtags(p)[t]))
         # spec: require evidence of a substitutable offering for comparable customers
-        qualifies = bool(shared) and cust > 0
+        qualifies = bool(shared) and cust > 0 and evidence.trusted_business(ip) and evidence.trusted_business(p)
         expl = (f"Shares {len(shared)} offering(s): {', '.join(shared[:4]) or '—'}; "
                 f"{ip.get('customer_type','?')}↔{p.get('customer_type','?')} customers; "
                 f"offering-overlap {off:.2f}, text-cosine {cos:.2f}.")
@@ -245,12 +280,19 @@ def rank_talent(ip, profiles):
         num = sum(sidf.get(s, 0) for s in shared)
         den = sum(sidf.get(s, 0) for s in (iskills | pskills)) or 1
         skill = num / den
-        roles = 1 - _dist(ip.get("roles", {}), p.get("roles", {}))
-        sen = 1 - _dist(ip.get("seniority", {}), p.get("seniority", {}))
+        role_a = ip.get("roles") or {}
+        role_b = p.get("roles") or {}
+        roles = 1 - _dist(role_a, role_b) if role_a and role_b else 0.0
+        level_a = ip.get("seniority") or {}
+        level_b = p.get("seniority") or {}
+        sen = 1 - _dist(level_a, level_b) if level_a and level_b else 0.0
         cos = _cosine(qvec, _tfidf_vec(_doc(p), tidf))
         score = w["skills"] * skill + w["roles"] * roles + w["seniority"] * sen + w["cosine"] * cos
         # spec: talent competition evidence = overlapping distinctive hiring skills
-        qualifies = bool(shared)
+        qualifies = bool(shared) and all(
+            item.get("provider") == "offline" or item.get("hiring_evidence") == "observed"
+            for item in (ip, p)
+        )
         observed = ip.get("hiring_evidence") == p.get("hiring_evidence") == "observed"
         evidence = "observed job postings" if observed else "inferred or curated hiring profiles"
         expl = (f"Competes for {len(shared)} skill(s): {', '.join(sorted(shared)[:4]) or '—'}; "

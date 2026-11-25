@@ -6,7 +6,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from . import db
+from . import company_details, db, evidence, inventory
 
 # Translate only equivalent offerings. Broader industry labels remain context.
 OFFERING_MAP = {
@@ -155,17 +155,65 @@ def import_catalog(con, source_path: Path) -> dict:
                        WHERE catalog_profiles.record_json!=excluded.record_json""",
                     (company_id, json.dumps(p, sort_keys=True, ensure_ascii=False)),
                 )
+                inventory.index_profile(con, company_id, "business", p)
     return totals
+
+
+def import_reviewed(con, path: Path) -> int:
+    """Correct original company identities with an explicit first-party evidence file."""
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    with con:
+        for row in rows:
+            company = db.get_company(con, row["name"])
+            website = evidence.host(row["website"])
+            if (
+                not company or company["sno"] is None
+                or not evidence.same_site(website, evidence.host(row["evidence_url"]))
+                or row["customer_type"] not in {"B2B", "B2C", "B2B2C"}
+            ):
+                raise ValueError(f"Invalid reviewed identity or official evidence for {row['name']}")
+            previous = con.execute(
+                "SELECT record_json FROM catalog_profiles WHERE company_id=?", (company["id"],)
+            ).fetchone()
+            record = _decoded(previous[0] if previous else None, {})
+            if evidence.host(record.get("website")) not in (website, None):
+                record = {}
+            record.update(
+                name=company["name"], website=row["website"], sector=row["sector"],
+                industry=row["industry"], offering=row["offering"], customer_type=row["customer_type"],
+                offerings=[{"name": row["tag"], "weight": 1.0, "role": "core"}],
+                provider="reviewed_official", evidence={"official_urls": [row["evidence_url"]]},
+            )
+            if row.get("geography"):
+                record["geography"] = row["geography"]
+            con.execute(
+                "UPDATE companies SET website=? WHERE id=? AND website IS NOT ?",
+                (row["website"], company["id"], row["website"]),
+            )
+            con.execute(
+                """INSERT INTO catalog_profiles VALUES(?,?)
+                   ON CONFLICT(company_id) DO UPDATE SET record_json=excluded.record_json
+                   WHERE catalog_profiles.record_json!=excluded.record_json""",
+                (company["id"], json.dumps(record, sort_keys=True, ensure_ascii=False)),
+            )
+            inventory.index_profile(con, company["id"], "business", record)
+    return len(rows)
 
 
 def main():
     """Import normalized input and verified external profiles into the local catalog."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path)
+    from .paths import ROOT
+
+    parser.add_argument("source", nargs="?", type=Path)
+    parser.add_argument("--reviewed", type=Path, default=ROOT / "config/reviewed_company_profiles.json")
     args = parser.parse_args()
     with closing(db.connect()) as con:
         db.load_directory(con)
-        print(json.dumps(import_catalog(con, args.source), indent=2))
+        report = import_catalog(con, args.source) if args.source else {}
+        if args.reviewed.is_file():
+            report["reviewed"] = import_reviewed(con, args.reviewed)
+        print(json.dumps(report, indent=2))
 
 
 def local_pool(con, input_name: str) -> list[dict]:
@@ -175,27 +223,57 @@ def local_pool(con, input_name: str) -> list[dict]:
     input_row = db.get_company(con, input_name)
     source_id = input_row["sno"] if input_row else None
     pool = {db.canonical(p["name"]): {**p, "provider": "offline"} for p in SEED.values()}
+    input_key = db.canonical(input_name)
     for row in con.execute(
-        """SELECT c.name,c.sno,p.record_json AS profile,t.record_json AS talent
+        """SELECT c.name,c.sno,p.record_json AS profile,t.record_json AS talent,
+                  d.record_json AS details
            FROM companies c LEFT JOIN catalog_profiles p ON p.company_id=c.id
            LEFT JOIN observed_talent t ON t.company_id=c.id
-           WHERE p.company_id IS NOT NULL OR t.company_id IS NOT NULL"""
+           LEFT JOIN company_details d ON d.company_id=c.id
+           WHERE p.company_id IS NOT NULL OR t.company_id IS NOT NULL OR d.company_id IS NOT NULL"""
     ):
         profile = _decoded(row["profile"], {})
+        details = _decoded(row["details"], {})
+        if details.get("identity_review") and profile.get("provider") == "profile_catalog" and not profile.get("offerings"):
+            profile = {}
         scope = profile.get("input_scope", [])
         if scope and source_id not in scope:
             continue
         key = db.canonical(row["name"])
-        if key not in pool and not profile.get("offerings") and not profile.get("industry") and not row["talent"] and key != db.canonical(input_name):
-            continue
         if key in pool:
             existing = pool[key]
             extra = [p for p in profile.get("offerings", []) if p["name"] not in {o["name"] for o in existing["offerings"]}]
             merged = {**profile, **existing, "offerings": [*existing["offerings"], *extra]}
         else:
             merged = {"name": row["name"], "offerings": [], "skills": [], **profile}
+        merged = company_details.merge_profile(merged, details)
+        if (
+            key not in pool and key != input_key and not row["talent"]
+            and not any(merged.get(field) for field in ("offerings", "industry", "description"))
+        ):
+            continue
         if row["talent"]:
             merged.update(json.loads(row["talent"]))
+        pool[key] = merged
+    query = pool.get(input_key, {})
+    for company_id, track, record in inventory.retrieve(con, query):
+        company = db.get_company(con, company_id)
+        key = db.canonical(company["name"])
+        current = pool.get(key, {"name": company["name"], "offerings": [], "skills": []})
+        if track == "business":
+            existing_offerings = {offering["name"] for offering in current["offerings"]}
+            more = [offer for offer in record.get("offerings", []) if offer["name"] not in existing_offerings]
+            merged = {**record, **current, "offerings": [*current["offerings"], *more]}
+            # A hiring-only profile must not erase first-party business metadata.
+            for field in ("website", "industry", "sector", "customer_type", "geography", "evidence", "provider"):
+                if not current.get(field) and record.get(field):
+                    merged[field] = record[field]
+        else:
+            merged = {**current, **record}
+        if key != input_key and evidence.same_site(
+            evidence.host(query.get("website")), evidence.host(merged.get("website")),
+        ):
+            continue
         pool[key] = merged
     return list(pool.values())
 

@@ -10,7 +10,7 @@ from collections import Counter
 from contextlib import closing
 from datetime import date
 
-from . import db
+from . import db, evidence, inventory
 
 ENDPOINTS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true",
@@ -64,11 +64,11 @@ def _first_category(patterns, title):
 
 def summarize(raw):
     """Derive role, seniority and skill counts from unique requisitions."""
-    rows = raw if isinstance(raw, list) else raw.get("jobs")
+    rows = raw if isinstance(raw, list) else raw.get("jobs") if isinstance(raw, dict) else None
     if not isinstance(rows, list):
         raise ValueError("Expected a job list or an object with a jobs list")
     seen, roles, levels, skills = set(), Counter(), Counter(), Counter()
-    geographies = Counter()
+    geographies, role_seniority = Counter(), Counter()
     for row in rows:
         if not isinstance(row, dict):
             continue
@@ -77,10 +77,14 @@ def summarize(raw):
         if not requisition or not isinstance(title, str) or str(requisition) in seen:
             continue
         seen.add(str(requisition))
-        if role := _first_category(ROLE_PATTERNS, title):
+        role = _first_category(ROLE_PATTERNS, title)
+        level = _first_category(LEVELS, title)
+        if role:
             roles[role] += 1
-        if level := _first_category(LEVELS, title):
+        if level:
             levels[level] += 1
+        if role and level:
+            role_seniority[f"{role}/{level}"] += 1
         description = next(
             (row[k] for k in ("content", "descriptionPlain", "descriptionHtml", "description")
              if isinstance(row.get(k), str) and row[k]), "",
@@ -100,6 +104,7 @@ def summarize(raw):
         "skill_counts": dict(sorted(skills.items())),
         "roles": {key: value / roles.total() for key, value in sorted(roles.items())},
         "seniority": {key: value / levels.total() for key, value in sorted(levels.items())},
+        "role_seniority": dict(sorted(role_seniority.items())),
         "hiring_geography": dict(sorted(geographies.items())),
     }
 
@@ -121,6 +126,10 @@ def save_snapshot(con, company_id, raw, source_url, provider, when):
                WHERE excluded.snapshot_date>=observed_talent.snapshot_date""",
             (company_id, when, json.dumps(record, ensure_ascii=False)),
         )
+        latest = con.execute(
+            "SELECT record_json FROM observed_talent WHERE company_id=?", (company_id,)
+        ).fetchone()
+        inventory.index_profile(con, company_id, "talent", json.loads(latest[0]))
     return record
 
 
@@ -153,6 +162,67 @@ def main():
             raw = json.load(args.file)
         result = save_snapshot(con, company["id"], raw, url, args.provider, args.date)
         print(f"{company['name']}: {result['posting_count']} distinct postings, {len(result['skills'])} observed skills")
+
+
+def board_from_url(url):
+    """Identify supported public posting boards from known ATS hosts."""
+    domain = evidence.host(url)
+    parsed = urllib.parse.urlsplit(url or "")
+    parts = parsed.path.strip("/").split("/")
+    if domain in {"job-boards.greenhouse.io", "boards.greenhouse.io"} and parsed.path == "/embed/job_app":
+        parts = urllib.parse.parse_qs(parsed.query).get("for", [])
+    if not parts or not re.fullmatch(r"[A-Za-z0-9_-]+", parts[0]):
+        return None
+    ats = {
+        "boards.greenhouse.io": "greenhouse", "job-boards.greenhouse.io": "greenhouse",
+        "jobs.lever.co": "lever", "jobs.eu.lever.co": "lever-eu",
+        "jobs.ashbyhq.com": "ashby",
+    }.get(domain)
+    return (ats, parts[0]) if ats else None
+
+
+def board_from_hits(name, hits, website=None):
+    """Find an ATS link on an official careers page or a matching employer board."""
+    official = evidence.official_hits(name, hits, website)
+    for hit in official:
+        for link in re.findall(r'https://[^\s<>\])"\']+', hit.get("markdown") or ""):
+            if board := board_from_url(link):
+                return board
+    brand = evidence.brand_key(name)
+    for hit in hits:
+        board = board_from_url(hit.get("url"))
+        title = evidence.brand_key(hit.get("title") or "")
+        if board and len(brand) >= 3 and brand == evidence.brand_key(board[1]) and brand in title:
+            return board
+    return None
+
+
+def capture_board(con, name, board, opener, website=None):
+    """Fetch observed jobs once per day and store a reusable talent profile."""
+    provider, slug = board
+    source_url = ENDPOINTS[provider].format(slug=slug)
+    today = date.today().isoformat()
+    company = db.get_company(con, name)
+    if company:
+        cached = con.execute(
+            "SELECT raw_json FROM job_snapshots WHERE company_id=? AND snapshot_date=? AND source_url=?",
+            (company["id"], today, source_url),
+        ).fetchone()
+        if cached:
+            return save_snapshot(con, company["id"], json.loads(cached[0]), source_url, provider, today)
+    with opener(source_url, timeout=20) as response:
+        raw = json.load(response)
+    if not summarize(raw)["posting_count"]:
+        return None
+    if company is None:
+        with con:
+            con.execute(
+                """INSERT OR IGNORE INTO companies(name,canonical_id,website,source_meta)
+                   VALUES(?,?,?,'{"_all":"public_job_board"}')""",
+                (name, db.canonical(name), website),
+            )
+        company = db.get_company(con, name)
+    return save_snapshot(con, company["id"], raw, source_url, provider, today)
 
 
 if __name__ == "__main__":

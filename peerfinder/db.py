@@ -28,7 +28,7 @@ def _load_env():
 
 _load_env()
 DB_PATH = os.environ.get("PEERFINDER_DB") or DATABASE
-CONFIG_VERSION = "cfg-v2"
+CONFIG_VERSION = "cfg-v3"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS companies (
@@ -69,6 +69,10 @@ CREATE TABLE IF NOT EXISTS catalog_profiles (
     company_id INTEGER PRIMARY KEY REFERENCES companies(id),
     record_json TEXT NOT NULL CHECK(json_valid(record_json))
 );
+CREATE TABLE IF NOT EXISTS company_details (
+    company_id INTEGER PRIMARY KEY REFERENCES companies(id),
+    record_json TEXT NOT NULL CHECK(json_valid(record_json))
+);
 CREATE TABLE IF NOT EXISTS job_snapshots (
     company_id INTEGER NOT NULL REFERENCES companies(id),
     snapshot_date TEXT NOT NULL,
@@ -81,6 +85,21 @@ CREATE TABLE IF NOT EXISTS observed_talent (
     snapshot_date TEXT NOT NULL,
     record_json TEXT NOT NULL CHECK(json_valid(record_json))
 );
+CREATE TABLE IF NOT EXISTS peer_evidence (
+    company_id INTEGER NOT NULL REFERENCES companies(id),
+    track TEXT NOT NULL CHECK(track IN ('business','talent')),
+    record_json TEXT NOT NULL CHECK(json_valid(record_json)),
+    indexed_at TEXT NOT NULL,
+    PRIMARY KEY(company_id,track)
+);
+CREATE TABLE IF NOT EXISTS peer_signals (
+    company_id INTEGER NOT NULL,
+    track TEXT NOT NULL,
+    signal TEXT NOT NULL,
+    PRIMARY KEY(company_id,track,signal),
+    FOREIGN KEY(company_id,track) REFERENCES peer_evidence(company_id,track)
+);
+CREATE INDEX IF NOT EXISTS peer_signals_lookup ON peer_signals(track,signal,company_id);
 CREATE TABLE IF NOT EXISTS cache (
     provider TEXT, query_hash TEXT, params_hash TEXT,
     query TEXT, params_json TEXT, response_json TEXT, created_at REAL,

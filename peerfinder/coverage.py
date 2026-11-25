@@ -20,7 +20,7 @@ def evaluate(con):
     for company in con.execute("SELECT sno,name FROM companies WHERE sno IS NOT NULL ORDER BY sno"):
         local = {db.canonical(p["name"]): p for p in catalog.local_pool(con, company["name"])}
         query = local.pop(db.canonical(company["name"]), None)
-        pool = list(local.values())
+        pool = rank.unique_candidates(query, local.values()) if query else []
         business = sum(p["qualifies"] for p in rank.rank_business(query, pool)) if query and query.get("offerings") else 0
         talent = sum(p["qualifies"] for p in rank.rank_talent(query, pool)) if query and query.get("skills") else 0
         counts["inputs"] += 1

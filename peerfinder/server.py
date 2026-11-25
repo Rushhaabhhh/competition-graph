@@ -12,12 +12,16 @@ import threading
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import db
+from . import catalog, company_details, db
 from . import pipeline, providers
-from .paths import INDEX
+from .paths import INDEX, ROOT
 
 def _ensure_directory(con):
     db.load_directory(con)
+    company_details.load_details(con)
+    reviewed = ROOT / "config/reviewed_company_profiles.json"
+    if reviewed.is_file():
+        catalog.import_reviewed(con, reviewed)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -68,6 +72,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(404, {"error": f'"{company}" is not in the 500-company directory'})
         import uuid
         run_id = uuid.uuid4().hex[:12]
+        pipeline.start_run(con, selected["name"], run_id)
         con.close()
 
         def _worker():
@@ -89,8 +94,7 @@ def main():
     _ensure_directory(con)
     con.close()
     port = int(os.environ.get("PORT", 8000))
-    print(f"peer-finder on http://localhost:{port}  (LLM provider: "
-          f"{'enabled' if providers.llm_available() else 'offline seed only'})")
+    print(f"peer-finder on http://localhost:{port}. {providers.provider_status()}")
     ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
 
 

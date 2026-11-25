@@ -9,7 +9,7 @@ import time
 import uuid
 
 from . import db
-from . import providers, rank, seed
+from . import evidence, inventory, providers, rank, seed
 
 
 def _set(con, run_id, **kw):
@@ -32,6 +32,7 @@ def _persist_profile(con, p):
         con.commit()
         co = db.get_company(con, p["name"])
     cid_ = co["id"]
+    details = p.get("company_details", {})
     con.execute("""INSERT OR REPLACE INTO profiles(company_id,sector,industry,offering,
                    taxonomy_version,offerings_json,features_json,evidence_json,confidence,created_at)
                    VALUES(?,?,?,?,?,?,?,?,?,?)""",
@@ -40,7 +41,8 @@ def _persist_profile(con, p):
                  json.dumps({"capabilities": p.get("capabilities"),
                              "customer_type": p.get("customer_type"),
                              "business_model": p.get("business_model"),
-                             "geography": p.get("geography"), "scale": p.get("scale")}),
+                             "geography": p.get("geography"), "scale": p.get("scale"),
+                             "company_details_source_id": details.get("id")}),
                  json.dumps(p.get("evidence")), p.get("confidence"), time.time()))
     con.execute("""INSERT OR REPLACE INTO talent_profiles(company_id,career_site,roles_json,
                    seniority_json,skills_json,requirements_json,geo_json,hiring_volume_json,created_at)
@@ -71,10 +73,9 @@ def _store_results(con, run_id, input_id, track, rows, blocker):
                      r["score"], r.get("confidence", "medium"), r["explanation"],
                      json.dumps(r["features"]), db.CONFIG_VERSION,
                      1 if blocker else 0, blocker, time.time()))
-    con.commit()
 
 
-MAX_DISCOVERY_ROUNDS = 2
+MAX_DISCOVERY_ROUNDS = 3
 
 
 def run(con, input_name, run_id=None):
@@ -82,55 +83,76 @@ def run(con, input_name, run_id=None):
     limit = int(os.environ.get("PEERFINDER_MAX_PROVIDER_REQUESTS", "32"))
     if not 0 <= limit <= 100:
         raise ValueError("PEERFINDER_MAX_PROVIDER_REQUESTS must be between 0 and 100")
-    with providers.request_budget(limit):
+    seconds = int(os.environ.get("PEERFINDER_LIVE_SEARCH_SECONDS", "35"))
+    if not 1 <= seconds <= 300:
+        raise ValueError("PEERFINDER_LIVE_SEARCH_SECONDS must be between 1 and 300")
+    with providers.request_budget(limit, seconds):
         return _run(con, input_name, run_id)
+
+
+def start_run(con, input_name, run_id):
+    """Publish a run before the HTTP client starts polling."""
+    company = db.get_company(con, input_name)
+    with con:
+        con.execute(
+            """INSERT OR IGNORE INTO runs(id,input_company_id,status,progress,stage,
+               config_version,created_at) VALUES(?,?,?,?,?,?,?)""",
+            (run_id, company["id"] if company else None, "running", 0.05, "enriching input",
+             db.CONFIG_VERSION, time.time()),
+        )
+    return company
 
 
 def _run(con, input_name, run_id=None):
     run_id = run_id or uuid.uuid4().hex[:12]
-    co = db.get_company(con, input_name)
-    con.execute("""INSERT OR REPLACE INTO runs(id,input_company_id,status,progress,stage,
-                   config_version,created_at) VALUES(?,?,?,?,?,?,?)""",
-                (run_id, co["id"] if co else None, "running", 0.05, "enriching input",
-                 db.CONFIG_VERSION, time.time()))
-    con.commit()
+    co = start_run(con, input_name, run_id)
 
-    ip, profiles = rank.build_pool(con, input_name, allow_web=False)
-    if ip.get("unavailable"):
-        _set(con, run_id, status="blocked", progress=1.0, stage="blocked",
-             blocker=f'Could not build a profile for "{input_name}". {providers.provider_status()}')
-        return run_id
-
+    diagnostics = []
+    ip, profiles = rank.build_pool(con, input_name, allow_web=False, diagnostics=diagnostics)
     def _rank():
         b, bbl = rank.finalize(rank.rank_business(ip, profiles), rank.CONFIG["target"])
         t, tbl = rank.finalize(rank.rank_talent(ip, profiles), rank.CONFIG["target"], track="talent")
         return b, bbl, t, tbl
 
-    _set(con, run_id, progress=0.5, stage="ranking (free seed pool)")
-    biz_top, biz_block, tal_top, tal_block = _rank()
+    def _publish(business, business_block, talent, talent_block):
+        with con:
+            _store_results(con, run_id, co["id"] if co else None, "business", business, business_block)
+            _store_results(con, run_id, co["id"] if co else None, "talent", talent, talent_block)
 
-    diagnostics = []
+    _set(con, run_id, progress=0.5, stage="ranking local evidence")
+    biz_top, biz_block, tal_top, tal_block = _rank()
     pool = {db.canonical(p["name"]): p for p in profiles}
+    attempted = {"business": set(), "talent": set()}
+    unavailable = set()
+    if (biz_block or tal_block) and (providers.llm_available() or providers.websearch_available()):
+        _publish(biz_top, biz_block, tal_top, tal_block)
     for round_number in range(MAX_DISCOVERY_ROUNDS):
         for track in ("business", "talent"):
             short = biz_block if track == "business" else tal_block
-            if not short or providers.budget_exhausted():
+            if not short or track in unavailable or providers.budget_exhausted():
                 continue
             if not (providers.llm_available() or providers.websearch_available()):
                 continue
-            _set(con, run_id, progress=0.65 + round_number * 0.1, stage=f"expanding {track} candidates")
+            _set(con, run_id, progress=0.6 + round_number * 0.075, stage=f"expanding {track} candidates")
             updated, more = rank.build_pool(
-                con, input_name, allow_web=True, diagnostics=diagnostics, track=track, round_number=round_number, known_pool=pool,
+                con, input_name, allow_web=True, diagnostics=diagnostics, track=track,
+                round_number=round_number, known_pool=pool, attempted=attempted[track], input_profile=ip,
             )
             ip = rank._extend_profile(ip, updated)
+            if not ip.get("offerings" if track == "business" else "skills"):
+                unavailable.add(track)
+                continue
             for p in more:
                 key = db.canonical(p["name"])
                 pool[key] = rank._extend_profile(pool.get(key), p)
-            profiles = list(pool.values())
+            profiles = rank.unique_candidates(ip, pool.values())
             biz_top, biz_block, tal_top, tal_block = _rank()
+            _publish(biz_top, biz_block, tal_top, tal_block)
         if not (biz_block or tal_block) or providers.budget_exhausted():
             break
 
+    if not ip.get("offerings"):
+        biz_block = "Business competitors: no specific offering evidence in the input profile."
     if not tal_top and not ip.get("skills"):
         tal_block = "Talent peers: no hiring-skill evidence in the input profile."
 
@@ -138,16 +160,22 @@ def _run(con, input_name, run_id=None):
     _persist_profile(con, ip)
     result_names = {db.canonical(row["name"]) for row in [*biz_top, *tal_top]}
     for p in profiles:
-        if db.canonical(p["name"]) in result_names:
-            _persist_profile(con, p)
+        selected = db.canonical(p["name"]) in result_names
+        verified_business = p.get("provider") == "websearch" and evidence.trusted_business(p)
+        if selected or verified_business:
+            candidate_id = _persist_profile(con, p)
+            if verified_business:
+                with con:
+                    inventory.index_profile(con, candidate_id, "business", p)
     rank._persist_candidates(con, ip, [p for p in profiles if db.canonical(p["name"]) in result_names])
-    _store_results(con, run_id, co["id"] if co else None, "business", biz_top, biz_block)
-    _store_results(con, run_id, co["id"] if co else None, "talent", tal_top, tal_block)
+    _publish(biz_top, biz_block, tal_top, tal_block)
 
     messages = [item for item in (biz_block, tal_block) if item]
     if messages:
         messages.extend(dict.fromkeys(diagnostics))
-        if providers.budget_exhausted():
+        if providers.deadline_reached():
+            messages.append("Live lookup time budget reached.")
+        elif providers.budget_exhausted():
             messages.append("Provider request budget exhausted.")
         messages.append(providers.provider_status())
     blocker = " ".join(messages) or None

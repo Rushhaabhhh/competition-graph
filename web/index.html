@@ -106,10 +106,16 @@ const $ = s => document.querySelector(s);
 const q = $('#q'), ac = $('#ac'), go = $('#go');
 let items = [], selIdx = -1, timer;
 
+function escapeText(value){
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[c]);
+}
+
 function hideAc(){ ac.style.display='none'; selIdx=-1; }
 function showAc(list){
   items = list; selIdx = -1;
-  ac.innerHTML = list.map(i => `<div data-n="${i.name.replace(/"/g,'&quot;')}">${i.name}</div>`).join('');
+  ac.innerHTML = list.map(i => `<div data-n="${escapeText(i.name)}">${escapeText(i.name)}</div>`).join('');
   ac.style.display = list.length ? 'block' : 'none';
 }
 q.addEventListener('input', () => {
@@ -136,13 +142,13 @@ document.addEventListener('click', e => { if(!ac.contains(e.target) && e.target!
 
 function renderList(el, countEl, rows){
   countEl.textContent = rows.length + ' / 25';
-  if (!rows.length){ el.innerHTML = '<div class="empty">No qualifying companies.</div>'; return; }
+  if (!rows.length){ el.innerHTML = '<div class="empty">No qualifying companies yet.</div>'; return; }
   el.innerHTML = rows.map(r => `
     <div class="item ${r.rank<=3?'top':''}">
       <div class="rank">${r.rank}</div>
       <div>
-        <div><span class="name">${r.name}</span>${r.confidence==='low'?'<span class="chip">low confidence</span>':''}</div>
-        <div class="ex">${r.explanation}</div>
+        <div><span class="name">${escapeText(r.name)}</span>${r.confidence==='low'?'<span class="chip">low confidence</span>':''}</div>
+        <div class="ex">${escapeText(r.explanation)}</div>
         <div class="scorebar"><div class="track"><i style="width:${Math.min(100,r.score*100)}%"></i></div><span class="val">${r.score.toFixed(3)}</span></div>
       </div>
     </div>`).join('');
@@ -160,7 +166,7 @@ async function poll(id){
   const d = await (await fetch('/api/run?id=' + id)).json();
   $('#pbar').style.width = Math.round((d.progress||0)*100) + '%';
   $('#msg').textContent = d.status==='done' ? 'Done.'
-    : d.status==='incomplete' ? 'Search ended with fewer than 25 qualifying matches.'
+    : d.status==='incomplete' ? 'Search finished. At least one list has fewer than 25 qualifying matches.'
     : d.status==='blocked' ? 'Search blocked.'
     : d.status==='error' ? 'Error.' : 'Working — ' + (d.stage||'…');
   renderList($('#biz'), $('#bcount'), d.business);

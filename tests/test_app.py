@@ -4,7 +4,7 @@ Asserts: directory loads 500; a pilot search yields 25 unique per list;
 rankings+explanations are reproducible; an unchanged rerun reuses cached
 source calls; gold pairs stay separate from generated results.
 """
-from peerfinder import db, pipeline, providers
+from peerfinder import company_details, db, pipeline, providers
 from peerfinder.directory import read_json, read_workbook
 from peerfinder.paths import DIRECTORY, WORKBOOK
 
@@ -17,6 +17,7 @@ def main():
     con = db.connect(":memory:")
     assert read_json(DIRECTORY) == read_workbook(WORKBOOK)
     n = db.load_directory(con)
+    company_details.load_details(con)
     assert n >= 500, f"directory only has {n}"
     assert con.execute("SELECT COUNT(DISTINCT canonical_id) FROM companies").fetchone()[0] == \
         con.execute("SELECT COUNT(*) FROM companies").fetchone()[0], "duplicate ids"

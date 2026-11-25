@@ -4,7 +4,7 @@ import json
 from contextlib import closing
 from unittest import TestCase
 
-from peerfinder import catalog, db, jobs
+from peerfinder import catalog, db, jobs, inventory
 
 
 class CoverageTests(TestCase):
@@ -24,6 +24,7 @@ class CoverageTests(TestCase):
             self.assertEqual(record["posting_count"], 2)
             self.assertEqual(record["roles"], {"backend": 0.5, "sre": 0.5})
             self.assertEqual(record["skill_counts"]["python"], 1)
+            self.assertEqual(record["role_seniority"], {"backend/senior": 1, "sre/staff": 1})
             self.assertEqual(profile["hiring_evidence"], "observed")
             self.assertIn("kubernetes", profile["skills"])
             self.assertTrue(profile["offerings"])
@@ -45,3 +46,8 @@ class CoverageTests(TestCase):
             self.assertIn("Fixture Outside", {p["name"] for p in catalog.local_pool(con, "Salesforce")})
             self.assertNotIn("Fixture Outside", {p["name"] for p in catalog.local_pool(con, "Adobe")})
             self.assertEqual(db.search_companies(con, "Fixture Outside"), [])
+            profile["provider"] = "profile_catalog"
+            with con:
+                inventory.index_profile(con, candidate_id, "business", profile)
+            self.assertIn("Fixture Outside", {p["name"] for p in catalog.local_pool(con, "Stripe")})
+            self.assertNotIn("Fixture Outside", {p["name"] for p in catalog.local_pool(con, "Adobe")})
