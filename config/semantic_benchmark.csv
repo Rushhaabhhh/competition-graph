@@ -1,0 +1,13 @@
+seed,candidate,kind,group,label,evidence_url,reviewer,notes
+Salesforce,HubSpot,business,CRM,3,https://www.salesforce.com/blog/small-business/hubspot-alternatives/,Implementation review,Comparable sales CRM for small businesses and overlapping deal management workflows
+Salesforce,Zoho,business,CRM,3,https://www.zoho.com/crm/compare/salesforce.html,Implementation review,Products compared on sales pipeline controls reporting and enterprise CRM
+Salesforce,Pipedrive,business,CRM,2,https://www.salesforce.com/blog/small-business/hubspot-alternatives/,Implementation review,Sales pipeline CRM overlap for small business with narrower suite
+Salesforce,Zendesk,business,CRM,1,https://www.salesforce.com/blog/small-business/hubspot-alternatives/,Implementation review,Customer support overlaps with part of the suite but this benchmark is scoped to sales CRM
+Zoho,Salesforce,business,CRM,3,https://www.zoho.com/crm/compare/salesforce.html,Implementation review,Multiple substitutable sales CRM features for business teams
+Zoho,HubSpot,business,CRM,3,https://www.zoho.com/crm/compare/,Implementation review,Published direct comparison in business CRM with sales workflow and segment overlap
+Zoho,Creatio,business,CRM,2,https://www.zoho.com/crm/compare/,Implementation review,Targeted overlap in sales and marketing CRM
+BrowserStack,Sauce Labs,business,Browser testing,3,https://saucelabs.com/resources/blog/a-comprehensive-best-cross-browser-testing-tools-comparison,Implementation review,Comparable automated and manual cross-browser testing and real devices
+BrowserStack,Salesforce,business,Browser testing,0,https://www.salesforce.com/crm/,Implementation review,Sales relationship management serves a different buyer problem from cross-browser testing
+BrowserStack,HubSpot,business,Browser testing,0,https://www.hubspot.com/products/crm/small-business,Implementation review,Small business customer relationship management does not substitute for browser testing
+Databricks,Canonical,talent,Software engineering,2,https://canonical.com/careers/all?filter=Engineering&location=americas&search=software+engineer,Implementation review,Observed Python Kubernetes data workflows and software engineering roles in a hiring region also covered by Databricks careers
+Databricks,Cloudflare,talent,Software engineering,2,https://www.cloudflare.com/careers/jobs/,Implementation review,Observed system and software engineering demand in the US and UK overlaps the Databricks engineering hiring region

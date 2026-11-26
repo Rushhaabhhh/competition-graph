@@ -9,9 +9,8 @@ similarity. Directed mobility-flow graph + PageRank tier are used only where
 authorized aggregate flow data exists; absent that, hiring-profile similarity
 is used and confidence is reported lower (spec item 6).
 
-Local, deterministic, no network. sentence-transformers cross-encoder is the
-documented upgrade path over the TF-IDF cosine (ponytail: TF-IDF needs no
-model download; swap in if it beats human-graded pairs).
+Local models add dense similarity and cross-encoder scores to the same
+eligible candidate lists.
 """
 import json
 import math
@@ -371,6 +370,21 @@ def _dist(a, b):
     if not keys:
         return 1.0
     return min(1.0, sum(abs(a.get(k, 0) - b.get(k, 0)) for k in keys) / 2)
+
+
+def rank_tracks(con, profile, candidates, *, model=None):
+    """Score both tracks using the same evidence gates for every ranking variant."""
+    business = rank_business(profile, candidates)
+    talent = rank_talent(profile, candidates)
+    if model is not None:
+        by_name = {row["name"]: row for row in candidates}
+        business = model.dense(con, profile, by_name, business, "business")
+        talent = model.dense(con, profile, by_name, talent, "talent")
+    business = rerank_business(business, providers.BUSINESS_POOL_TARGET)
+    if model is not None:
+        business = model.cross(profile, by_name, business, "business")
+        talent = model.cross(profile, by_name, talent, "talent")
+    return business, talent
 
 
 # ---------- order eligible results and report the initial-list shortfall ----------

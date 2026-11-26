@@ -13,6 +13,7 @@ import src.profiling.evidence as evidence
 import src.discovery.inventory as inventory
 import src.discovery.providers as providers
 import src.ranking.rank as rank
+from src.ranking import semantic
 import src.profiling.seed as seed
 
 
@@ -66,7 +67,7 @@ def _persist_profile(con, p):
     return cid_
 
 
-def _store_results(con, run_id, input_id, track, rows, blocker):
+def _store_results(con, run_id, input_id, track, rows, blocker, version):
     con.execute("DELETE FROM results WHERE run_id=? AND track=?", (run_id, track))
     for r in rows:
         co = db.get_company(con, r["name"])
@@ -75,7 +76,7 @@ def _store_results(con, run_id, input_id, track, rows, blocker):
                        incomplete,blocker,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (run_id, input_id, track, r["rank"], r["name"], co["id"] if co else None,
                      r["score"], r.get("confidence", "medium"), r["explanation"],
-                     json.dumps(r["features"]), db.CONFIG_VERSION,
+                     json.dumps(r["features"]), version,
                      1 if blocker else 0, blocker, time.time()))
 
 
@@ -90,26 +91,34 @@ def run(con, input_name, run_id=None):
     seconds = int(os.environ.get("PEERFINDER_LIVE_SEARCH_SECONDS", "35"))
     if not 1 <= seconds <= 300:
         raise ValueError("PEERFINDER_LIVE_SEARCH_SECONDS must be between 1 and 300")
+    mode = semantic.selected_mode()
+    model = semantic.load_ranker(mode, semantic.model_dir()) if mode != "baseline" else None
     with providers.request_budget(limit, seconds):
-        return _run(con, input_name, run_id)
+        return _run(con, input_name, run_id, mode=mode, model=model)
 
 
-def start_run(con, input_name, run_id):
+def _ranking_version(mode):
+    return db.CONFIG_VERSION if mode == "baseline" else f"{db.CONFIG_VERSION}/{mode}"
+
+
+def start_run(con, input_name, run_id, *, mode=None):
     """Publish a run before the HTTP client starts polling."""
     company = db.get_company(con, input_name)
+    version = _ranking_version(mode or semantic.selected_mode())
     with con:
         con.execute(
             """INSERT OR IGNORE INTO runs(id,input_company_id,status,progress,stage,
                config_version,created_at) VALUES(?,?,?,?,?,?,?)""",
             (run_id, company["id"] if company else None, "running", 0.05, "enriching input",
-             db.CONFIG_VERSION, time.time()),
+             version, time.time()),
         )
     return company
 
 
-def _run(con, input_name, run_id=None):
+def _run(con, input_name, run_id=None, *, mode, model):
     run_id = run_id or uuid.uuid4().hex[:12]
-    co = start_run(con, input_name, run_id)
+    co = start_run(con, input_name, run_id, mode=mode)
+    version = _ranking_version(mode)
 
     diagnostics = []
     ip, profiles = rank.build_pool(con, input_name, allow_web=False, diagnostics=diagnostics)
@@ -118,11 +127,9 @@ def _run(con, input_name, run_id=None):
     initial_limit = rank.CONFIG["target"]
 
     def _rank():
-        shortlist = rank.rerank_business(rank.rank_business(ip, profiles), business_target)
-        business, business_block = rank.finalize(shortlist, initial_limit, include_additional=True)
-        talent, talent_block = rank.finalize(
-            rank.rank_talent(ip, profiles), initial_limit, track="talent", include_additional=True,
-        )
+        scored_business, scored_talent = rank.rank_tracks(con, ip, profiles, model=model)
+        business, business_block = rank.finalize(scored_business, initial_limit, include_additional=True)
+        talent, talent_block = rank.finalize(scored_talent, initial_limit, track="talent", include_additional=True)
         return business, business_block, talent, talent_block
 
     def _publish(business, business_block, talent, talent_block, *, final=False):
@@ -130,8 +137,8 @@ def _run(con, input_name, run_id=None):
         business_rows = business if final else business[:initial_limit]
         talent_rows = talent if final else talent[:initial_limit]
         with con:
-            _store_results(con, run_id, input_company_id, "business", business_rows, business_block)
-            _store_results(con, run_id, input_company_id, "talent", talent_rows, talent_block)
+            _store_results(con, run_id, input_company_id, "business", business_rows, business_block, version)
+            _store_results(con, run_id, input_company_id, "talent", talent_rows, talent_block, version)
             con.execute(
                 """INSERT INTO business_search_summary(run_id,proposed_count,shortlist_count,target)
                    VALUES (?,?,?,?)
@@ -230,7 +237,8 @@ def results(con, run_id):
     if not r:
         return None
     out = {"run_id": run_id, "status": r["status"], "progress": r["progress"],
-           "stage": r["stage"], "blocker": r["blocker"], "business": [], "talent": []}
+           "stage": r["stage"], "blocker": r["blocker"], "ranking_version": r["config_version"],
+           "business": [], "talent": []}
     summary = con.execute(
         "SELECT proposed_count,shortlist_count,target FROM business_search_summary WHERE run_id=?", (run_id,),
     ).fetchone()

@@ -19,6 +19,11 @@ Open http://127.0.0.1:8000 and search for **Salesforce** to see both offline
 lists. Use `PORT=8001 make web` if port 8000 is in use.
 The server listens on loopback. Stop it with Ctrl+C.
 
+`make setup` uses Python 3.12 or `uv` to create a fresh environment. It installs
+the Python dependencies and downloads about 45 MB of pinned model files on
+first use. The supplied models target x86-64 CPUs with AVX2. After setup,
+ranking runs locally.
+
 ## Data and layout
 
 - `data/raw/500 companies data.xlsx` has 500 unique company IDs and names.
@@ -90,8 +95,7 @@ eligible peers are distinct reasons for an incomplete result.
 ## Ranking
 
 - **Business** (`rank.rank_business`): weighted offering overlap + customer-type
-  + market/geo overlap + BM25 + local TF-IDF cosine, combined by a deterministic
-  reranker (score desc, name tiebreak → reproducible). Qualifies only with a
+  + market/geo overlap + BM25 + local TF-IDF cosine. Qualifies only with a
   shared (substitutable) offering for a compatible customer type.
 - **Talent** (`rank.rank_talent`): idf-discounted skill overlap + role-mix +
   seniority-mix similarity + cosine. A directed mobility-flow graph + PageRank
@@ -99,10 +103,12 @@ eligible peers are distinct reasons for an incomplete result.
   (the default here) it uses hiring-profile similarity and reports **low
   confidence**. Business and talent are scored independently.
 
-TF-IDF cosine is the local vector signal (no model download). A
-`sentence-transformers` cross-encoder is the documented upgrade path if it beats
-human-graded pairs — `gold_pairs` table holds those judgments, kept separate
-from generated `results`.
+Both tracks add local dense similarity after the evidence checks. The business
+ranker then blends in core-offering coverage. A local cross-encoder reranks up to
+50 candidates per track. SQLite reuses embeddings for unchanged profile text.
+
+Run `make benchmark-semantic` to compare ranking quality, coverage, and CPU
+latency on the stored review set. [Benchmark details](docs/ranking-improvements.md)
 
 ## Files
 
@@ -112,7 +118,8 @@ from generated `results`.
 | `seed.py` | versioned 3-level taxonomy + offline pilot knowledge base |
 | `company_details.py` | Selective offline transfer and local company context |
 | `providers.py` | Candidate discovery and cached first-party evidence |
-| `rank.py` | BM25, overlap, cosine, deterministic rerankers (both tracks) |
+| `rank.py` | Eligibility, weighted scoring, and shortlist ordering for both tracks |
+| `semantic.py` | Local models, SQLite embedding cache, and cross-encoder reranking |
 | `pipeline.py` | run orchestration, progress, profile/result persistence |
 | `server.py` + `index.html` | stdlib HTTP API + single-field/one-button UI |
 | `test_app.py` | spec item-7 acceptance checks |
@@ -165,7 +172,7 @@ flowchart LR
   B --> G[Build local candidate pool]
   D --> G
   F --> G
-  G --> H[Rank business and talent]
+  G --> H["Rank business and talent<br/>Evidence checks, dense similarity, cross-encoder"]
   H --> I{Both have 25}
   I -- No --> J[Bounded expansion for short track]
   J --> H

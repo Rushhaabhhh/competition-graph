@@ -4,6 +4,8 @@ Asserts: directory loads 500; a pilot search yields 25 unique per list;
 rankings+explanations are reproducible; an unchanged rerun reuses cached
 source calls; gold pairs stay separate from generated results.
 """
+from unittest.mock import patch
+
 import src.profiling.company_details as company_details
 import src.storage.db as db
 import src.app.pipeline as pipeline
@@ -12,6 +14,7 @@ from src.profiling.directory import read_json, read_workbook
 from src.storage.paths import DIRECTORY, WORKBOOK
 
 
+@patch.dict("os.environ", {"PEERFINDER_RANKING_MODE": "cross-encoder"})
 def main():
     # hermetic: force the free offline path, never hit the network in tests
     providers.llm_available = lambda: False
@@ -33,7 +36,13 @@ def main():
         assert len(set(names)) == 25, f"{track}: names not unique"
         assert "Salesforce" not in names, f"{track}: input leaked into its own list"
         assert all(r["explanation"] for r in res[track]), f"{track}: missing explanation"
-    print("✓ 25 unique entries per list, with scores + explanations")
+        assert all(
+            {"dense_cosine", "cross_encoder"} <= r["features"].keys() for r in res[track]
+        ), f"{track}: missing model scores"
+    assert res["ranking_version"].endswith("/cross-encoder")
+    vectors = con.execute("SELECT COUNT(*) FROM embedding_cache").fetchone()[0]
+    assert vectors > 0, "no embeddings cached"
+    print("✓ 25 unique entries per list, with explanations and both model scores")
 
     # reproducibility: same scores/order on rerun
     rid2 = pipeline.run(con, "Salesforce")
@@ -42,7 +51,8 @@ def main():
         a = [(r["name"], r["score"]) for r in res[track]]
         b = [(r["name"], r["score"]) for r in res2[track]]
         assert a == b, f"{track}: non-reproducible ranking"
-    print("✓ rankings + explanations reproducible")
+    assert con.execute("SELECT COUNT(*) FROM embedding_cache").fetchone()[0] == vectors
+    print("✓ ranks and scores reproduced using cached embeddings")
 
     # cache reuse: an unchanged rerun must not issue new source (enrich/discover) calls
     before = con.execute("SELECT COUNT(*) FROM cache").fetchone()[0]

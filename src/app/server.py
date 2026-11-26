@@ -18,6 +18,7 @@ import src.storage.db as db
 import src.app.pipeline as pipeline
 import src.discovery.providers as providers
 from src.profiling import verified_offerings
+from src.ranking import semantic
 from src.storage.paths import INDEX, ROOT
 
 def _ensure_directory(con):
@@ -101,11 +102,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    mode = semantic.selected_mode()
+    if mode != "baseline":
+        semantic.load_ranker(mode, semantic.model_dir())
     con = db.connect()
     _ensure_directory(con)
     con.close()
     port = int(os.environ.get("PORT", 8000))
-    print(f"peer-finder on http://localhost:{port}. {providers.provider_status()}")
+    print(f"peer-finder on http://localhost:{port}. Ranking: {mode}. {providers.provider_status()}")
     ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
 
 

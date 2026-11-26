@@ -1,2 +1,5 @@
 openpyxl==3.1.5
 et-xmlfile==2.0.0
+numpy==2.2.6
+onnxruntime==1.22.0
+tokenizers==0.22.1

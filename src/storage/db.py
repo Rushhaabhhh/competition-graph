@@ -105,6 +105,12 @@ CREATE TABLE IF NOT EXISTS cache (
     query TEXT, params_json TEXT, response_json TEXT, created_at REAL,
     PRIMARY KEY (provider, query_hash, params_hash)
 );
+CREATE TABLE IF NOT EXISTS embedding_cache (
+    model_key TEXT NOT NULL,
+    text_hash TEXT NOT NULL,
+    vector BLOB NOT NULL,
+    PRIMARY KEY (model_key, text_hash)
+);
 CREATE TABLE IF NOT EXISTS candidates (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     seed_company_id INTEGER,       -- discovery was triggered by this input

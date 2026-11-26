@@ -6,7 +6,7 @@ This document describes the implementation and the data snapshot inspected on **
 
 ## 1. Workflow at a glance
 
-The [editable workflow diagram](workflow.excalidraw) covers the ranking flow. The [ranking improvement plan](ranking-improvements.md) covers dense embeddings, cross-encoder reranking, and gold dataset evaluation.
+The [presentation workflow](Competitor-Finder.md) shows the search end to end. The [ranking benchmark](ranking-improvements.md) measures relevance, coverage, and latency for the local models.
 
 ```mermaid
 flowchart TD
@@ -23,15 +23,24 @@ flowchart TD
     L --> P
     UI["Browser company picker + Find Peers"] --> H["POST /api/find"]
     H --> P
-    P --> BR["Business features, eligibility and ranking"]
-    P --> TR["Talent features, eligibility and ranking"]
-    BR --> Gate{"25 qualified on each track?"}
-    TR --> Gate
-    Gate -- Yes --> Complete["Complete run"]
-    Gate -- "Search capacity remains" --> X["Expand the short track<br/>AI Gateway, then Firecrawl"]
-    X <--> Cache[("Provider cache and request budget")]
+    P --> BR["Business scoring and eligibility"]
+    P --> TR["Talent scoring and eligibility"]
+    BR --> Dense["Dense similarity on qualified candidates"]
+    TR --> Dense
+    Dense <-->|"Reuse profile vectors"| Vectors[("SQLite embedding cache")]
+    Dense --> Order["Order scores<br/>Business shortlist and core-offering rerank"]
+    Order --> Cross["Cross-encoder rerank<br/>Up to 50 per track"]
+    Cross --> Gate{"Short track and search capacity remains?"}
+    Gate -- "Yes · business below 75 or talent below 25" --> X["Expand the short track<br/>AI Gateway, then Firecrawl"]
+    Gate -- No --> Status{"25 qualified on each track?"}
+    Status -- Yes --> Complete["Complete run"]
+    X <--> Cache[("Provider response cache<br/>SQLite cache table")]
+    G --> Evidence[("Reusable evidence<br/>peer_evidence and peer_signals")]
+    L --> Evidence
+    X -->|Verified profiles| Evidence
+    Evidence --> P
     X --> P
-    Gate -- "Evidence or search capacity exhausted" --> Incomplete["Incomplete run + reason"]
+    Status -- No --> Incomplete["Incomplete run + reason"]
     Complete --> R[("Run and ranked results")]
     Incomplete --> R
     R --> AP["GET /api/run?id=…"]
@@ -79,6 +88,7 @@ erDiagram
 | `job_snapshots` | Raw posting payloads by employer, date, and source URL |
 | `observed_talent` | Latest normalized hiring features from posting snapshots |
 | `cache` | Provider, query and parameter hashes, plus responses used by enrichment and discovery |
+| `embedding_cache` | Normalized vectors keyed by the local encoder version and profile text hash |
 | `candidates` | Logged associations between a query company and candidates, including source and offering context |
 | `runs`, `results` | Progress, terminal status, ranks, scores, feature values, explanations, and blockers |
 | `gold_pairs` | Separate storage for human relevance judgments |
@@ -213,14 +223,13 @@ The talent gate requires a shared skill. If both profiles have observed postings
 
 ### Final ordering
 
-1. Compute features and the weighted score for each candidate, then round the score to four decimals.
-2. Sort by score descending and company name as the deterministic tie-breaker.
-3. Filter to candidates that pass the track’s eligibility rule.
-4. For business, rerank up to 75 eligible candidates using 90% base score and 10% matched core offering weight. For talent, use its scored order.
-5. Assign contiguous ranks to all qualifying rows in the final shortlist. Record a blocker when fewer than 25 qualify for either track.
-6. Store the component values and generate the displayed sentence from the matched evidence.
+1. Compute the weighted features for each track, then apply its evidence checks.
+2. Encode qualified company profiles with MiniLM and blend cosine similarity into both tracks. SQLite reuses normalized vectors by model version and text hash.
+3. For business, rerank up to 75 eligible candidates using 90% of the combined score and 10% matched core-offering coverage. For talent, carry forward the combined hiring and dense score.
+4. Run the cross-encoder on up to 50 candidates per track. It scores the query and candidate text together, then blends relevance into the leading rows. The ranker sorts by descending score with company name as the tie-breaker.
+5. Save ranks, component scores, and explanations. Report a shortfall when fewer than 25 candidates qualify on either track.
 
-The Salesforce offline test checks that both lists contain 25 unique names with explanations and reproduce their scores on a rerun. [Scoring and reranking code](../src/ranking/rank.py)
+Both models run on CPU as part of the standard app. `make setup` installs shared dependencies and verifies the downloaded model files. The offline Salesforce test checks 25 unique rows per track, both semantic signals, reproducible scores, and embedding reuse. [Ranking code](../src/ranking/rank.py) · [Local models](../src/ranking/semantic.py)
 
 ## 7. Storage, browser output, and measurement
 
@@ -283,7 +292,7 @@ make hiring
 .venv/bin/python -m tests.test_app
 
 # Start the browser interface.
-.venv/bin/python -m src.app.server
+make web
 ```
 
 Open `http://127.0.0.1:8000` and select **Salesforce** to trace a complete search. Use **Tata Consultancy Services** to inspect the distinction between a full business list and missing talent evidence. Provider configuration lives in Comp-Finder’s local `.env`. [Installation and provider setup](../README.md)

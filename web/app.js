@@ -138,6 +138,10 @@ function resultCard(track, row) {
     ['Seniority similarity', formatScore(features.seniority_sim)],
     ['Profile text similarity', formatScore(features.cosine)]
   ];
+  detailRows.push(
+    ['Dense similarity', formatScore(features.dense_cosine)],
+    ['Cross-encoder relevance', formatScore(features.cross_encoder)]
+  );
   const details = document.createElement('dl');
   details.className = 'details';
   detailRows.forEach(([label, value]) => {

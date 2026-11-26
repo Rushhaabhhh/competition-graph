@@ -1,11 +1,21 @@
-.PHONY: setup web test hiring coverage
+.PHONY: setup benchmark-semantic web test hiring coverage
 
 PYTHON := .venv/bin/python
 MIN_COMPLETE ?= 300
 
-setup:
-	python3 -m venv .venv
+setup: $(PYTHON)
 	$(PYTHON) -m pip install -r requirements.txt
+	$(PYTHON) -m src.ranking.semantic
+
+$(PYTHON):
+	@if command -v python3.12 >/dev/null 2>&1; then \
+		python3.12 -m venv .venv; \
+	else \
+		uv venv --python 3.12 --seed .venv; \
+	fi
+
+benchmark-semantic:
+	$(PYTHON) -m src.ranking.benchmark
 
 web:
 	$(PYTHON) -m src.app.server
