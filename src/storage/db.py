@@ -28,7 +28,7 @@ def _load_env():
 
 _load_env()
 DB_PATH = os.environ.get("PEERFINDER_DB") or DATABASE
-CONFIG_VERSION = "cfg-v3"
+CONFIG_VERSION = "cfg-v4"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS companies (
@@ -120,6 +120,12 @@ CREATE TABLE IF NOT EXISTS runs (
     input_company_id INTEGER,
     status TEXT, progress REAL, stage TEXT, blocker TEXT,
     config_version TEXT, created_at REAL
+);
+CREATE TABLE IF NOT EXISTS business_search_summary (
+    run_id TEXT PRIMARY KEY REFERENCES runs(id),
+    proposed_count INTEGER NOT NULL,
+    shortlist_count INTEGER NOT NULL,
+    target INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS results (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

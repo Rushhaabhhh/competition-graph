@@ -12,6 +12,15 @@
         "source_url": "https://www.accenture.com/en/services/cloud/application-managed-services",
         "quote": "Application Management Services & Solutions",
         "markets": []
+      },
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.accenture.com/en/services/supply-chain",
+        "quote": "Supply Chain Networks Consulting Services",
+        "markets": []
       }
     ]
   },
@@ -117,6 +126,15 @@
         "source_url": "https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-mysql/getting-started/getting-started-for-data-warehouse",
         "quote": "AnalyticDB Data Warehouse Edition",
         "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.alibabacloud.com/help/en/ecs/user-guide/gpu-accelerated-compute-optimized-and-vgpu-accelerated-instance-families-1",
+        "quote": "Alibaba Cloud GPU ECS instances (gn/vgn/sgn series) - Elastic Compute Service - Alibaba Cloud Documentation Center",
+        "markets": []
       }
     ]
   },
@@ -180,6 +198,24 @@
         "source_url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
         "quote": "Amazon Redshift",
         "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://aws.amazon.com/ec2/instance-types/accelerated-computing/",
+        "quote": "Accelerated computing",
+        "markets": []
+      },
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vector-search.html",
+        "quote": "Vector search - Amazon OpenSearch Service",
+        "markets": []
       }
     ]
   },
@@ -195,6 +231,15 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.atlantic.net/cloud-platform/",
         "quote": "Cloud Platform: Servers, Storage and API",
+        "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.atlantic.net/gpu-server-hosting/",
+        "quote": "NVIDIA GPU Server Hosting for AI and HPC - Atlantic.Net",
         "markets": []
       }
     ]
@@ -751,11 +796,11 @@
     "offerings": [
       {
         "name": "hcm",
-        "title": "Human capital management",
+        "title": "Core HR and human capital management software",
         "customer_type": "B2B",
-        "industry": "Enterprise software",
-        "source_url": "https://www.darwinbox.com/",
-        "quote": "HR Software",
+        "industry": "Business software",
+        "source_url": "https://newsroom.darwinbox.com/darwinbox-launches-cortex-ai-native-hcm-platform",
+        "quote": "HCM platform",
         "markets": []
       }
     ]
@@ -820,6 +865,15 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.digitalocean.com/products/droplets",
         "quote": "virtual machines",
+        "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://docs.digitalocean.com/products/droplets/details/gpu-availability/",
+        "quote": "GPU Droplet Availability by Region",
         "markets": []
       }
     ]
@@ -1017,6 +1071,15 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.exoscale.com/compute/",
         "quote": "Cloud Servers",
+        "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://community.exoscale.com/product/compute/instances/how-to/running-llms-on-gpus/",
+        "quote": "Run LLMs on GPUs",
         "markets": []
       }
     ]
@@ -1313,6 +1376,24 @@
         "source_url": "https://docs.cloud.google.com/bigquery/docs/introduction",
         "quote": "BigQuery",
         "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://docs.cloud.google.com/compute/docs/gpus/",
+        "quote": "GPU machine types  |  Compute Engine  |  Google Cloud Documentation",
+        "markets": []
+      },
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://docs.cloud.google.com/vertex-ai/docs/vector-search/overview",
+        "quote": "Vector Search",
+        "markets": []
       }
     ]
   },
@@ -1411,6 +1492,15 @@
         "source_url": "https://www.hetzner.com/cloud/",
         "quote": "Cloud Server",
         "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.hetzner.com/pressroom/hetzner-introduces-its-first-multi-gpu-server-with-four-nvidia-blackwell-gpus/",
+        "quote": "Hetzner introduces its first multi-GPU server with four NVIDIA Blackwell GPUs",
+        "markets": []
       }
     ]
   },
@@ -1451,6 +1541,15 @@
         "industry": "Data platforms",
         "source_url": "https://support.huaweicloud.com/eu/wtsnew-dws/index.html",
         "quote": "Data Warehouse Service",
+        "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://support.huaweicloud.com/intl/en-us/productdesc-ecs/ecs_01_0045.html",
+        "quote": "GPU-accelerated ECSs",
         "markets": []
       }
     ]
@@ -1494,6 +1593,24 @@
         "industry": "Data platforms",
         "source_url": "https://www.ibm.com/products/db2-warehouse",
         "quote": "IBM Db2 Warehouse",
+        "markets": []
+      },
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed enterprise application services",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.ibm.com/consulting/applications",
+        "quote": "Application Management Services",
+        "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.ibm.com/cloud/gpu-ai-accelerator/nvidia",
+        "quote": "NVIDIA GPUs on IBM Cloud",
         "markets": []
       }
     ]
@@ -1544,6 +1661,15 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://cloud.ionos.com/compute",
         "quote": "infrastructure as a service",
+        "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://cloud.ionos.com/prices",
+        "quote": "Compute Engine",
         "markets": []
       }
     ]
@@ -1679,6 +1805,15 @@
         "source_url": "https://www.leadsquared.com/",
         "quote": "CRM software",
         "markets": []
+      },
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.leadsquared.com/sales-crm-pricing/",
+        "quote": "Sales CRM",
+        "markets": []
       }
     ]
   },
@@ -1786,6 +1921,33 @@
         "industry": "Data platforms",
         "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/",
         "quote": "Fabric Data Warehouse",
+        "markets": []
+      },
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.microsoft.com/en-us/dynamics-365/products/sales",
+        "quote": "Dynamics 365 Sales",
+        "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/migration/sizes/n-series-migration?view=azure-ml-py",
+        "quote": "Modernization guide for GPU compute workloads in Azure - Azure Virtual Machines",
+        "markets": []
+      },
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://learn.microsoft.com/en-us/azure/search/vector-search-overview",
+        "quote": "Vector Search Overview - Azure AI Search",
         "markets": []
       }
     ]
@@ -1991,6 +2153,42 @@
         "source_url": "https://docs.oracle.com/en/cloud/paas/autonomous-data-warehouse-cloud/cloud_architect.html",
         "quote": "Autonomous Data Warehouse",
         "markets": []
+      },
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.oracle.com/cx/sales/",
+        "quote": "Oracle Fusion Sales",
+        "markets": []
+      },
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.oracle.com/human-capital-management/",
+        "quote": "Human Capital Management (HCM)",
+        "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.oracle.com/cloud/compute/gpu/",
+        "quote": "GPU, Virtual Machines and Bare Metal",
+        "markets": []
+      },
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://www.oracle.com/database/ai-vector-search/faq/",
+        "quote": "Oracle AI Vector Search FAQ",
+        "markets": []
       }
     ]
   },
@@ -2006,6 +2204,15 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.ovhcloud.com/en/public-cloud/prices/",
         "quote": "Virtual Machine Instances",
+        "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://docs.ovhcloud.com/en/guides/public-cloud/compute/deploy-a-gpu-instance",
+        "quote": "Deploying a GPU instance - OVHcloud Documentation",
         "markets": []
       }
     ]
@@ -2250,6 +2457,24 @@
         "source_url": "https://www.sap.com/datasphere",
         "quote": "SAP Datasphere",
         "markets": []
+      },
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.sap.com/uk/products/crm/sales-cloud.html",
+        "quote": "SAP Sales Cloud",
+        "markets": []
+      },
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.sap.com/successfactors",
+        "quote": "SAP SuccessFactors",
+        "markets": []
       }
     ]
   },
@@ -2265,6 +2490,15 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.scaleway.com/en/virtual-instances/",
         "quote": "Virtual Instances",
+        "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.scaleway.com/en/docs/gpu/",
+        "quote": "GPU Instances Documentation",
         "markets": []
       }
     ]
@@ -2330,6 +2564,17 @@
         "source_url": "https://www.shadowfax.in/",
         "quote": "express parcel delivery",
         "markets": []
+      },
+      {
+        "name": "in-domestic-business-parcel",
+        "title": "Domestic parcel delivery for businesses in India",
+        "customer_type": "B2B",
+        "industry": "Parcel logistics",
+        "source_url": "https://www.shadowfax.in/e-commerce-d2c",
+        "quote": "E-Commerce Shipping & Courier Solutions",
+        "markets": [
+          "IN"
+        ]
       }
     ]
   },
@@ -2377,6 +2622,15 @@
         "industry": "Data platforms",
         "source_url": "https://docs.singlestore.com/",
         "quote": "SingleStore Helios",
+        "markets": []
+      },
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://docs.singlestore.com/cloud/developer-resources/functional-extensions/working-with-vector-data/",
+        "quote": "Working with Vector Data · SingleStore Helios Documentation",
         "markets": []
       }
     ]
@@ -2610,6 +2864,15 @@
         "source_url": "https://indonesia.tencentcloud.com/products/tchousep",
         "quote": "Tencent Cloud TCHouse-P",
         "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://indonesia.tencentcloud.com/ind/document/product/560/19701",
+        "quote": "Computing Instance",
+        "markets": []
       }
     ]
   },
@@ -2827,6 +3090,15 @@
         "source_url": "https://docs.vultr.com/product-overviews/cloud-compute",
         "quote": "Shared-CPU Cloud Virtual Machines",
         "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://docs.vultr.com/products/compute/instances/cloud-gpu/provisioning",
+        "quote": "Provision Vultr Cloud GPU Instances with NVIDIA GPUs",
+        "markets": []
       }
     ]
   },
@@ -2950,6 +3222,3952 @@
           "US"
         ],
         "registry_url": "https://joinbankon.org/accounts/"
+      }
+    ]
+  },
+  {
+    "name": "Hexaware Technologies",
+    "directory_id": 35,
+    "website": "https://hexaware.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed enterprise application services",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://hexaware.com/wp-content/uploads/2023/11/NextGen-Application-Managed-Services-saves-1.6M-over-3-years-for-a-leading-US-based-employee-benefits-company.pdf",
+        "quote": "NextGen Application Managed Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Capgemini",
+    "directory_id": 46,
+    "website": "https://capgemini.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed enterprise application services",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.capgemini.com/solutions/ai-powered-adm-services/",
+        "quote": "Application Development and Maintenance Services",
+        "markets": []
+      },
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.capgemini.com/solutions/intelligent-operations/",
+        "quote": "Intelligent Operations",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Deloitte",
+    "directory_id": 476,
+    "website": "https://deloitte.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed enterprise application services",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.deloitte.com/an/en/services/consulting/services/deloitte-application-management-services.html",
+        "quote": "ongoing maintenance, monitoring, and optimization for packaged and custom IT applications",
+        "markets": []
+      },
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.deloitte.com/us/en/services/consulting/services/business-operations-consulting-services.html",
+        "quote": "Business Operations Consulting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "EY",
+    "directory_id": 477,
+    "website": "https://ey.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed enterprise application services",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.ey.com/en_us/services/managed-services",
+        "quote": "Empowering utilities through effective application managed services",
+        "markets": []
+      },
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.ey.com/en_us/services/strategy-transactions/transformation-consulting",
+        "quote": "transformation consulting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "PwC",
+    "directory_id": 478,
+    "website": "https://pwc.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed enterprise application services",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.pwc.com/us/en/services/managed-services/technology/application-evolution.html",
+        "quote": "Application Evolution Managed Services",
+        "markets": []
+      },
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.pwc.com/us/en/services/consulting/supply-chain-operations.html",
+        "quote": "Business and Supply Chain Operations",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "KPMG",
+    "directory_id": 479,
+    "website": "https://kpmg.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed enterprise application services",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://kpmg.com/us/en/capabilities-services/advisory-services/kpmg-managed-services.html",
+        "quote": "Managed application and cloud services",
+        "markets": []
+      },
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://kpmg.com/us/en/capabilities-services/advisory-services/supply-chain-operations.html",
+        "quote": "Supply Chain Operations Consulting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Genpact",
+    "directory_id": 494,
+    "website": "https://genpact.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed enterprise application services",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.genpact.com/case-studies/operational-excellence-for-a-global-beverage-brand-with-dynamics-365-ams",
+        "quote": "Dynamics 365 AMS",
+        "markets": []
+      },
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.genpact.com/services/advisory-services",
+        "quote": "reinventing global operating models",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Fujitsu",
+    "website": "https://global.fujitsu/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed enterprise application services",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://global.fujitsu/en-us/capabilities/business-applications/application-development-management",
+        "quote": "application development & iAMS",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "ITC Infotech",
+    "website": "https://itcinfotech.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed enterprise application services",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.itcinfotech.com/services-details-2/",
+        "quote": "Managed services and application monitoring",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Hapag-Lloyd",
+    "directory_id": 434,
+    "website": "https://hapag-lloyd.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Cross-border freight logistics",
+        "customer_type": "B2B",
+        "industry": "Freight forwarding and intermodal logistics",
+        "source_url": "https://www.hapag-lloyd.com/en/online-business/digital-insights-dock/insights/2025/09/intermodal-and-multimodal-transport-from-ocean-to-inland.html",
+        "quote": "Intermodal and Multimodal Transport of Goods: From Ocean to Inland",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "MSC Mediterranean Shipping Company",
+    "directory_id": 435,
+    "website": "https://msc.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Cross-border freight logistics",
+        "customer_type": "B2B",
+        "industry": "Freight forwarding and intermodal logistics",
+        "source_url": "https://www.msc.com/solutions",
+        "quote": "Global Shipping and Logistics Solutions",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Delhivery",
+    "directory_id": 438,
+    "website": "https://delhivery.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Cross-border freight logistics",
+        "customer_type": "B2B",
+        "industry": "Freight forwarding and intermodal logistics",
+        "source_url": "https://www.delhivery.com/uploads/2025/08/Annual_Report_FY25.pdf",
+        "quote": "international door-to-door and port-to-port parcel and freight shipping services",
+        "markets": []
+      },
+      {
+        "name": "in-domestic-business-parcel",
+        "title": "Domestic parcel delivery for businesses in India",
+        "customer_type": "B2B",
+        "industry": "Parcel logistics",
+        "source_url": "https://www.delhivery.com/uploads/2025/08/Annual_Report_FY25.pdf",
+        "quote": "Express Parcel",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Transport Corporation of India",
+    "directory_id": 444,
+    "website": "https://tcil.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Cross-border freight logistics",
+        "customer_type": "B2B",
+        "industry": "Freight forwarding and intermodal logistics",
+        "source_url": "https://tcil.com/services/",
+        "quote": "Integrated Logistics & Supply Chain Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "LOGISTEED",
+    "website": "https://logisteed.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Cross-border freight logistics",
+        "customer_type": "B2B",
+        "industry": "Freight forwarding and intermodal logistics",
+        "source_url": "https://www.logisteed.com/en/service/forwarding/our/",
+        "quote": "provides various international logistics solutions",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Kerry Indev Logistics",
+    "website": "https://kerryindev.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/mobility_freight",
+        "title": "Cross-border freight logistics",
+        "customer_type": "B2B",
+        "industry": "Freight forwarding and intermodal logistics",
+        "source_url": "https://www.kerryindev.com/wp-content/uploads/2023/04/kilpl_corporate-presentation_feb-2023.pdf",
+        "quote": "international air transportation",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Altinity",
+    "website": "https://altinity.com/",
+    "offerings": [
+      {
+        "name": "data-warehouse",
+        "title": "Analytical data warehouse",
+        "customer_type": "B2B",
+        "industry": "Data warehousing",
+        "source_url": "https://docs.altinity.com/altinitycloud/altinity-cloud-101/",
+        "quote": "Altinity.Cloud",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "HSBC",
+    "directory_id": 107,
+    "website": "https://hsbc.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.hsbc.bank.in/accounts/products/savings/",
+        "quote": "Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Standard Chartered",
+    "directory_id": 110,
+    "website": "https://sc.com/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.sc.com/in/deposits/supervalue-account/",
+        "quote": "SuperValue Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "DBS Bank",
+    "directory_id": 120,
+    "website": "https://dbs.com/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.dbs.com/iwov-resources/pdf/in/DBS%20Deposit%20Policy/2024-08/Comprehensive%20Deposit%20policy%20August%202024.pdf",
+        "quote": "Savings Bank Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "RBL Bank",
+    "directory_id": 121,
+    "website": "https://rbl.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.rbl.bank.in/personal-banking/accounts/savings-accounts/digital-savings-account-prime",
+        "quote": "Online Digital Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "HDFC Bank",
+    "directory_id": 122,
+    "website": "https://hdfc.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.hdfc.bank.in/savings-account/regular-savings-account",
+        "quote": "Regular Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ICICI Bank",
+    "directory_id": 123,
+    "website": "https://icici.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.icici.bank.in/personal-banking/accounts/savings-account/savings-account-faqs",
+        "quote": "Savings Account FAQs",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Axis Bank",
+    "directory_id": 124,
+    "website": "https://axis.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.axis.bank.in/accounts/savings-account/basic-savings-bank-deposit-account",
+        "quote": "Basic Savings Bank Deposit Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Kotak Mahindra Bank",
+    "directory_id": 125,
+    "website": "https://kotak.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.kotak.bank.in/en/personal-banking/accounts/savings-account.html",
+        "quote": "Open Savings Account Online",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "State Bank of India",
+    "website": "https://sbi.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://sbi.bank.in/web/personal-banking/accounts/saving-account/savings-bank-account",
+        "quote": "Saving Bank Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bank of Baroda",
+    "website": "https://bankofbaroda.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://bankofbaroda.bank.in/accounts/saving-accounts/super-savings-personal-account",
+        "quote": "Baroda Super Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Canara Bank",
+    "website": "https://canarabank.com/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://canarabank.com/savings-bank-account",
+        "quote": "Savings Bank Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Union Bank of India",
+    "website": "https://unionbankofindia.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.unionbankofindia.bank.in/en/details/savings-bank-account-sbgen",
+        "quote": "Regular Savings Bank Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Indian Bank",
+    "website": "https://indianbank.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://indianbank.bank.in/en/web/guest/savings-bank-a/c",
+        "quote": "Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "UCO Bank",
+    "website": "https://ucobank.com/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://ucobank.com/savings-account",
+        "quote": "Open a UCO Bank Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bank of India",
+    "website": "https://bankofindia.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://bankofindia.bank.in/savings-account",
+        "quote": "Open Savings Account Online",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Punjab National Bank",
+    "website": "https://pnb.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://pnb.bank.in/saving.aspx",
+        "quote": "Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Central Bank of India",
+    "website": "https://centralbank.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://centralbank.bank.in/en/cent-samvridhi-savings-account",
+        "quote": "Cent Samvridhi Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Indian Overseas Bank",
+    "website": "https://iob.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.iob.in/upload/Saving%20Bank%20Rules.pdf",
+        "quote": "SAVINGS BANK ACCOUNTS",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Punjab & Sind Bank",
+    "website": "https://punjabandsind.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.punjabandsind.bank.in/content/saving-account",
+        "quote": "Open Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "IDFC FIRST Bank",
+    "website": "https://idfcfirst.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.idfcfirst.bank.in/personal-banking/accounts/savings-account/monthly-interest-credit-faqs",
+        "quote": "Monthly Interest Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "YES BANK",
+    "website": "https://yes.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.yes.bank.in/personal-banking/yes-individual/savings-account",
+        "quote": "Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Federal Bank",
+    "website": "https://federal.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.federal.bank.in/savings-accounts",
+        "quote": "Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "IndusInd Bank",
+    "website": "https://indusind.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.indusind.bank.in/in/en/personal/accounts/saving-account.html",
+        "quote": "Open Savings Bank Account Online",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bandhan Bank",
+    "website": "https://bandhan.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.bandhan.bank.in/personal/savings-accounts",
+        "quote": "Savings Accounts",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "South Indian Bank",
+    "website": "https://southindianbank.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.southindianbank.bank.in/personal/accounts-and-deposits/savings-account",
+        "quote": "Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "City Union Bank",
+    "website": "https://cityunionbank.com/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.cityunionbank.com/cub-basic-savings-account",
+        "quote": "CUB Basic Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Karur Vysya Bank",
+    "website": "https://kvb.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.kvb.bank.in/personal/accounts/savings-account/regular-savings/",
+        "quote": "KVB Regular Savings",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Equitas Small Finance Bank",
+    "website": "https://equitas.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://equitas.bank.in/strapi-dev/uploads/SOC_Regular_Savings_79dbb9adb8_4a04f56139.pdf",
+        "quote": "Regular Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ujjivan Small Finance Bank",
+    "website": "https://ujjivansfb.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://www.ujjivansfb.bank.in/personal/savings-account/regular-savings-account",
+        "quote": "Open Regular Savings Account Online",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Suryoday Small Finance Bank",
+    "website": "https://suryoday.bank.in/",
+    "offerings": [
+      {
+        "name": "in-personal-savings",
+        "title": "Personal savings account in India",
+        "customer_type": "B2C",
+        "industry": "Retail banking",
+        "source_url": "https://suryoday.bank.in/account/savings",
+        "quote": "Savings Account",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Salesforce",
+    "directory_id": 4,
+    "website": "https://salesforce.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.salesforce.com/sales/cloud/",
+        "quote": "Sales Cloud",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "ServiceNow",
+    "directory_id": 6,
+    "website": "https://servicenow.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.servicenow.com/docs/r/order-management/opportunity-management.html",
+        "quote": "Opportunity Management",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Zoho",
+    "directory_id": 11,
+    "website": "https://zoho.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.zoho.com/crm/cx-platform/features/sales.html",
+        "quote": "Zoho CRM: Unified sales platform",
+        "markets": []
+      },
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.zoho.com/people/human-resource-information-system.html",
+        "quote": "Human Resource Information System",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Freshworks",
+    "directory_id": 12,
+    "website": "https://freshworks.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.freshworks.com/crm/sales/",
+        "quote": "Freshsales: Streamlined Sales CRM Solution",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "HubSpot",
+    "website": "https://hubspot.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.hubspot.com/products/sales?product=crm",
+        "quote": "AI Sales Software for Pipeline & Closed Deals",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Pipedrive",
+    "website": "https://pipedrive.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.pipedrive.com/",
+        "quote": "Sales CRM & Pipeline Management Software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Monday.com",
+    "website": "https://monday.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://support.monday.com/hc/en-us/articles/360013348719-Sales-pipeline-management-with-monday-CRM",
+        "quote": "Sales pipeline management with monday CRM",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "SugarCRM",
+    "website": "https://sugarcrm.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.sugarcrm.com/",
+        "quote": "The sales CRM for B2B growth",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Creatio",
+    "website": "https://creatio.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.creatio.com/en-gb/glossary/sales-crm",
+        "quote": "Sales CRM",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Insightly",
+    "website": "https://insightly.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.insightly.com/pricing-plans/?plan=crm",
+        "quote": "Insightly CRM pricing plans",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Copper",
+    "website": "https://copper.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.copper.com/",
+        "quote": "Sales Pipeline",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Close",
+    "website": "https://close.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://close.com/",
+        "quote": "Close CRM",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Nimble",
+    "website": "https://nimble.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.nimble.com/sales-crm-for-small-business/",
+        "quote": "Simple & Easy-To-Use CRM for Small Business",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Capsule",
+    "website": "https://capsulecrm.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://capsulecrm.com/features/sales-pipeline/",
+        "quote": "Sales Pipeline",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Salesmate",
+    "website": "https://salesmate.io/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.salesmate.io/simple-crm/",
+        "quote": "Simple CRM Software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Keap",
+    "website": "https://keap.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://keap.com/compare",
+        "quote": "Small Business CRM & Automation",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Vtiger",
+    "website": "https://vtiger.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.vtiger.com/",
+        "quote": "All in One AI-Powered CRM Platform",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Odoo",
+    "website": "https://odoo.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.odoo.com/documentation/master/applications/sales/crm/performance/win_loss.html",
+        "quote": "Pipeline Analysis",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Bitrix24",
+    "website": "https://helpdesk.bitrix24.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://helpdesk.bitrix24.com/open/25797227/",
+        "quote": "Create and configure CRM forms for sales",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Sage",
+    "website": "https://sage.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.sage.com/en-us/products/sage-crm/sales/",
+        "quote": "Sales Features with Sage CRM",
+        "markets": []
+      },
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.sage.com/en-us/sage-business-cloud/people/",
+        "quote": "Sage People",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Act!",
+    "website": "https://act.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.act.com/en-gb/sales-crm/",
+        "quote": "Manage your sales efforts with Act!",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Less Annoying CRM",
+    "website": "https://lessannoyingcrm.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://lessannoyingcrm.com/industry/sales",
+        "quote": "Sales Industry",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "SuperOffice",
+    "website": "https://superoffice.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.superoffice.com/crm/sales",
+        "quote": "Sales CRM",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Efficy",
+    "website": "https://efficy.com/",
+    "offerings": [
+      {
+        "name": "sales-pipeline-crm",
+        "title": "Sales pipeline and opportunity management CRM",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.efficy.com/features/opportunities-management/",
+        "quote": "CRM Opportunity Management",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Employment Hero",
+    "website": "https://employmenthero.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://employmenthero.com/products/",
+        "quote": "Human Resource Information System",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Workday",
+    "directory_id": 10,
+    "website": "https://workday.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.workday.com/en-us/products/human-capital-management/overview.html",
+        "quote": "Human Capital Management (HCM) Software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "ADP",
+    "website": "https://adp.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.adp.com/what-we-offer/products/adp-workforce-now/capabilities",
+        "quote": "Workforce Now",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "UKG",
+    "website": "https://ukg.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.ukg.com/products/ukg-pro",
+        "quote": "Human Capital Management (HCM) Software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Dayforce",
+    "website": "https://dayforce.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://help.dayforce.com/r/documents/HR-Administration-Guide/Add-and-Update-Employees-in-Dayforce",
+        "quote": "Add and Update Employees in Dayforce",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Paycom",
+    "website": "https://paycom.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://ca.paycom.com/software/hr-management/",
+        "quote": "HR Management Software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Paylocity",
+    "website": "https://paylocity.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.paylocity.com/products/hr/",
+        "quote": "HCM Software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Paychex",
+    "website": "https://paychex.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.paychex.com/video/paychex-flex-platform-demo",
+        "quote": "Paychex Flex Platform Overview",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "isolved",
+    "website": "https://isolvedhcm.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.isolvedhcm.com/about/our-purpose",
+        "quote": "isolved HCM",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Rippling",
+    "website": "https://rippling.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.rippling.com/products/hr/hris",
+        "quote": "HRIS Software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "BambooHR",
+    "website": "https://bamboohr.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.bamboohr.com/platform/",
+        "quote": "HR Data & Reporting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "HiBob",
+    "website": "https://hibob.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.hibob.com/platform/core/",
+        "quote": "Core HR",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Personio",
+    "website": "https://personio.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.personio.com/product/core-hr-software/",
+        "quote": "Human Resources Information System",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Ramco Systems",
+    "website": "https://ramco.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.ramco.com/resources/case-study/payroll/madura-fashion-lifestyle-weaves-growth-with-ramco-hcm",
+        "quote": "Ramco HCM",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Keka",
+    "website": "https://keka.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.keka.com/pricing",
+        "quote": "HR, payroll & talent in one core system",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "peopleHum",
+    "website": "https://peoplehum.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.peoplehum.com/global/lebanon",
+        "quote": "Lebanon HR Software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "HROne",
+    "website": "https://hrone.cloud/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://hrone.cloud/pricing/",
+        "quote": "HR Software Pricing Plans",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "factoHR",
+    "website": "https://factohr.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://factohr.com/hr-software/",
+        "quote": "HR Software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "greytHR",
+    "website": "https://greythr.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.greythr.com/help-admin/core-hr/",
+        "quote": "Core HR Management",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Factorial",
+    "website": "https://factorial.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://factorial.com/employee-data-platform",
+        "quote": "employee data",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "PeopleStrong",
+    "website": "https://peoplestrong.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.peoplestrong.com/",
+        "quote": "Leading HCM Platform in Asia",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Deel",
+    "website": "https://deel.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.deel.com/solutions/hr/",
+        "quote": "HR Software for Global Teams",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "TriNet",
+    "website": "https://trinet.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.trinet.com/solutions/hr-platform/hr",
+        "quote": "Cloud-Based HR Platform",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Namely",
+    "website": "https://namely.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://namely.com/lp/namely-hris/",
+        "quote": "Namely HRIS",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "HR Cloud",
+    "website": "https://hrcloud.com/",
+    "offerings": [
+      {
+        "name": "hcm",
+        "title": "Core HR and human capital management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.hrcloud.com/platform",
+        "quote": "All in One HR Software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "ZS Associates",
+    "directory_id": 491,
+    "website": "https://zs.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.zs.com/capabilities/supply-chain-and-manufacturing",
+        "quote": "Supply Chain & Manufacturing Consulting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Argon & Co",
+    "website": "https://argonandco.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.argonandco.com/en/about/what-we-do/",
+        "quote": "operations strategy and transformation",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Boston Consulting Group",
+    "directory_id": 480,
+    "website": "https://bcg.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.bcg.com/capabilities/operations/overview",
+        "quote": "Operations Consulting and Strategy",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "McKinsey & Company",
+    "directory_id": 481,
+    "website": "https://mckinsey.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.mckinsey.com/capabilities/operations/how-we-help-clients",
+        "quote": "Operations",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Bain & Company",
+    "directory_id": 482,
+    "website": "https://bain.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.bain.com/contentassets/d02167d1ef5b40c2a460ab374b8ec4cd/bain_brief_operational_performance_improvement_in_industrials.pdf",
+        "quote": "Operational performance improvement",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Oliver Wyman",
+    "directory_id": 483,
+    "website": "https://oliverwyman.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.oliverwyman.com/en-ca/our-expertise/capabilities/operations.html",
+        "quote": "Operations",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Kearney",
+    "directory_id": 484,
+    "website": "https://middle-east.kearney.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.middle-east.kearney.com/service/operations-performance/",
+        "quote": "Operations and Performance consulting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Alvarez & Marsal",
+    "directory_id": 485,
+    "website": "https://alvarezandmarsal.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.alvarezandmarsal.com/expertise/corporate-performance-improvement",
+        "quote": "Corporate Performance Improvement",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Grant Thornton",
+    "directory_id": 486,
+    "website": "https://grantthornton.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://grantthornton.com/services/advisory-services/business-consulting/operations-and-performance",
+        "quote": "Operations and Performance",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "BDO",
+    "directory_id": 487,
+    "website": "https://bdo.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.bdo.com/services/advisory/management-consulting/operational-excellence",
+        "quote": "Operational Excellence",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "RSM International",
+    "directory_id": 488,
+    "website": "https://rsm.global/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.rsm.global/kuwait/kuwait/service/business-advisory-services",
+        "quote": "Performance Improvement",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Wipfli",
+    "directory_id": 489,
+    "website": "https://wipfli.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.wipfli.com/services/organizational-performance-consulting/operations",
+        "quote": "Operations consulting for the middle market",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Protiviti",
+    "directory_id": 490,
+    "website": "https://protiviti.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.protiviti.com/uk-en/operations-consulting",
+        "quote": "Operations Consulting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "EXL",
+    "directory_id": 495,
+    "website": "https://exlservice.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.exlservice.com/services-and-solutions/digital-operations/business-operations",
+        "quote": "Business Automation & Operation Solutions",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "FTI Consulting",
+    "directory_id": 500,
+    "website": "https://fticonsulting.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.fticonsulting.com/australia/services/business-transformation",
+        "quote": "Business Transformation Consulting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Roland Berger",
+    "website": "https://rolandberger.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.rolandberger.com/en/Expertise/Solutions/Achieve-optimum-performance-through-operational-efficiency.html",
+        "quote": "operational excellence consulting solutions",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "PA Consulting",
+    "website": "https://paconsulting.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.paconsulting.com/services/improve-organisational-performance/performance-improvement",
+        "quote": "Performance improvement consulting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "AlixPartners",
+    "website": "https://alixpartners.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.alixpartners.com/what-we-do/organizational-transformation/",
+        "quote": "Organizational Transformation Consulting Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "West Monroe",
+    "website": "https://westmonroe.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.westmonroe.com/press-releases/douglas-rabeneck-joins-west-monroes-operations-excellence-practice",
+        "quote": "Operations Excellence practice",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "EFESO",
+    "website": "https://efeso.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.efeso.com/services/manufacturing/operational-excellence/",
+        "quote": "Operational Excellence Consulting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "BearingPoint",
+    "website": "https://bearingpoint.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.bearingpoint.com/en/services/operations/",
+        "quote": "Operations expertise and insights",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "North Highland",
+    "website": "https://northhighland.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://northhighland.com/services/org-and-ops",
+        "quote": "Organization and Operational Optimization",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Proudfoot",
+    "website": "https://proudfoot.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://proudfoot.com/operations/",
+        "quote": "Operations",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Huron",
+    "website": "https://huronconsultinggroup.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.huronconsultinggroup.com/en/services/operations-performance-improvement",
+        "quote": "Operations Performance Improvement",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Miebach",
+    "website": "https://miebach.com/",
+    "offerings": [
+      {
+        "name": "operations-performance-consulting",
+        "title": "Business operations transformation and performance improvement consulting",
+        "customer_type": "B2B",
+        "industry": "Management consulting",
+        "source_url": "https://www.miebach.com/us/en/news-and-resources/news-and-publications/2026/global-miebach-named-a-leader-in-gartner-magic-quadrant-for-specialist-supply-chain-strategy-planning-and-operations-consulting",
+        "quote": "Supply Chain Strategy, Planning and Operations Consulting",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Blue Dart",
+    "directory_id": 439,
+    "website": "https://bluedart.com/",
+    "offerings": [
+      {
+        "name": "in-domestic-business-parcel",
+        "title": "Domestic parcel delivery for businesses in India",
+        "customer_type": "B2B",
+        "industry": "Parcel logistics",
+        "source_url": "https://www.bluedart.com/documents/d/guest/annual-report-2024-25",
+        "quote": "Domestic Express",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Xpressbees",
+    "directory_id": 440,
+    "website": "https://xpressbees.com/",
+    "offerings": [
+      {
+        "name": "in-domestic-business-parcel",
+        "title": "Domestic parcel delivery for businesses in India",
+        "customer_type": "B2B",
+        "industry": "Parcel logistics",
+        "source_url": "https://www.xpressbees.com/services/courier-services-in-bhubaneswar",
+        "quote": "Ecommerce Shipping Partner",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Allcargo Logistics",
+    "directory_id": 442,
+    "website": "https://allcargologistics.com/",
+    "offerings": [
+      {
+        "name": "in-domestic-business-parcel",
+        "title": "Domestic parcel delivery for businesses in India",
+        "customer_type": "B2B",
+        "industry": "Parcel logistics",
+        "source_url": "https://www.allcargologistics.com/express-logistics/express-surface",
+        "quote": "Allcargo Logistics Ground Express",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "VRL Logistics",
+    "directory_id": 445,
+    "website": "https://vrlgroup.in/",
+    "offerings": [
+      {
+        "name": "in-domestic-business-parcel",
+        "title": "Domestic parcel delivery for businesses in India",
+        "customer_type": "B2B",
+        "industry": "Parcel logistics",
+        "source_url": "https://www.vrlgroup.in/Services?Service=All+India+Parcel+Service",
+        "quote": "All India Parcel Service",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "India Post",
+    "website": "https://indiapost.gov.in/",
+    "offerings": [
+      {
+        "name": "in-domestic-business-parcel",
+        "title": "Domestic parcel delivery for businesses in India",
+        "customer_type": "B2B",
+        "industry": "Parcel logistics",
+        "source_url": "https://www.indiapost.gov.in/mail%26Parcel/mailproducts/premiumservices/businessparcel",
+        "quote": "Business Parcel",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ekart",
+    "website": "https://ekartlogistics.in/",
+    "offerings": [
+      {
+        "name": "in-domestic-business-parcel",
+        "title": "Domestic parcel delivery for businesses in India",
+        "customer_type": "B2B",
+        "industry": "Parcel logistics",
+        "source_url": "https://www.ekartlogistics.in/b2c-express",
+        "quote": "Smart Express Logistics Service",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Shree Maruti",
+    "website": "https://shreemaruti.com/",
+    "offerings": [
+      {
+        "name": "in-domestic-business-parcel",
+        "title": "Domestic parcel delivery for businesses in India",
+        "customer_type": "B2B",
+        "industry": "Parcel logistics",
+        "source_url": "https://shreemaruti.com/innofulfill/",
+        "quote": "Innofulfill",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "The Professional Couriers",
+    "website": "https://tpcindia.com/",
+    "offerings": [
+      {
+        "name": "in-domestic-business-parcel",
+        "title": "Domestic parcel delivery for businesses in India",
+        "customer_type": "B2B",
+        "industry": "Parcel logistics",
+        "source_url": "https://www.tpcindia.com/domestic_sector.aspx",
+        "quote": "Domestic",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "NVIDIA",
+    "website": "http://www.nvidia.com",
+    "offerings": [
+      {
+        "name": "data-center-ai-accelerators",
+        "title": "Data center AI accelerator hardware",
+        "customer_type": "B2B",
+        "industry": "Data center semiconductors",
+        "source_url": "https://www.nvidia.com/en-us/data-center/h200/",
+        "quote": "NVIDIA H200 Tensor Core GPU",
+        "markets": []
+      },
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://docs.nvidia.com/dgx-cloud/lepton/get-started/index.html",
+        "quote": "DGX Cloud Lepton",
+        "markets": []
+      }
+    ],
+    "directory_id": 78
+  },
+  {
+    "name": "AMD",
+    "website": "http://www.amd.com",
+    "offerings": [
+      {
+        "name": "data-center-ai-accelerators",
+        "title": "Data center AI accelerator hardware",
+        "customer_type": "B2B",
+        "industry": "Data center semiconductors",
+        "source_url": "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+        "quote": "AMD Instinct™ MI350 Series GPUs",
+        "markets": []
+      }
+    ],
+    "directory_id": 77
+  },
+  {
+    "name": "Intel",
+    "website": "http://www.intel.com",
+    "offerings": [
+      {
+        "name": "data-center-ai-accelerators",
+        "title": "Data center AI accelerator hardware",
+        "customer_type": "B2B",
+        "industry": "Data center semiconductors",
+        "source_url": "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+        "quote": "Intel® Gaudi® AI Accelerator Products",
+        "markets": []
+      }
+    ],
+    "directory_id": 76
+  },
+  {
+    "name": "CoreWeave",
+    "website": "https://coreweave.com/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://coreweave.com/pricing?trk=article-ssr-frontend-pulse_little-text-block",
+        "quote": "CoreWeave Cloud Pricing",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Crusoe",
+    "website": "https://docs.crusoe.ai/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://docs.crusoe.ai/compute/virtual-machines/overview/",
+        "quote": "Virtual machines",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Nscale",
+    "website": "https://nscale.com/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.nscale.com/ai-infrastructure",
+        "quote": "AI Infrastructure",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Lambda",
+    "website": "https://docs.lambda.ai/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://docs.lambda.ai/on-demand-cloud/overview/",
+        "quote": "On-Demand Cloud",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Nebius",
+    "website": "https://nebius.com/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://nebius.com/prices",
+        "quote": "NVIDIA GPU Pricing",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Runpod",
+    "website": "https://runpod.io/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.runpod.io/pricing?sid=a35e4537-4f0e-48dd-8a45-2dbe0ba32cfa",
+        "quote": "GPU Cloud Pricing",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "E2E Networks",
+    "website": "https://e2enetworks.com/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.e2enetworks.com/gpu-cloud",
+        "quote": "GPU Cloud India",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Voltage Park",
+    "website": "https://voltagepark.com/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://voltagepark.com/pricing?tier=on-demand",
+        "quote": "H100 GPU Pricing",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Sesterce",
+    "website": "https://cloud.sesterce.com/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://cloud.sesterce.com/compute",
+        "quote": "GPU Rental - Cloud GPU",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Hyperstack",
+    "website": "https://hyperstack.cloud/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.hyperstack.cloud/",
+        "quote": "Fast, On-Demand Cloud GPU Solutions for AI & ML",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Civo",
+    "website": "https://civo.com/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.civo.com/docs/compute/gpu-instances",
+        "quote": "GPU Instances on Civo",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Vast.ai",
+    "website": "https://vast.ai/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://vast.ai/article/how-much-does-it-cost-to-rent-a-gpu-in-the-cloud-live-pricing-guide",
+        "quote": "How Much Does It Cost to Rent a GPU in the Cloud? [Live Pricing Guide]",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Yotta",
+    "website": "https://yotta.com/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://yotta.com/shakticloud/Pricing.html",
+        "quote": "Shakti Cloud - Pricing",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Verda",
+    "website": "https://verda.com/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://verda.com/gpu-instances",
+        "quote": "GPU instances - Verda, full-stack AI cloud",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Latitude.sh",
+    "website": "https://latitude.sh/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.latitude.sh/pricing?computeTab=gpu-vms",
+        "quote": "Pricing overview - Latitude.sh",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "GMI Cloud",
+    "website": "https://gmicloud.ai/",
+    "offerings": [
+      {
+        "name": "hosted-gpu-compute",
+        "title": "Hosted GPU compute for AI and high-performance computing",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.gmicloud.ai/en/gpus",
+        "quote": "NVIDIA GPU Cloud Infrastructure for Enterprise AI — GMI Cloud",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Walmart",
+    "website": "https://www.walmart.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.walmart.com/cp/fresh-produce/976793",
+        "quote": "Fresh Produce - Walmart.com",
+        "markets": [
+          "US"
+        ]
+      }
+    ],
+    "directory_id": 326
+  },
+  {
+    "name": "Target",
+    "website": "https://www.target.com/careers",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.target.com/c/produce-grocery/-/N-u7fty",
+        "quote": "Produce: Fresh Fruit, Vegetables & Prepared Produce",
+        "markets": [
+          "US"
+        ]
+      }
+    ],
+    "directory_id": 327
+  },
+  {
+    "name": "Costco",
+    "website": "https://www.costco.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.costco.com/f/-/costco-grocery-faq",
+        "quote": "CostcoGrocery FAQs",
+        "markets": [
+          "US"
+        ]
+      }
+    ],
+    "directory_id": 331
+  },
+  {
+    "name": "Kroger",
+    "website": "https://kroger.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.kroger.com/d/produce",
+        "quote": "Fresh Fruit, Vegetables, Salads & Juices - Kroger",
+        "markets": [
+          "US"
+        ]
+      }
+    ],
+    "directory_id": 350
+  },
+  {
+    "name": "Albertsons",
+    "website": "https://local.albertsons.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://local.albertsons.com/id/boise/7100-w-state-st/produce.html",
+        "quote": "Fresh Produce in Boise, ID - Fruit & Vegetable Market",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ahold Delhaize USA",
+    "website": "https://adusa.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.adusa.com/news-releases/news-release-details/ahold-delhaize-usa-expands-omnichannel-commerce-capabilities/",
+        "quote": "Ahold Delhaize USA Expands Omnichannel Commerce Capabilities Through Pear Commerce",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Publix",
+    "website": "https://publix.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.publix.com/pages/asheville-tourism",
+        "quote": "Groceries in Asheville. Breakfast, lunch, and dinner.",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "H-E-B",
+    "website": "https://heb.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.heb.com/product.jsp?productId=1610274",
+        "quote": "H-E-B",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Meijer",
+    "website": "https://meijer.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.meijer.com/shopping/collections/juicing-produce",
+        "quote": "Juicing Produce",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Aldi",
+    "website": "https://aldi.us/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.aldi.us/store/aldi/pages/fresh-produce",
+        "quote": "Fresh Produce",
+        "markets": [
+          "US"
+        ]
+      }
+    ],
+    "directory_id": 335
+  },
+  {
+    "name": "Lidl",
+    "website": "https://lidl.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.lidl.com/s/en-US/stores/commack/e-jericho-turnpike-210/",
+        "quote": "Lidl store 210 E Jericho Turnpike in Commack",
+        "markets": [
+          "US"
+        ]
+      }
+    ],
+    "directory_id": 336
+  },
+  {
+    "name": "Trader Joe's",
+    "website": "https://locations.traderjoes.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://locations.traderjoes.com/sc/greenville/751/",
+        "quote": "Greenville (751)",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Whole Foods Market",
+    "website": "https://wholefoodsmarket.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.wholefoodsmarket.com/alm/category?_encoding=UTF8&almBrandId=VUZHIFdob2xlIEZvb2Rz&node=6506977011&pf_rd_p=e16ea5e8-b9d3-4af3-9ed1-812cb5fd5e0b&pf_rd_r=XSQZD785JBMQ0C67EPRA",
+        "quote": "Produce",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Wegmans",
+    "website": "https://wegmans.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.wegmans.com/",
+        "quote": "Wegmans Food Markets: Grocery Delivery or Pickup",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sprouts Farmers Market",
+    "website": "https://shop.sprouts.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://shop.sprouts.com/store/sprouts/pages/sprouts-brand",
+        "quote": "Sprouts Farmers Market Delivery or Pickup Near Me",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Grocery Outlet",
+    "website": "https://shop.groceryoutlet.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://shop.groceryoutlet.com/store/grocery-outlet/storefront?return_to=%2Fhelp%2Fsection%2F507104353%2F3652509584",
+        "quote": "Grocery Outlet Delivery Near Me",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Schnucks",
+    "website": "https://schnucks.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://schnucks.com/locations/742",
+        "quote": "Schnucks Darmstadt - Grocery Store in Evansville, IN",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hy-Vee",
+    "website": "https://hy-vee.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.hy-vee.com/stores/detail.aspx?sc=1296",
+        "quote": "Janesville Hy-Vee",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Giant Eagle",
+    "website": "https://gianteagle.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.gianteagle.com/everyday-savings",
+        "quote": "Giant Eagle",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "H Mart",
+    "website": "https://sameday.hmart.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://sameday.hmart.com/store/hmart/storefront?return_to=%2Fhelp%2Fsection%2F360007797992",
+        "quote": "HMart Delivery Near Me",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "C&S Wholesale Grocers",
+    "website": "https://cswg.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.cswg.com/about/our-stores/",
+        "quote": "Our Retail Stores Keep Families Fed",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Raley's",
+    "website": "https://raleys.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.raleys.com/?os=__",
+        "quote": "Raley's Family-owned, American Grocery Stores",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Save Mart",
+    "website": "https://shop.savemart.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://shop.savemart.com/store/savemart/products/75054-fresh-express-lettuce-shreds-8-oz",
+        "quote": "Fresh Express Lettuce Shreds Same-Day Delivery or Pickup",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Woodman's Markets",
+    "website": "https://woodmans-food.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.woodmans-food.com/store-locations/",
+        "quote": "Store Locations",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "New Seasons Market",
+    "website": "https://newseasonsmarket.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.newseasonsmarket.com/?bmv3c=886636",
+        "quote": "New Seasons Market - New Seasons Market",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Big Y",
+    "website": "https://bigy.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.bigy.com/store-sitemap",
+        "quote": "Big Y Supermarket in MA & CT",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Fareway",
+    "website": "https://fareway.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://www.fareway.com/stores",
+        "quote": "Stores",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ingles Markets",
+    "website": "https://shop.ingles-markets.com/",
+    "offerings": [
+      {
+        "name": "us-fresh-grocery-retail",
+        "title": "Retail grocery baskets with fresh produce in the United States",
+        "customer_type": "B2C",
+        "industry": "Grocery retail",
+        "source_url": "https://shop.ingles-markets.com/stores/ingles-markets-77",
+        "quote": "Hendersonville #77 - Ingles Markets Inc",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Adobe",
+    "website": "http://www.adobe.com",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.adobe.com/products/photoshop.html",
+        "quote": "Official Adobe Photoshop",
+        "markets": []
+      }
+    ],
+    "directory_id": 2
+  },
+  {
+    "name": "Canva",
+    "website": "canva.com",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.canva.com/photo-editor/",
+        "quote": "Free Online Photo Editor",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Corel",
+    "website": "https://paintshoppro.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.paintshoppro.com/en/tips/basics/enhance-a-photo/",
+        "quote": "How To Enhance A Photo in PaintShop Pro",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "ACDSee",
+    "website": "https://acdsee.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.acdsee.com/en/products/photo-studio-ultimate/features/",
+        "quote": "Features",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "ON1",
+    "website": "https://on1.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.on1.com/products/photo-raw/",
+        "quote": "The All-in-One Raw Photo Editor",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Skylum",
+    "website": "https://support.skylum.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://support.skylum.com/editing-tools",
+        "quote": "Editing Tools",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Capture One",
+    "website": "https://captureone.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.captureone.com/en/explore-features/assisted-editing",
+        "quote": "Capture One",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "DxO",
+    "website": "https://dxo.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.dxo.com/en/dxo-photolab/whats-new/",
+        "quote": "Black Friday",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "CyberLink",
+    "website": "https://cyberlink.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.cyberlink.com/prog/product/main.do?fileName=overview&lang=en_US&param3=8333&productName=photodirector-photo-editing-software-365",
+        "quote": "PhotoDirector – Photo Editing Software With Generative AI",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Apple",
+    "website": "https://apple.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.apple.com/pixelmator-pro/",
+        "quote": "Pixelmator Pro - Apple",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Polarr",
+    "website": "https://polarr.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.polarr.com/web/?trk=products_details_guest_secondary_call_to_action",
+        "quote": "Polarr Pro Online Photo Editor",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "BeFunky",
+    "website": "https://befunky.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.befunky.com/create/glow/",
+        "quote": "Free Online Photo Editor",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Fotor",
+    "website": "https://fotor.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.fotor.com/",
+        "quote": "Photo Editor: Free Online Photo Editing & Image Editor",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Picsart",
+    "website": "https://picsart.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://picsart.com/image-to-layers/",
+        "quote": "Image to layers: separate images into layers",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Pixlr",
+    "website": "https://pixlr.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://pixlr.com/editor/",
+        "quote": "Pixlr Editor: Free Advanced Photo Editor & Image Editing Tool",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Photopea",
+    "website": "https://photopea.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.photopea.com/learn/layers",
+        "quote": "Photopea - Layers",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Zoner",
+    "website": "https://zoner.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.zoner.com/functions",
+        "quote": "Edit your photos and videos",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Exposure Software",
+    "website": "https://exposure.software/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://exposure.software/",
+        "quote": "Exposure X7 creative photo editor and organizer - Exposure Software",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Movavi",
+    "website": "https://movavi.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://www.movavi.com/photo-editor/buynow.html",
+        "quote": "Movavi Photo Editor",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Meitu",
+    "website": "https://pc.meitu.com/",
+    "offerings": [
+      {
+        "name": "raster-photo-editing",
+        "title": "Photography and raster-image editing software",
+        "customer_type": "B2C",
+        "industry": "Creative software",
+        "source_url": "https://pc.meitu.com/en/pc",
+        "quote": "Meitu: AI Photo Editor & Replace Text in Images for free and Easily.",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "MongoDB",
+    "website": "http://www.mongodb.com",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://www.mongodb.com/docs/vector-search/",
+        "quote": "MongoDB Vector Search Overview - MongoDB Vector Search - MongoDB Docs",
+        "markets": []
+      }
+    ],
+    "directory_id": 56
+  },
+  {
+    "name": "Pinecone",
+    "website": "https://pinecone.io/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://www.pinecone.io/product/",
+        "quote": "Pinecone Products",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Qdrant",
+    "website": "https://qdrant.tech/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://qdrant.tech/documentation/cloud/",
+        "quote": "Managed Cloud - Qdrant",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Weaviate",
+    "website": "https://docs.weaviate.io/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://docs.weaviate.io/weaviate",
+        "quote": "Weaviate Database",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Zilliz",
+    "website": "https://docs.zilliz.com/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://docs.zilliz.com/docs/migrate-from-milvus",
+        "quote": "Migrate from Milvus to Zilliz Cloud",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Elastic",
+    "website": "https://www.elastic.co/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://www.elastic.co/docs/solutions/search/vector",
+        "quote": "Vector search in Elasticsearch",
+        "markets": []
+      }
+    ],
+    "directory_id": 57
+  },
+  {
+    "name": "Redis",
+    "website": "https://redis.io/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://redis.io/docs/latest/develop/ai/redisvl/concepts/search-and-indexing/",
+        "quote": "Search & Indexing",
+        "markets": []
+      }
+    ],
+    "directory_id": 64
+  },
+  {
+    "name": "Couchbase",
+    "website": "https://www.couchbase.com/?utm_source=linkedin&utm_medium=organicsocial",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://docs.couchbase.com/cloud/vector-search/vector-search.html",
+        "quote": "Vector Search Using Search Vector Indexes",
+        "markets": []
+      }
+    ],
+    "directory_id": 63
+  },
+  {
+    "name": "Neo4j",
+    "website": "https://neo4j.com/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://neo4j.com/docs/cypher-manual/current/indexes/search-indexes/",
+        "quote": "Search indexes - Cypher Manual",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "TigerData",
+    "website": "https://tigerdata.com/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://www.tigerdata.com/docs/learn/tutorials/hybrid-search",
+        "quote": "Build hybrid search with BM25 and vector similarity",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Supabase",
+    "website": "https://supabase.com/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://supabase.com/docs/guides/ai/vector-indexes",
+        "quote": "Vector indexes",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Chroma",
+    "website": "https://trychroma.com/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://www.trychroma.com/pricing",
+        "quote": "Pricing - Chroma",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "LanceDB",
+    "website": "https://lancedb.com/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://www.lancedb.com/",
+        "quote": "Multimodal Lakehouse for AI",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Turbopuffer",
+    "website": "https://marketplace.turbopuffer.com/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://marketplace.turbopuffer.com/docs/vector",
+        "quote": "Vector Search Guide",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Vespa",
+    "website": "https://docs.vespa.ai/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://docs.vespa.ai/en/querying/nearest-neighbor-search.html",
+        "quote": "Nearest Neighbor Search",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Marqo",
+    "website": "https://docs.marqo.ai/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://docs.marqo.ai/home/ai-search/",
+        "quote": "Search with Marqo",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Typesense",
+    "website": "https://typesense.org/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://typesense.org/docs/27.0/api/search.html",
+        "quote": "Search",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "CrateDB",
+    "website": "https://docs.cratedb.com/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://docs.cratedb.com/projects/guide/start/modelling/vector.html",
+        "quote": "Vector data - CrateDB: Guide",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Yugabyte",
+    "website": "https://docs.yugabyte.com/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://docs.yugabyte.com/stable/additional-features/pg-extensions/extension-pgvector/",
+        "quote": "pgvector extension",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "OceanBase",
+    "website": "https://docs.oceanbase.com/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://docs.oceanbase.com/oceanseek",
+        "quote": "OceanSeek Documentation - Deploy A Distributed OceanSeek - OceanSeek Docs",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "TiDB",
+    "website": "https://docs.pingcap.com/",
+    "offerings": [
+      {
+        "name": "vector-similarity-search",
+        "title": "Vector similarity search and retrieval",
+        "customer_type": "B2B",
+        "industry": "Database and search software",
+        "source_url": "https://docs.pingcap.com/tidbcloud/pg-vector-search/",
+        "quote": "Vector Search",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "BSNL",
+    "website": "https://www.bsnl.co.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://eb.bsnl.co.in/",
+        "quote": "Enterprise Business Portal",
+        "markets": [
+          "IN"
+        ]
+      }
+    ],
+    "directory_id": 379
+  },
+  {
+    "name": "RailTel",
+    "website": "https://railtel.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.railtel.in/our-expertise/leased-line.html",
+        "quote": "Leased Line",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tata Tele Business Services",
+    "website": "https://tatatelebusiness.com/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.tatatelebusiness.com/data-services/smart-internet/",
+        "quote": "Smart Internet Leased Line",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ACT Fibernet",
+    "website": "https://actcorp.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.actcorp.in/enterprise-business/leased-line",
+        "quote": "Internet Leased Line Connection",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Asianet Broadband",
+    "website": "https://asianetbroadband.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://asianetbroadband.in/kerala/corporate-plans/internet-leased-line-lite/",
+        "quote": "Business Broadband",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Spectra",
+    "website": "https://spectra.co/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.spectra.co/connectivity/internet-leased-line-connection-in-mumbai",
+        "quote": "Internet Leased Line Connection",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "World Phone Internet Services",
+    "website": "https://worldphone.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://worldphone.in/internet-leased-line/",
+        "quote": "Internet Leased Line",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Netplus Broadband",
+    "website": "https://netplus.co.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.netplus.co.in/enterprise",
+        "quote": "Enterprise internet",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "One Broadband",
+    "website": "https://onebusiness.onebroadband.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://onebusiness.onebroadband.in/",
+        "quote": "ONE Business",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Intech Online",
+    "website": "https://intechonline.net/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.intechonline.net/corporate-bandwidth.php",
+        "quote": "Corporate Bandwidth",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mach1 Broadband",
+    "website": "https://mach1broadband.com/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://mach1broadband.com/internet-leased-line",
+        "quote": "Fiber Internet & Leased Line",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Microscan",
+    "website": "https://microscan.co.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.microscan.co.in/industries-it-ites",
+        "quote": "Leased Lines for IT/ITeS sectors",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ethernet Xpress",
+    "website": "https://expl.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://expl.in/corporate/",
+        "quote": "Business ILL (Leased Line)",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Nextra Communications",
+    "website": "https://nextracommunications.com/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.nextracommunications.com/",
+        "quote": "Internet Leased Line Provider in India",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Timbl",
+    "website": "https://timbl.co.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.timbl.co.in/internet-leased-line-for-business",
+        "quote": "Timbl for Business",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Triple Play",
+    "website": "https://tripleplay.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.tripleplay.in/internet-leased-line-for-businesses",
+        "quote": "Internet Leased Line for Businesses",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "AurigaNet",
+    "website": "https://auriganet.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://auriganet.in/enterprise-service/",
+        "quote": "Enterprise Service",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Adapt Broadband",
+    "website": "https://adapt-india.net/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.adapt-india.net/locations/bengaluru/",
+        "quote": "Internet Leased Line in Bangalore",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sify Technologies",
+    "website": "https://sifytechnologies.com/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.sifytechnologies.com/investors/wp-content/uploads/2025/07/Sify_Form_20-F_FY_2024-25.pdf",
+        "quote": "Internet access services",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "I-ON",
+    "website": "https://i-on.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://i-on.in/business/corporate-isp/",
+        "quote": "a dedicated leased line into each office",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sikka Broadband",
+    "website": "https://sikkanet.com/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.sikkanet.com/leased-line.aspx",
+        "quote": "Dedicated Fiber ILL",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tikona",
+    "website": "https://tikona.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.tikona.in/business/ebb",
+        "quote": "Enterprise Business Broadband",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "FusionNet",
+    "website": "https://stage.fusionnet.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://stage.fusionnet.in/business.php",
+        "quote": "Dedicated Internet Lease Line Service",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Airwire",
+    "website": "https://airwire.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://airwire.in/pricing-plan/",
+        "quote": "Internet Leased Line",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Speednet",
+    "website": "https://speednetonline.com/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://speednetonline.com/services",
+        "quote": "We offer dedicated leased lines",
+        "markets": [
+          "IN"
+        ]
       }
     ]
   }

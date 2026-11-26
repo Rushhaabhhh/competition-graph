@@ -32,7 +32,6 @@ h3 { font-size: 15px; margin: 0; font-weight: 650; }
 .item-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .name { font-size: 14px; font-weight: 650; }
 .score { color: #3b4d60; font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.chip { display: block; color: #785e2e; font-size: 11px; margin-top: 3px; }
 .ex { color: #4f5c6b; font-size: 12px; margin: 8px 0 0; }
 .details { margin: 8px 0 0; font-size: 12px; }
 .details div { display: grid; grid-template-columns: minmax(105px, 145px) 1fr; gap: 8px; padding-top: 3px; }

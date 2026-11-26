@@ -231,13 +231,18 @@ def local_pool(con, input_name: str) -> list[dict]:
     input_key = db.canonical(input_name)
     for row in con.execute(
         """SELECT c.name,c.sno,p.record_json AS profile,t.record_json AS talent,
-                  d.record_json AS details
+                  d.record_json AS details, b.record_json AS cached_business
            FROM companies c LEFT JOIN catalog_profiles p ON p.company_id=c.id
            LEFT JOIN observed_talent t ON t.company_id=c.id
            LEFT JOIN company_details d ON d.company_id=c.id
-           WHERE p.company_id IS NOT NULL OR t.company_id IS NOT NULL OR d.company_id IS NOT NULL"""
+           LEFT JOIN peer_evidence b ON b.company_id=c.id AND b.track='business' AND c.id=?
+           WHERE p.company_id IS NOT NULL OR t.company_id IS NOT NULL
+              OR d.company_id IS NOT NULL OR b.company_id IS NOT NULL""",
+        (input_row["id"] if input_row else None,),
     ):
         profile = _decoded(row["profile"], {})
+        if not profile.get("offerings") and row["cached_business"]:
+            profile.update(_decoded(row["cached_business"], {}))
         details = _decoded(row["details"], {})
         if details.get("identity_review") and profile.get("provider") == "profile_catalog" and not profile.get("offerings"):
             profile = {}

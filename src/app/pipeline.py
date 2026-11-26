@@ -113,34 +113,58 @@ def _run(con, input_name, run_id=None):
 
     diagnostics = []
     ip, profiles = rank.build_pool(con, input_name, allow_web=False, diagnostics=diagnostics)
-    def _rank():
-        b, bbl = rank.finalize(rank.rank_business(ip, profiles), rank.CONFIG["target"])
-        t, tbl = rank.finalize(rank.rank_talent(ip, profiles), rank.CONFIG["target"], track="talent")
-        return b, bbl, t, tbl
+    business_leads = {}
+    business_target = providers.BUSINESS_POOL_TARGET
+    initial_limit = rank.CONFIG["target"]
 
-    def _publish(business, business_block, talent, talent_block):
+    def _rank():
+        shortlist = rank.rerank_business(rank.rank_business(ip, profiles), business_target)
+        business, business_block = rank.finalize(shortlist, initial_limit, include_additional=True)
+        talent, talent_block = rank.finalize(
+            rank.rank_talent(ip, profiles), initial_limit, track="talent", include_additional=True,
+        )
+        return business, business_block, talent, talent_block
+
+    def _publish(business, business_block, talent, talent_block, *, final=False):
+        input_company_id = co["id"] if co else None
+        business_rows = business if final else business[:initial_limit]
+        talent_rows = talent if final else talent[:initial_limit]
         with con:
-            _store_results(con, run_id, co["id"] if co else None, "business", business, business_block)
-            _store_results(con, run_id, co["id"] if co else None, "talent", talent, talent_block)
+            _store_results(con, run_id, input_company_id, "business", business_rows, business_block)
+            _store_results(con, run_id, input_company_id, "talent", talent_rows, talent_block)
+            con.execute(
+                """INSERT INTO business_search_summary(run_id,proposed_count,shortlist_count,target)
+                   VALUES (?,?,?,?)
+                   ON CONFLICT(run_id) DO UPDATE SET proposed_count=excluded.proposed_count,
+                   shortlist_count=excluded.shortlist_count""",
+                (run_id, len(business_leads), len(business), business_target),
+            )
 
     _set(con, run_id, progress=0.5, stage="ranking local evidence")
-    biz_top, biz_block, tal_top, tal_block = _rank()
+    biz_ranked, biz_block, tal_ranked, tal_block = _rank()
     pool = {db.canonical(p["name"]): p for p in profiles}
     attempted = {"business": set(), "talent": set()}
     unavailable = set()
-    if (biz_block or tal_block) and (providers.llm_available() or providers.websearch_available()):
-        _publish(biz_top, biz_block, tal_top, tal_block)
+    if (len(biz_ranked) < business_target or tal_block) and (
+        providers.llm_available() or providers.websearch_available()
+    ):
+        _publish(biz_ranked, biz_block, tal_ranked, tal_block)
     for round_number in range(MAX_DISCOVERY_ROUNDS):
         for track in ("business", "talent"):
-            short = biz_block if track == "business" else tal_block
+            short = len(biz_ranked) < business_target if track == "business" else tal_block
             if not short or track in unavailable or providers.budget_exhausted():
                 continue
             if not (providers.llm_available() or providers.websearch_available()):
                 continue
-            _set(con, run_id, progress=0.6 + round_number * 0.075, stage=f"expanding {track} candidates")
+            stage = f"expanding {track} candidates"
+            if track == "business":
+                stage += f" ({len(biz_ranked)}/{business_target} verified)"
+            _set(con, run_id, progress=0.6 + round_number * 0.075, stage=stage)
+            enrich_limit = business_target // MAX_DISCOVERY_ROUNDS if track == "business" and not tal_block else 12
             updated, more = rank.build_pool(
                 con, input_name, allow_web=True, diagnostics=diagnostics, track=track,
-                round_number=round_number, known_pool=pool, attempted=attempted[track], input_profile=ip,
+                round_number=round_number, known_pool=pool, attempted=attempted[track],
+                input_profile=ip, business_leads=business_leads, enrich_limit=enrich_limit,
             )
             ip = rank._extend_profile(ip, updated)
             if not ip.get("offerings" if track == "business" else "skills"):
@@ -150,29 +174,41 @@ def _run(con, input_name, run_id=None):
                 key = db.canonical(p["name"])
                 pool[key] = rank._extend_profile(pool.get(key), p)
             profiles = rank.unique_candidates(ip, pool.values())
-            biz_top, biz_block, tal_top, tal_block = _rank()
-            _publish(biz_top, biz_block, tal_top, tal_block)
-        if not (biz_block or tal_block) or providers.budget_exhausted():
+            biz_ranked, biz_block, tal_ranked, tal_block = _rank()
+            _publish(biz_ranked, biz_block, tal_ranked, tal_block)
+        if (len(biz_ranked) >= business_target and not tal_block) or providers.budget_exhausted():
             break
 
     if not ip.get("offerings"):
         biz_block = "Business competitors: no specific offering evidence in the input profile."
-    if not tal_top and not ip.get("skills"):
+    if not tal_ranked and not ip.get("skills"):
         tal_block = "Talent peers: no hiring-skill evidence in the input profile."
 
     _set(con, run_id, progress=0.85, stage="persisting")
-    _persist_profile(con, ip)
-    result_names = {db.canonical(row["name"]) for row in [*biz_top, *tal_top]}
+    input_id = _persist_profile(con, ip)
+    shortlist_names = {db.canonical(row["name"]) for row in biz_ranked}
+    indexed_business = {
+        row["company_id"] for row in con.execute("SELECT company_id FROM peer_evidence WHERE track='business'")
+    }
+
+    if ip.get("provider") == "websearch" and evidence.trusted_business(ip):
+        with con:
+            inventory.index_profile(con, input_id, "business", ip)
+
+    result_names = {db.canonical(row["name"]) for row in [*biz_ranked, *tal_ranked]}
     for p in profiles:
-        selected = db.canonical(p["name"]) in result_names
+        key = db.canonical(p["name"])
+        selected = key in result_names
         verified_business = p.get("provider") == "websearch" and evidence.trusted_business(p)
+        company = db.get_company(con, p["name"]) if key in shortlist_names else None
+        new_bucket_member = key in shortlist_names and (not company or company["id"] not in indexed_business)
         if selected or verified_business:
             candidate_id = _persist_profile(con, p)
-            if verified_business:
+            if verified_business or new_bucket_member:
                 with con:
                     inventory.index_profile(con, candidate_id, "business", p)
     rank._persist_candidates(con, ip, [p for p in profiles if db.canonical(p["name"]) in result_names])
-    _publish(biz_top, biz_block, tal_top, tal_block)
+    _publish(biz_ranked, biz_block, tal_ranked, tal_block, final=True)
 
     messages = [item for item in (biz_block, tal_block) if item]
     if messages:
@@ -189,16 +225,30 @@ def _run(con, input_name, run_id=None):
 
 
 def results(con, run_id):
+    """Return the initial lists and the remaining ranks once the run finishes."""
     r = con.execute("SELECT * FROM runs WHERE id=?", (run_id,)).fetchone()
     if not r:
         return None
     out = {"run_id": run_id, "status": r["status"], "progress": r["progress"],
            "stage": r["stage"], "blocker": r["blocker"], "business": [], "talent": []}
+    summary = con.execute(
+        "SELECT proposed_count,shortlist_count,target FROM business_search_summary WHERE run_id=?", (run_id,),
+    ).fetchone()
+    if summary:
+        out["business_pool"] = dict(summary)
+    initial_limit = rank.CONFIG["target"]
+    additional = {} if r["status"] in ("done", "incomplete") else None
     for track in ("business", "talent"):
         rows = con.execute(
-            "SELECT rank,candidate_name,score,confidence,explanation,features_json,blocker "
-            "FROM results WHERE run_id=? AND track=? ORDER BY rank", (run_id, track)).fetchall()
-        out[track] = [{"rank": x["rank"], "name": x["candidate_name"], "score": x["score"],
-                       "confidence": x["confidence"], "explanation": x["explanation"],
-                       "features": json.loads(x["features_json"])} for x in rows]
+            "SELECT rank,candidate_name,score,confidence,explanation,features_json "
+            "FROM results WHERE run_id=? AND track=? ORDER BY rank", (run_id, track),
+        )
+        ranked = [{"rank": x["rank"], "name": x["candidate_name"], "score": x["score"],
+                   "confidence": x["confidence"], "explanation": x["explanation"],
+                   "features": json.loads(x["features_json"])} for x in rows]
+        out[track] = ranked[:initial_limit]
+        if additional is not None:
+            additional[track] = ranked[initial_limit:]
+    if additional is not None:
+        out["additional"] = additional
     return out

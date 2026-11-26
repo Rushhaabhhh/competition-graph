@@ -1,10 +1,12 @@
 # Comp-Finder architecture
 
-Comp-Finder accepts one company from a fixed 500-company workbook and ranks two independent candidate lists. **Business competitors** sell overlapping offerings to compatible customers. **Talent peers** compete for similar skills, roles, and seniority. The UI targets 25 companies per list and displays the rank, score, and reasoning. A run reaches completion when both tracks reach 25.
+Comp-Finder accepts one company from a fixed 500-company workbook and ranks two independent candidate lists. **Business competitors** sell overlapping offerings to compatible customers. **Talent peers** compete for similar skills, roles, and seniority. The UI first shows up to 25 companies per list with rank, score, and reasoning. After ranking finishes, it appends the next qualifying company to each list every 20 seconds until that list runs out.
 
 This document describes the implementation and the data snapshot inspected on **25 November 2026**. The sibling **Competiton-Finder** project supplies a local company-details snapshot and an optional business-profile catalog. Comp-Finder runs its own search, ranking, API, and browser UI.
 
 ## 1. Workflow at a glance
+
+The [editable workflow diagram](workflow.excalidraw) covers the ranking flow. The [ranking improvement plan](ranking-improvements.md) covers dense embeddings, cross-encoder reranking, and gold dataset evaluation.
 
 ```mermaid
 flowchart TD
@@ -174,11 +176,11 @@ sequenceDiagram
     S-->>B: Progress, result lists, and blocker if present
 ```
 
-**Initial pass.** The ranker loads the shared local pool, excludes the input itself, and matches by canonical name. For an input with very little local evidence, the worker can use the configured enrichment provider before ranking. The local pass uses the already imported or curated profiles, including scoped external catalog candidates and observed hiring profiles.
+**Initial pass.** The ranker loads the stored input profile and reuses matching offering and skill evidence. It scores the local candidate pool and publishes provisional results while live discovery is underway.
 
-**Track expansion.** Each round checks the actual number of qualified business and talent results. Business discovery looks for substitutable offerings and compatible customers. Talent discovery uses hiring and skill context. An LLM candidate request includes the company, industry, offering, markets, or skills as appropriate. A proposed name needs separate evidence before it can qualify. Firecrawl can propose names from related-company results and then enrich candidates from returned text. The discovery path can fall back to Firecrawl when the LLM is unavailable or proposes too few names. Candidate names still pass through the profile and ranker before they can qualify.
+**Business expansion.** The worker targets 75 eligible business candidates, including when it already has enough to display 25. It checks cached proposals and consumes pending leads before requesting another batch. The LLM and Firecrawl use the industry and the highest-weight specific offering buckets, including recorded buyer types and markets. The worker verifies leads against company evidence and indexes their own offering tags in `peer_signals`. A later search in the same bucket can reuse those profiles. Talent expansion still runs when the talent list is short.
 
-**Cost and retries.** Both tracks share a per-search request ceiling. The default is 32 and is configured with `PEERFINDER_MAX_PROVIDER_REQUESTS`. The worker allows up to three rounds and caps candidate enrichment attempts within a track expansion. Cache lookups occur before provider requests. Expanded cache keys include track, round, provider availability, offering context, and a cache version. Failed and seed-only expanded lists are eligible for retry. A rejected Gateway key or quota response can disable that provider for the remainder of the server process. Provider errors and candidate shortfalls appear as distinct messages.
+**Cost and retries.** The tracks share a default budget of 32 outbound calls and 35 seconds of live lookup time, with up to three expansion rounds. Cache hits avoid outbound calls. The budget, provider responses, and available evidence can leave fewer than 75 verified candidates. The run API reports proposal count, verified shortlist size, and target in `business_pool`.
 
 **Limit of verification.** Imported external catalog records come from the upstream verified pool. The web path uses keyword matches on first-party domains and stores evidence URLs. AI Gateway names alone are excluded from ranking. On-demand talent candidates need a matching public job board, while the curated seed hiring profiles remain available with low confidence. True corporate-family resolution and independently checked offering evidence for every live discovery candidate are still coverage and quality work. [Search worker](../src/app/pipeline.py) · [Provider code](../src/discovery/providers.py) · [Candidate pool](../src/ranking/rank.py#L139)
 
@@ -214,8 +216,9 @@ The talent gate requires a shared skill. If both profiles have observed postings
 1. Compute features and the weighted score for each candidate, then round the score to four decimals.
 2. Sort by score descending and company name as the deterministic tie-breaker.
 3. Filter to candidates that pass the track’s eligibility rule.
-4. Take the first 25 and assign contiguous ranks. Record a blocker if fewer qualify.
-5. Store the component values and generate the displayed sentence from the shared offerings, customers, or hiring signals.
+4. For business, rerank up to 75 eligible candidates using 90% base score and 10% matched core offering weight. For talent, use its scored order.
+5. Assign contiguous ranks to all qualifying rows in the final shortlist. Record a blocker when fewer than 25 qualify for either track.
+6. Store the component values and generate the displayed sentence from the matched evidence.
 
 The Salesforce offline test checks that both lists contain 25 unique names with explanations and reproduce their scores on a rerun. [Scoring and reranking code](../src/ranking/rank.py)
 
@@ -223,7 +226,7 @@ The Salesforce offline test checks that both lists contain 25 unique names with 
 
 Each run has an ID and stores its input company, progress, stage, configuration version, and blocker. Result rows store candidate IDs, rank, score, explanation, confidence, and the feature breakdown for each track. Generated results are separate from human `gold_pairs`.
 
-The stdlib HTTP server serves a plain HTML/CSS/JavaScript app on loopback. The page autocompletes company names, starts a run with one button, and polls for progress and results. Each panel shows its own count and ranked rows. The user sees partial evidence when a run is incomplete, with a distinct explanation.
+The stdlib HTTP server serves a plain HTML/CSS/JavaScript app on loopback. The page autocompletes company names, starts a run with one button, and polls for progress and results. Each panel shows up to 25 rows initially. The final response includes the remaining ranks. The browser appends those rows on a 20-second timer without additional network requests, and a new search clears the timer. The user sees partial evidence when a run is incomplete, with a distinct explanation.
 
 | Status | Meaning |
 | --- | --- |
@@ -251,7 +254,7 @@ The stdlib HTTP server serves a plain HTML/CSS/JavaScript app on loopback. The p
 | Inputs with both lists complete | 19 |
 | Human-graded pairs | 0 |
 
-The main path to wider coverage is better source evidence. For business ranking, that means multiple specific offerings, customer and market facts, and larger verified pools for sparse sectors. For talent ranking, it means more verified career-board mappings and observed postings. A representative human-graded set can then determine whether changes such as a stricter substitution gate, local embeddings, or a cross-encoder actually improve quality.
+The main path to wider coverage is better source evidence. For business ranking, that means multiple specific offerings, customer and market facts, and larger verified pools for sparse sectors. For talent ranking, it means more verified career-board mappings and observed postings.
 
 ## 8. Run and inspect the pipeline
 

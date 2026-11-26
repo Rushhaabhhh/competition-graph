@@ -32,6 +32,7 @@ CONFIG = {
     "min_talent_evidence": 0.10,
     "k1": 1.5, "b": 0.75,
     "target": 25,
+    "business_rerank_core_weight": 0.10,
 }
 _WORD = re.compile(r"[a-z0-9]+")
 
@@ -148,13 +149,15 @@ def _extend_profile(local, remote):
 
 
 def build_pool(con, input_name, allow_web=False, diagnostics=None, *, track="business", round_number=0,
-               known_pool=None, attempted=None, input_profile=None):
+               known_pool=None, attempted=None, input_profile=None, business_leads=None, enrich_limit=12):
     """Reuse the shared local pool and extend it with candidates for one track."""
-    local = {db.canonical(p["name"]): p for p in catalog.local_pool(con, input_name)}
-    for key, profile in (known_pool or {}).items():
-        local[key] = _extend_profile(local.get(key), profile)
     key = db.canonical(input_name)
-    ip = _extend_profile(local.get(key), input_profile)
+    if known_pool is None:
+        local = {db.canonical(p["name"]): p for p in catalog.local_pool(con, input_name)}
+        ip = _extend_profile(local.pop(key, None), input_profile)
+    else:
+        local = known_pool.copy()
+        ip = input_profile
     if ip is None:
         ip = {"name": input_name, "offerings": [], "skills": []}
     field = "offerings" if track == "business" else "skills"
@@ -167,23 +170,34 @@ def build_pool(con, input_name, allow_web=False, diagnostics=None, *, track="bus
             ip = _extend_profile(ip, remote)
         if not ip.get(field) or providers.budget_exhausted():
             return ip, unique_candidates(ip, local.values())
-        candidates = providers.discover_candidates(
-            con, ip, allow_web=True, diagnostics=diagnostics, track=track, round_number=round_number,
-        )
+        def needs_enrichment(candidate_id):
+            return candidate_id != key and candidate_id not in attempted and not local.get(candidate_id, {}).get(field)
+
+        pending = business_leads if track == "business" else None
+        if pending is None or not any(needs_enrichment(candidate_id) for candidate_id in pending):
+            limit = providers.BUSINESS_POOL_TARGET if track == "business" else 120
+            candidates = providers.discover_candidates(
+                con, ip, limit=limit, allow_web=True, diagnostics=diagnostics,
+                track=track, round_number=round_number,
+            )
+            if pending is not None:
+                for name in candidates:
+                    pending.setdefault(db.canonical(name), name)
+        if pending is not None:
+            candidates = pending.values()
         enriched = 0
         for name in candidates:
             candidate_id = db.canonical(name)
-            profile = local.get(candidate_id)
-            if candidate_id == key or candidate_id in attempted or (profile and profile.get(field)):
+            if not needs_enrichment(candidate_id):
                 continue
-            if providers.budget_exhausted() or enriched >= 12:
+            if providers.budget_exhausted() or enriched >= enrich_limit:
                 break
             attempted.add(candidate_id)
             enriched += 1
             fetched = providers.enrich_company(con, name, prefer_talent=track == "talent", diagnostics=diagnostics)
             if fetched.get("unavailable"):
                 continue
-            local[candidate_id] = _extend_profile(profile, fetched)
+            local[candidate_id] = _extend_profile(local.get(candidate_id), fetched)
     return ip, unique_candidates(ip, local.values())
 
 
@@ -249,6 +263,8 @@ def rank_business(ip, profiles):
     qvec = _tfidf_vec(qdoc, idf)
     ia = _wtags(ip)
     w = CONFIG["business"]
+    core = {item["name"]: ia[item["name"]] for item in ip.get("offerings", []) if item.get("role") == "core"}
+    core_weight = sum(core.values())
     scored = []
     for p in profiles:
         d = _doc(p, business=True)
@@ -263,6 +279,7 @@ def rank_business(ip, profiles):
         score = (w["offering"] * off + w["customer"] * cust + w["market"] * mkt +
                  w["bm25"] * bm_n + w["cosine"] * cos)
         shared = sorted((match[0] for match in matches), key=lambda t: (-(ia[t] + _wtags(p)[t]), t))
+        core_coverage = sum(core.get(tag, 0) for tag in shared) / core_weight if core_weight else 0.0
         buyer_a, buyer_b = best[2:4] if best else (ip.get("customer_type"), p.get("customer_type"))
         # spec: require evidence of a substitutable offering for comparable customers
         qualifies = bool(shared) and cust > 0 and evidence.trusted_business(ip) and evidence.trusted_business(p)
@@ -274,10 +291,28 @@ def rank_business(ip, profiles):
                        "features": {"offering_overlap": round(off, 3),
                                     "customer_sim": cust, "market_overlap": round(mkt, 3),
                                     "bm25": round(bm_n, 3), "cosine": round(cos, 3),
-                                    "shared_offerings": shared[:6]}})
+                                    "shared_offerings": shared[:6],
+                                    "core_offering_coverage": round(core_coverage, 4)}})
     # deterministic reranker: score desc, then name for tie stability
     scored.sort(key=lambda x: (-x["score"], x["name"]))
     return scored
+
+
+def rerank_business(scored, limit):
+    """Rerank an eligible shortlist with a boost for matching core offerings."""
+    shortlist = [row for row in scored if row["qualifies"]][:limit]
+    weight = CONFIG["business_rerank_core_weight"]
+    reranked = []
+    for row in shortlist:
+        base_score = row["score"]
+        coverage = row["features"]["core_offering_coverage"]
+        reranked.append({
+            **row,
+            "score": round((1 - weight) * base_score + weight * coverage, 4),
+            "features": {**row["features"], "base_score": base_score},
+            "explanation": f'{row["explanation"]} Matched {coverage:.0%} of the input’s core offering weight.',
+        })
+    return sorted(reranked, key=lambda row: (-row["score"], row["name"]))
 
 
 # ---------- talent ranking ----------
@@ -338,18 +373,17 @@ def _dist(a, b):
     return min(1.0, sum(abs(a.get(k, 0) - b.get(k, 0)) for k in keys) / 2)
 
 
-# ---------- assemble a ranked list of exactly N (or report blocker) ----------
+# ---------- order eligible results and report the initial-list shortfall ----------
 
-def finalize(scored, target, *, track="business"):
-    qualified = [s for s in scored if s["qualifies"]]
-    if len(qualified) >= target:
-        top = qualified[:target]
-        blocker = None
-    else:
-        top = qualified
+def finalize(scored, target, *, track="business", include_additional=False):
+    """Assign contiguous ranks and check the initial display target."""
+    qualified = [row for row in scored if row["qualifies"]]
+    blocker = None
+    if len(qualified) < target:
         label = "Business competitors" if track == "business" else "Talent peers"
         blocker = f"{label}: {len(qualified)} of {target} qualified."
 
-    for i, s in enumerate(top, 1):
-        s["rank"] = i
-    return top, blocker
+    rows = qualified if include_additional else qualified[:target]
+    for i, row in enumerate(rows, 1):
+        row["rank"] = i
+    return rows, blocker

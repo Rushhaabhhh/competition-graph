@@ -1,5 +1,6 @@
 """Regression coverage for provider expansion and retries."""
 
+import json
 from contextlib import closing
 from unittest import TestCase
 from unittest.mock import patch
@@ -147,6 +148,7 @@ class SearchLatencyTests(TestCase):
                 provisional = pipeline.results(con, "fixture")
                 self.assertEqual(provisional["status"], "running")
                 self.assertEqual(len(provisional["business"]), 3)
+                self.assertNotIn("additional", provisional)
                 self.assertEqual(kwargs["track"], "business")
                 return []
 
@@ -163,3 +165,80 @@ class SearchLatencyTests(TestCase):
             self.assertEqual(find.call_count, 3)
             self.assertEqual(enrich.call_count, 1)
             self.assertTrue(enrich.call_args.kwargs["prefer_talent"])
+
+
+class BusinessShortlistTests(TestCase):
+    @staticmethod
+    def profile(name):
+        site = "https://" + name.lower().replace(" ", "") + ".example"
+        return {
+            "name": name, "website": site, "provider": "websearch",
+            "industry": "Fixture industry", "customer_type": "B2B",
+            "offerings": [
+                {"name": "fixture-adjacent", "title": "Adjacent products", "weight": 0.2, "role": "adjacent"},
+                {"name": "fixture-core", "title": "Specific product", "weight": 1, "role": "core",
+                 "customer_type": "B2B", "markets": ["IN"]},
+            ],
+            "evidence": {"official_urls": [site + "/products"]},
+        }
+
+    def test_expands_a_full_top_25_then_reuses_verified_bucket_for_another_input(self):
+        with closing(db.connect(":memory:")) as con:
+            originals = ["Fixture Query", "Fixture Neighbor"] + [f"Stored Peer {i}" for i in range(26)]
+            for number, name in enumerate(originals, 1):
+                profile = self.profile(name)
+                company_id = con.execute(
+                    "INSERT INTO companies(sno,name,canonical_id,website) VALUES(?,?,?,?)",
+                    (number, name, db.canonical(name), profile["website"]),
+                ).lastrowid
+                con.execute("INSERT INTO catalog_profiles VALUES(?,?)", (company_id, json.dumps(profile)))
+                talent = {"skills": ["fixture skill"], "hiring_evidence": "observed"}
+                con.execute(
+                    "INSERT INTO observed_talent VALUES(?,?,?)", (company_id, "2026-11-25", json.dumps(talent)),
+                )
+            gateway_names = [{"name": f"Gateway Peer {i}"} for i in range(75)]
+            web_names = [f"Web Peer {i}" for i in range(20)]
+            by_name = {name: self.profile(name) for name in [*web_names, *(item["name"] for item in gateway_names)]}
+            by_name["Web Peer 0"] = {"name": "Web Peer 0", "unavailable": True}
+            with (
+                patch.object(providers, "llm_available", return_value=True),
+                patch.object(providers, "websearch_available", return_value=True),
+                patch.object(providers, "_llm_json", return_value=({"candidates": gateway_names}, "mock")) as llm,
+                patch.object(providers, "_websearch_discover", return_value=web_names) as web,
+                patch.object(providers, "enrich_company", side_effect=lambda _con, name, **_: by_name[name]),
+            ):
+                first = pipeline.results(con, pipeline.run(con, "Fixture Query"))
+                self.assertEqual(first["business_pool"], {
+                    "proposed_count": 75, "shortlist_count": 75, "target": 75,
+                })
+                self.assertEqual(len(first["business"]), 25)
+                self.assertEqual(len(first["talent"]), 25)
+                self.assertEqual([row["rank"] for row in first["additional"]["business"]], list(range(26, 76)))
+                self.assertEqual([row["rank"] for row in first["additional"]["talent"]], [26, 27])
+                stored = con.execute(
+                    "SELECT COUNT(*), COUNT(candidate_id) FROM results WHERE run_id=? AND track='business'",
+                    (first["run_id"],),
+                ).fetchone()
+                self.assertEqual(tuple(stored), (75, 75))
+                self.assertIn("base_score", first["business"][0]["features"])
+                self.assertEqual(first["business"][0]["features"]["core_offering_coverage"], 1)
+                cached_count = con.execute(
+                    """SELECT count(*) FROM peer_signals s JOIN companies c ON c.id=s.company_id
+                       WHERE s.track='business' AND s.signal='fixture-core'
+                         AND (c.name LIKE 'Gateway Peer %' OR c.name LIKE 'Web Peer %')"""
+                ).fetchone()[0]
+                self.assertEqual(cached_count, 49)
+                second = pipeline.results(con, pipeline.run(con, "Fixture Neighbor"))
+                self.assertEqual(second["business_pool"]["shortlist_count"], 75)
+                self.assertEqual(second["business_pool"]["proposed_count"], 0)
+                llm.assert_called_once()
+                web.assert_called_once()
+
+    def test_business_discovery_prioritizes_the_higher_weight_specific_offering(self):
+        profile = self.profile("Fixture Query")
+        self.assertIn("List up to 75", providers._discover_prompt(profile, "business", 0))
+        with patch.object(providers, "web_search", return_value=[]) as web:
+            providers._websearch_discover(None, profile["name"], profile=profile)
+        first_query = web.call_args_list[0].args[1]
+        self.assertIn("Specific product", first_query)
+        self.assertNotIn("Adjacent products", first_query)

@@ -5,9 +5,16 @@ const submit = document.querySelector('#go');
 const banner = document.querySelector('#banner');
 const progress = document.querySelector('.prog');
 const message = document.querySelector('#msg');
+const resultLists = {
+  business: {list: document.querySelector('#biz'), count: document.querySelector('#bcount')},
+  talent: {list: document.querySelector('#tal'), count: document.querySelector('#tcount')}
+};
+const initialResultCount = 25;
+const revealIntervalMs = 20_000;
 let items = [];
 let selected = -1;
 let searchTimer;
+let revealTimer;
 let searchVersion = 0;
 
 function hideSuggestions() {
@@ -94,76 +101,96 @@ function formatScore(value) {
   return typeof value === 'number' && Number.isFinite(value) ? value.toFixed(3) : null;
 }
 
-function renderList(id, countId, rows) {
-  const list = document.querySelector(id);
-  document.querySelector(countId).textContent = `${rows.length} / 25`;
-  list.replaceChildren();
-  if (!rows.length) {
+function resultCard(track, row) {
+  const item = document.createElement('div');
+  item.className = 'item' + (row.rank <= 3 ? ' top' : '');
+  const rank = document.createElement('div');
+  rank.className = 'rank';
+  rank.textContent = row.rank;
+  const content = document.createElement('div');
+  const heading = document.createElement('div');
+  heading.className = 'item-heading';
+  const name = document.createElement('span');
+  name.className = 'name';
+  name.textContent = row.name;
+  const score = document.createElement('span');
+  score.className = 'score';
+  score.textContent = `Score ${Number(row.score || 0).toFixed(3)}`;
+  heading.append(name, score);
+  content.append(heading);
+  const explanation = document.createElement('p');
+  explanation.className = 'ex';
+  explanation.textContent = row.explanation || '';
+  content.append(explanation);
+
+  const features = row.features || {};
+  const detailRows = track === 'business' ? [
+    ['Shared offerings', formatItems(features.shared_offerings)],
+    ['Offering overlap', formatScore(features.offering_overlap)],
+    ['Customer compatibility', formatScore(features.customer_sim)],
+    ['Market overlap', formatScore(features.market_overlap)],
+    ['BM25 text match', formatScore(features.bm25)],
+    ['Text similarity', formatScore(features.cosine)]
+  ] : [
+    ['Shared skills', formatItems(features.shared_skills)],
+    ['Skill overlap', formatScore(features.skill_overlap)],
+    ['Role mix similarity', formatScore(features.role_sim)],
+    ['Seniority similarity', formatScore(features.seniority_sim)],
+    ['Profile text similarity', formatScore(features.cosine)]
+  ];
+  const details = document.createElement('dl');
+  details.className = 'details';
+  detailRows.forEach(([label, value]) => {
+    if (value === null) return;
+    const detail = document.createElement('div');
+    const term = document.createElement('dt');
+    const description = document.createElement('dd');
+    term.textContent = label;
+    description.textContent = value;
+    detail.append(term, description);
+    details.append(detail);
+  });
+  content.append(details);
+  item.append(rank, content);
+  return item;
+}
+
+function updateCount(track, size) {
+  const {count} = resultLists[track];
+  const label = size > initialResultCount ? `${size} shown` : `${size} / ${initialResultCount}`;
+  if (count.textContent !== label) count.textContent = label;
+}
+
+function renderList(track, rows) {
+  const {list} = resultLists[track];
+  updateCount(track, rows.length);
+  if (rows.length) {
+    list.replaceChildren(...rows.map(row => resultCard(track, row)));
+  } else {
     const empty = document.createElement('div');
     empty.className = 'empty';
     empty.textContent = 'No qualifying companies yet.';
-    list.append(empty);
-    return;
+    list.replaceChildren(empty);
   }
-  rows.forEach(row => {
-    const item = document.createElement('div');
-    item.className = 'item' + (row.rank <= 3 ? ' top' : '');
-    const rank = document.createElement('div');
-    rank.className = 'rank';
-    rank.textContent = row.rank;
-    const content = document.createElement('div');
-    const heading = document.createElement('div');
-    heading.className = 'item-heading';
-    const name = document.createElement('span');
-    name.className = 'name';
-    name.textContent = row.name;
-    const score = document.createElement('span');
-    score.className = 'score';
-    score.textContent = `Score ${Number(row.score || 0).toFixed(3)}`;
-    heading.append(name, score);
-    content.append(heading);
-    if (row.confidence === 'low') {
-      const chip = document.createElement('span');
-      chip.className = 'chip';
-      chip.textContent = 'Low-confidence hiring evidence';
-      content.append(chip);
-    }
-    const explanation = document.createElement('p');
-    explanation.className = 'ex';
-    explanation.textContent = row.explanation || '';
-    content.append(explanation);
+}
 
-    const features = row.features || {};
-    const detailRows = id === '#biz' ? [
-      ['Shared offerings', formatItems(features.shared_offerings)],
-      ['Offering overlap', formatScore(features.offering_overlap)],
-      ['Customer compatibility', formatScore(features.customer_sim)],
-      ['Market overlap', formatScore(features.market_overlap)],
-      ['BM25 text match', formatScore(features.bm25)],
-      ['Text similarity', formatScore(features.cosine)]
-    ] : [
-      ['Shared skills', formatItems(features.shared_skills)],
-      ['Skill overlap', formatScore(features.skill_overlap)],
-      ['Role mix similarity', formatScore(features.role_sim)],
-      ['Seniority similarity', formatScore(features.seniority_sim)],
-      ['Profile text similarity', formatScore(features.cosine)]
-    ];
-    const details = document.createElement('dl');
-    details.className = 'details';
-    detailRows.forEach(([label, value]) => {
-      if (value === null) return;
-      const detail = document.createElement('div');
-      const term = document.createElement('dt');
-      const description = document.createElement('dd');
-      term.textContent = label;
-      description.textContent = value;
-      detail.append(term, description);
-      details.append(detail);
-    });
-    content.append(details);
-    item.append(rank, content);
-    list.append(item);
-  });
+function scheduleAdditionalResults(additional = {}) {
+  const tracks = Object.keys(resultLists);
+  const rounds = Math.max(...tracks.map(track => additional[track]?.length ?? 0));
+  if (!rounds) return;
+
+  let offset = 0;
+  function revealNext() {
+    for (const track of tracks) {
+      const row = additional[track]?.[offset];
+      if (row) {
+        resultLists[track].list.append(resultCard(track, row));
+        updateCount(track, row.rank);
+      }
+    }
+    if (++offset < rounds) revealTimer = setTimeout(revealNext, revealIntervalMs);
+  }
+  revealTimer = setTimeout(revealNext, revealIntervalMs);
 }
 
 async function poll(id) {
@@ -175,14 +202,15 @@ async function poll(id) {
     : data.status === 'incomplete' ? 'Search complete. At least one list has fewer than 25 qualifying matches.'
     : data.status === 'blocked' ? 'Search blocked.'
     : data.status === 'error' ? 'Search failed.' : 'Working — ' + (data.stage || 'searching');
-  renderList('#biz', '#bcount', data.business);
-  renderList('#tal', '#tcount', data.talent);
+  renderList('business', data.business);
+  renderList('talent', data.talent);
   setBanner(data.blocker, data.status === 'error');
   if (data.status === 'running') {
     setTimeout(() => poll(id).catch(showError), 650);
   } else {
     submit.disabled = false;
     progress.hidden = true;
+    scheduleAdditionalResults(data.additional);
   }
 }
 
@@ -195,17 +223,19 @@ function showError(error) {
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (submit.disabled) return;
   const company = query.value.trim();
   if (!company) {
     query.focus();
     return;
   }
+  clearTimeout(revealTimer);
   ++searchVersion;
   hideSuggestions();
   submit.disabled = true;
   setBanner('');
-  renderList('#biz', '#bcount', []);
-  renderList('#tal', '#tcount', []);
+  renderList('business', []);
+  renderList('talent', []);
   document.querySelector('#results-title').textContent = `Results for ${company}`;
   progress.hidden = false;
   document.querySelector('#pbar').style.width = '0%';
