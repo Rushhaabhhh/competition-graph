@@ -28,7 +28,7 @@ def _load_env():
 
 _load_env()
 DB_PATH = os.environ.get("PEERFINDER_DB") or DATABASE
-CONFIG_VERSION = "cfg-v4"
+CONFIG_VERSION = "cfg-v5"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS companies (
@@ -111,16 +111,6 @@ CREATE TABLE IF NOT EXISTS embedding_cache (
     vector BLOB NOT NULL,
     PRIMARY KEY (model_key, text_hash)
 );
-CREATE TABLE IF NOT EXISTS candidates (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    seed_company_id INTEGER,       -- discovery was triggered by this input
-    name TEXT, canonical_id TEXT,
-    bucket TEXT, market TEXT,
-    evidence_json TEXT, verified INTEGER, source TEXT,
-    created_at REAL
-);
-CREATE INDEX IF NOT EXISTS idx_cand_bucket ON candidates(bucket);
-CREATE INDEX IF NOT EXISTS idx_cand_market ON candidates(market);
 CREATE TABLE IF NOT EXISTS runs (
     id TEXT PRIMARY KEY,
     input_company_id INTEGER,

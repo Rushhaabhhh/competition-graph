@@ -9,7 +9,7 @@ import time
 import uuid
 
 import src.storage.db as db
-import src.profiling.evidence as evidence
+from src.discovery import verifier
 import src.discovery.inventory as inventory
 import src.discovery.providers as providers
 import src.ranking.rank as rank
@@ -65,6 +65,14 @@ def _persist_profile(con, p):
                    time.time()))
     con.commit()
     return cid_
+
+
+def _index_verified_business(con, company_id, profile, indexed):
+    """Publish verified offerings for later searches, including shortlisted overflow."""
+    approved = verifier.public_offerings(profile)
+    previous = verifier.public_offerings(indexed.get(company_id, {}))
+    if any(item not in previous for item in approved):
+        inventory.index_profile(con, company_id, "business", {**profile, "offerings": approved})
 
 
 def _store_results(con, run_id, input_id, track, rows, blocker, version):
@@ -186,35 +194,33 @@ def _run(con, input_name, run_id=None, *, mode, model):
         if (len(biz_ranked) >= business_target and not tal_block) or providers.budget_exhausted():
             break
 
-    if not ip.get("offerings"):
-        biz_block = "Business competitors: no specific offering evidence in the input profile."
+    if not verifier.public_offerings(ip, scoped=True):
+        biz_block = "Business competitors: no verified public offering for the input company."
     if not tal_ranked and not ip.get("skills"):
         tal_block = "Talent peers: no hiring-skill evidence in the input profile."
 
     _set(con, run_id, progress=0.85, stage="persisting")
     input_id = _persist_profile(con, ip)
-    shortlist_names = {db.canonical(row["name"]) for row in biz_ranked}
+    verified_business_names = {
+        db.canonical(profile["name"]) for profile, _ in verifier.business_pool(ip, profiles)
+    }
     indexed_business = {
-        row["company_id"] for row in con.execute("SELECT company_id FROM peer_evidence WHERE track='business'")
+        row["company_id"]: json.loads(row["record_json"])
+        for row in con.execute("SELECT company_id,record_json FROM peer_evidence WHERE track='business'")
     }
 
-    if ip.get("provider") == "websearch" and evidence.trusted_business(ip):
+    if verifier.public_offerings(ip, scoped=True):
         with con:
-            inventory.index_profile(con, input_id, "business", ip)
+            _index_verified_business(con, input_id, ip, indexed_business)
 
     result_names = {db.canonical(row["name"]) for row in [*biz_ranked, *tal_ranked]}
     for p in profiles:
         key = db.canonical(p["name"])
-        selected = key in result_names
-        verified_business = p.get("provider") == "websearch" and evidence.trusted_business(p)
-        company = db.get_company(con, p["name"]) if key in shortlist_names else None
-        new_bucket_member = key in shortlist_names and (not company or company["id"] not in indexed_business)
-        if selected or verified_business:
+        if key in result_names or key in verified_business_names:
             candidate_id = _persist_profile(con, p)
-            if verified_business or new_bucket_member:
+            if key in verified_business_names:
                 with con:
-                    inventory.index_profile(con, candidate_id, "business", p)
-    rank._persist_candidates(con, ip, [p for p in profiles if db.canonical(p["name"]) in result_names])
+                    _index_verified_business(con, candidate_id, p, indexed_business)
     _publish(biz_ranked, biz_block, tal_ranked, tal_block, final=True)
 
     messages = [item for item in (biz_block, tal_block) if item]

@@ -11,7 +11,7 @@ from urllib.request import urlopen
 import src.storage.db as db
 import src.hiring.jobs as jobs
 from src.hiring import smartrecruiters, workday
-from src.storage.paths import ROOT
+from src.storage.paths import CAREER_BOARDS
 
 
 def collect(con, manifest):
@@ -73,7 +73,7 @@ def collect_public_sample(con, row):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", type=Path, default=ROOT / "config/career_boards.json")
+    parser.add_argument("--manifest", type=Path, default=CAREER_BOARDS)
     parser.add_argument("--company", action="append", help="Collect a named employer, repeatable")
     args = parser.parse_args()
     manifest = json.loads(args.manifest.read_text())

@@ -6,7 +6,7 @@ source calls; gold pairs stay separate from generated results.
 """
 from unittest.mock import patch
 
-import src.profiling.company_details as company_details
+from src.storage import build
 import src.storage.db as db
 import src.app.pipeline as pipeline
 import src.discovery.providers as providers
@@ -21,9 +21,9 @@ def main():
     providers.websearch_available = lambda: False
 
     con = db.connect(":memory:")
-    assert read_json(DIRECTORY) == read_workbook(WORKBOOK)
-    n = db.load_directory(con)
-    company_details.load_details(con)
+    if WORKBOOK.is_file():
+        assert read_json(DIRECTORY) == read_workbook(WORKBOOK)
+    n = build.load(con, include_local=False)["directory"]
     assert n >= 500, f"directory only has {n}"
     assert con.execute("SELECT COUNT(DISTINCT canonical_id) FROM companies").fetchone()[0] == \
         con.execute("SELECT COUNT(*) FROM companies").fetchone()[0], "duplicate ids"

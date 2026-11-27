@@ -207,6 +207,7 @@ def main() -> None:
     if bool(args.source) != bool(args.identity_review):
         parser.error("--source and --identity-review must be supplied together")
     if args.source:
+        COMPANY_DETAILS.parent.mkdir(parents=True, exist_ok=True)
         export_details(args.source, args.identity_review, COMPANY_DETAILS)
     with closing(db.connect()) as con:
         db.load_directory(con)

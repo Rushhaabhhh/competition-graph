@@ -59,6 +59,7 @@ def main():
         con.row_factory = sqlite3.Row
         report = evaluate(con)
     if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     totals = report["totals"]
     required = totals["inputs"] if args.minimum_complete is None else args.minimum_complete

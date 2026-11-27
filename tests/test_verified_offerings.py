@@ -11,16 +11,19 @@ from src.storage import db
 class VerifiedOfferingsTest(TestCase):
     def test_uses_product_buyer_and_rejects_disjoint_product_markets(self):
         def profile(name, company_type, market):
-            return {"name": name, "provider": "offline", "customer_type": company_type,
+            site = f"https://{name.lower().replace(' ', '-')}.example"
+            return {"name": name, "website": site, "provider": "offline", "customer_type": company_type,
                     "offerings": [{"name": "checking", "weight": 1.0,
-                                   "customer_type": "B2C", "markets": [market]}]}
+                                   "customer_type": "B2C", "markets": [market], "industry": "Banking",
+                                   "title": "Checking account", "quote": "Personal checking account",
+                                   "source_kind": "reviewed_public", "source_url": site + "/checking"}]}
         results = rank.rank_business(profile("Input", "B2B", "US"), [
             profile("Same market", "B2C", "US"), profile("Other market", "B2B", "GB"),
         ])
         by_name = {result["name"]: result for result in results}
         self.assertTrue(by_name["Same market"]["qualifies"])
         self.assertEqual(by_name["Same market"]["features"]["market_overlap"], 1)
-        self.assertFalse(by_name["Other market"]["qualifies"])
+        self.assertNotIn("Other market", by_name)
 
     def test_import_preserves_eligibility_and_prefers_current_identity(self):
         con = db.connect(":memory:")

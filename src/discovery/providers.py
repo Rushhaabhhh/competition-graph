@@ -1,12 +1,11 @@
-"""Interchangeable enrichment/discovery providers (spec items 1, 3).
+"""Interchangeable sources for company discovery and enrichment.
 
 The seed and catalog supply local profiles. AI Gateway proposes candidates;
 Firecrawl supplies first-party company evidence or links to public job boards.
 Candidate proposals do not act as evidence for ranking.
 
 All raw responses are cached in SQLite by (provider, query, params).
-Model id is verified against the live /v1/models list, never trusted from
-memory (per project AGENTS.md).
+The gateway model is selected from its live model list.
 """
 import json
 import os
@@ -18,6 +17,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from itertools import zip_longest
 
+from src.discovery import verifier
 import src.profiling.company_details as company_details
 import src.storage.db as db
 import src.profiling.evidence as evidence
@@ -211,6 +211,7 @@ def web_search(con, query, limit=5, scrape=False):
 
 # Offering-tag synonyms for structuring free text into the controlled vocabulary.
 _OFFER_SYN = {
+    "brand-template-design": ["brand templates", "branded templates", "on-brand templates"],
     "crm": ["crm", "customer relationship management"],
     "sales-pipeline-crm": ["sales crm", "sales pipeline", "opportunity management"],
     "operations-performance-consulting": [
@@ -276,50 +277,52 @@ def _comparison_names(title):
     ]
 
 
-def _structure_from_text(name, text):
-    """Deterministically derive offering tags + features from scraped text.
-    ponytail: keyword match against the controlled vocab — no LLM needed to turn
-    web evidence into a weighted profile. Lower confidence than LLM/seed."""
-    low = text.lower()
-    offs, counts = [], {}
-    for tag, syns in _OFFER_SYN.items():
-        c = sum(len(re.findall(rf"(?<!\w){re.escape(term)}(?!\w)", low)) for term in syns)
-        if c:
-            counts[tag] = c
-    if "crm" not in counts:
-        counts.pop("sales-pipeline-crm", None)
-    if counts:
-        # drop weakly-attested tags (single stray mention) to cut noise
-        top = max(counts.values())
-        counts = {t: c for t, c in counts.items() if c >= 2 and c >= 0.25 * top}
-    if not counts:
-        return None  # no verifiable offering evidence -> drop
-    top = max(counts.values())
-    for tag, c in sorted(counts.items(), key=lambda kv: -kv[1]):
-        offs.append({"name": tag, "weight": round(0.4 + 0.6 * c / top, 2),
-                     "role": "core" if c >= 0.5 * top else "adjacent"})
-    ct = ("B2B2C" if ("b2b" in low or "enterprise" in low) and ("consumer" in low or "b2c" in low)
-          else "B2B" if ("b2b" in low or "enterprise" in low or "business" in low)
-          else "B2C" if ("consumer" in low or "b2c" in low) else None)
-    bm = ("subscription" if "subscription" in low or "saas" in low
-          else "transaction" if "transaction" in low or "per-transaction" in low
-          else "license" if "license" in low else None)
-    geo = ["Global"] if ("global" in low or "worldwide" in low) else []
-    sector = {
-        "business-broadband": "Telecommunications and media",
-        "1.0.0-pilot/it_services_delivery": "IT services",
-        "1.0.0-pilot/mobility_cab_aggregator": "Mobility",
-        "1.0.0-pilot/health_diagnostics": "Healthcare",
-        "1.0.0-pilot/mobility_freight": "Logistics",
-    }.get(offs[0]["name"], "Technology")
-    return {
-        "name": name, "aka": [], "sector": sector,
-        "industry": offs[0]["name"] if offs else None, "offering": offs[0]["name"] if offs else None,
-        "offerings": offs[:8], "capabilities": [o["name"] for o in offs[:5]],
-        "customer_type": ct, "business_model": bm, "geography": geo, "scale": {},
-        "skills": [], "roles": {}, "seniority": {}, "career_site": None,
-        "confidence": 0.4, "evidence": "websearch: " + name,
-    }
+# A generic word or an integration mention cannot verify a live offering.
+_PUBLIC_PRODUCT_TERMS = {
+    "e-signature": ["e-signature", "esignature", "electronic signature"],
+    "payments": ["payment processing", "payment gateway"],
+    "database": ["document database", "relational database", "database service"],
+    "brand-template-design": ["brand templates", "branded templates", "on-brand templates"],
+    "customer-support": ["help desk", "helpdesk", "service desk software"],
+}
+_B2B = re.compile(r"\b(?:b2b|enterprises?|businesses|companies|merchants|teams)\b", re.I)
+_B2C = re.compile(r"\b(?:b2c|consumers?|individuals|personal use)\b", re.I)
+_INDIRECT = re.compile(
+    r"\b(?:alternatives?|compare|compared|competitors?|integrat(?:e|es|ion) with|"
+    r"connect(?:s)? to|powered by|partners? with|does not offer)\b", re.I,
+)
+
+
+def _product_offerings(hits):
+    """Extract first-party product claims from separate page headings and excerpts."""
+    offerings = {}
+    for hit in hits:
+        url, title = hit.get("url"), hit.get("title")
+        excerpt = hit.get("description") or ""
+        if (not verifier.public_offering_url(url) or not verifier.product_heading(title)
+                or not isinstance(excerpt, str) or _INDIRECT.search(title + " " + excerpt)):
+            continue
+        buyer_text = title + " " + excerpt
+        b2b, b2c = _B2B.search(buyer_text), _B2C.search(buyer_text)
+        if bool(b2b) == bool(b2c):
+            continue
+        for tag, aliases in _OFFER_SYN.items():
+            if tag in verifier.RETRIEVAL_ONLY:
+                continue
+            terms = _PUBLIC_PRODUCT_TERMS.get(tag, [term for term in aliases if len(term.split()) > 1])
+            for term in terms:
+                pattern = rf"(?<!\w){re.escape(term)}s?(?!\w)"
+                if not re.search(pattern, title, re.I) or not re.search(pattern, excerpt, re.I):
+                    continue
+                offerings.setdefault(tag, {
+                    "name": tag, "weight": 1.0, "role": "core",
+                    "title": title, "quote": excerpt[:280], "source_url": url,
+                    "source_kind": "public_product_page",
+                    "customer_type": "B2B" if b2b else "B2C",
+                    "industry": tag.rsplit("/", 1)[-1].replace("-", " ").replace("_", " "),
+                })
+                break
+    return list(offerings.values())
 
 
 def _websearch_enrich(con, name, website=None):
@@ -328,16 +331,18 @@ def _websearch_enrich(con, name, website=None):
     if domain:
         query += f" site:{domain}"
     hits = evidence.official_hits(name, web_search(con, query, limit=3, scrape=True), website)
-    if not hits:
+    offers = _product_offerings(hits)
+    if not offers:
         return None
-    text = " ".join(f"{h['title']} {h['description']} {h['markdown']}" for h in hits)
-    profile = _structure_from_text(name, text)
-    if profile:
-        profile.update(
-            provider="websearch", website=website or "https://" + evidence.host(hits[0]["url"]),
-            evidence={"official_urls": [h["url"] for h in hits]},
-        )
-    return profile
+    first = offers[0]
+    return {
+        "name": name, "provider": "websearch",
+        "website": website or "https://" + evidence.host(first["source_url"]),
+        "industry": first["industry"], "offering": first["title"],
+        "offerings": offers, "customer_type": first["customer_type"], "confidence": 0.4,
+        "skills": [], "roles": {}, "seniority": {},
+        "evidence": {"official_urls": sorted({offer["source_url"] for offer in offers})},
+    }
 
 
 def _websearch_hiring(con, name, website=None):
@@ -350,9 +355,11 @@ def _websearch_hiring(con, name, website=None):
 
 def _business_offerings(profile):
     """Select specific weighted labels, highest weight first, for discovery."""
-    offerings = [
+    offerings = verifier.public_offerings(profile, scoped=True) or [
         item for item in profile.get("offerings", [])
         if item.get("weight", 0) > 0 and not item.get("is_unspecified")
+        and item["name"] not in verifier.RETRIEVAL_ONLY
+        and (not profile.get("direct_competitor_scope") or item["name"] in profile["direct_competitor_scope"])
     ]
     return sorted(offerings, key=lambda item: (
         -item["weight"], item.get("role") != "core", item["name"],
@@ -379,7 +386,7 @@ def _websearch_discover(con, name, *, profile=None, track="business", round_numb
         offering = _offering_phrase(primary) if primary else offering
         buyer = primary.get("customer_type") or context.get("customer_type") or ""
         market = next(iter(primary.get("markets") or context.get("geography") or []), "")
-        industry = context.get("industry") or ""
+        industry = primary.get("industry") or context.get("industry") or ""
         details = context.get("company_details", {})
         specialties = " ".join(details.get("specialties", [])[:2])
         if round_number == 0:
@@ -446,7 +453,7 @@ def enrich_company(con, name, aka=None, force=False, *, prefer_talent=False, dia
     """Build evidence from official business pages or a public board, with separate caches."""
     company = db.get_company(con, name)
     website = company_details.enrichment_website(con, company) if company else None
-    params = {"taxonomy": seed.TAXONOMY_VERSION, "evidence_version": 1, "track": "talent" if prefer_talent else "business"}
+    params = {"taxonomy": seed.TAXONOMY_VERSION, "evidence_version": 1 if prefer_talent else 2, "track": "talent" if prefer_talent else "business"}
     if (company["website"] if company else None) != website:
         params["identity_website"] = website
     if not force:
@@ -458,7 +465,7 @@ def enrich_company(con, name, aka=None, force=False, *, prefer_talent=False, dia
             return {"name": name, "unavailable": True, "provider": "none", "confidence": 0.0}
 
     rec = _offline_profile(name, aka)
-    if rec:
+    if rec and prefer_talent:
         return {**rec, "provider": "offline"}
     if websearch_available():
         try:
@@ -488,7 +495,7 @@ def discover_candidates(
     if allow_web:
         prompt = _discover_prompt(profile, track, round_number)
         params.update(
-            cache_version=6 if track == "business" else 5,
+            cache_version=7 if track == "business" else 5,
             gateway=llm_available(), firecrawl=websearch_available(),
             track=track, round=round_number, offering=profile.get("offering"),
             markets=(profile.get("geography") or [])[:6],
@@ -596,23 +603,3 @@ def _discover_prompt(profile, track, round_number):
         f'skills {profile.get("skills", [])[:8]}.{source_note}{bucket_note} {focus} '
         'Return JSON {"candidates":[{"name":...}]}. Real companies only; no duplicates.'
     )
-
-
-if __name__ == "__main__":
-    # offline self-check for the web-text parser + candidate extractor (no network)
-    p = _structure_from_text("Acme", "Acme is a global B2B SaaS CRM platform. The CRM "
-                             "pairs a help desk and ticketing with analytics dashboards and "
-                             "reporting. Help desk and CRM plans are subscription-priced.")
-    tags = {o["name"] for o in p["offerings"]}
-    assert {"crm", "customer-support", "analytics"} <= tags, tags
-    assert p["customer_type"] == "B2B" and p["business_model"] == "subscription"
-    assert p["geography"] == ["Global"] and p["confidence"] == 0.4
-    assert _structure_from_text("X", "nothing relevant here") is None
-    # candidate extraction drops noise + the query term
-    hits = [{"title": "Top 10 Salesforce Competitors: HubSpot, Zoho CRM, Pipedrive",
-             "description": "Best alternatives to Salesforce in 2026", "url": "", "markdown": ""}]
-    import unittest.mock as mock
-    with mock.patch(__name__ + ".web_search", return_value=hits):
-        got = _websearch_discover(None, "Salesforce")
-    assert "HubSpot" in got and "Salesforce" not in got and "Top" not in got, got
-    print("providers self-check ok:", tags, "| discovered:", got)

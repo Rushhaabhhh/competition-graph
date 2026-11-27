@@ -2,8 +2,6 @@
 
 import json
 from contextlib import closing
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -51,7 +49,7 @@ class ProviderExpansionTests(TestCase):
                 pipeline.run(con, "Stripe")
             self.assertEqual(gateway.call_count, 6)
             self.assertIn("AI Gateway discovery failed (TimeoutError).", first["blocker"])
-            self.assertIn("Business competitors: 2 of 25 qualified.", first["blocker"])
+            self.assertIn("Business competitors: no verified public offering", first["blocker"])
             self.assertEqual(first["status"], "incomplete")
 
     def test_gateway_model_lookup_rejection_disables_calls_for_process(self):
@@ -141,17 +139,13 @@ class SearchLatencyTests(TestCase):
     def test_missing_input_skills_skip_talent_candidates_and_publish_local_results(self):
         with closing(db.connect(":memory:")) as con:
             db.load_directory(con)
-            import src.profiling.catalog as catalog
-            from src.storage.paths import ROOT
 
-            # Keep this latency regression independent of the growing live catalog.
-            names = {"Infosys", "Wipro", "Snowflake", "BSNL", "Bharti Airtel",
-                     "Reliance Jio", "Vodafone Idea", "Razorpay", "Ola Electric", "Rolls-Royce"}
-            rows = json.loads((ROOT / "config/reviewed_company_profiles.json").read_text())
-            with TemporaryDirectory() as directory:
-                fixture = Path(directory) / "profiles.json"
-                fixture.write_text(json.dumps([row for row in rows if row["name"] in names]))
-                catalog.import_reviewed(con, fixture)
+            # The latency test uses fixed product claims rather than the growing catalog.
+            for name in ("BSNL", "Bharti Airtel", "Reliance Jio", "Vodafone Idea"):
+                company_id = db.get_company(con, name)["id"]
+                profile = BusinessShortlistTests.profile(name)
+                con.execute("INSERT INTO catalog_profiles VALUES(?,?)", (company_id, json.dumps(profile)))
+            con.commit()
 
             def discover(_con, _profile, **kwargs):
                 provisional = pipeline.results(con, "fixture")
@@ -186,7 +180,9 @@ class BusinessShortlistTests(TestCase):
             "offerings": [
                 {"name": "fixture-adjacent", "title": "Adjacent products", "weight": 0.2, "role": "adjacent"},
                 {"name": "fixture-core", "title": "Specific product", "weight": 1, "role": "core",
-                 "customer_type": "B2B", "markets": ["IN"]},
+                 "customer_type": "B2B", "markets": ["IN"], "industry": "Fixture industry",
+                 "source_kind": "public_product_page", "source_url": site + "/products",
+                 "quote": "Specific product for businesses"},
             ],
             "evidence": {"official_urls": [site + "/products"]},
         }

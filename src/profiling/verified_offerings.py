@@ -5,13 +5,12 @@ import json
 from src.discovery import inventory
 from src.profiling import evidence
 from src.storage import db
-from src.storage.paths import DATA
+from src.storage.paths import VERIFIED_OFFERINGS
 
-SOURCE = DATA / "verified_offerings.json"
 CUSTOMERS = {"B2B", "B2C", "B2B2C"}
 
 
-def load(con, path=SOURCE):
+def load(con, path=VERIFIED_OFFERINGS):
     """Merge specific offerings into the catalog, keyed by directory ID or domain."""
     if not path.exists():
         return 0
@@ -51,6 +50,13 @@ def load(con, path=SOURCE):
                 company_id = company["id"]
             prior = con.execute("SELECT record_json FROM catalog_profiles WHERE company_id=?", (company_id,)).fetchone()
             record = json.loads(prior[0]) if prior else {}
+            if "direct_competitor_scope" in profile:
+                scope = profile["direct_competitor_scope"]
+                if not isinstance(scope, list) or not scope or any(
+                    tag not in {item["name"] for item in offerings} for tag in scope
+                ):
+                    raise ValueError(f"Invalid direct competitor scope for {name}")
+                record["direct_competitor_scope"] = scope
             first = offerings[0]
             for key, fallback in (
                 ("name", name), ("website", website), ("sector", first["industry"]),
@@ -66,9 +72,9 @@ def load(con, path=SOURCE):
             for item in offerings:
                 previous = by_tag.get(item["name"], {})
                 by_tag[item["name"]] = {
-                    **previous, **item,
-                    "weight": previous.get("weight", 1.0 if not by_tag else 0.7),
-                    "role": previous.get("role", "core" if not by_tag else "adjacent"),
+                    **previous, **item, "source_kind": "reviewed_public",
+                    "weight": previous.get("weight", item.get("weight", 1.0 if not by_tag else 0.7)),
+                    "role": previous.get("role", item.get("role", "core" if not by_tag else "adjacent")),
                 }
             record["offerings"] = list(by_tag.values())
             proof = record.get("evidence")

@@ -10,6 +10,7 @@ import src.profiling.company_details as company_details
 import src.storage.db as db
 import src.profiling.evidence as evidence
 import src.discovery.inventory as inventory
+from src.discovery import verifier
 
 # Translate only equivalent offerings. Broader industry labels remain context.
 OFFERING_MAP = {
@@ -226,10 +227,10 @@ def main():
     """Import normalized input and verified external profiles into the local catalog."""
     parser = argparse.ArgumentParser(description=__doc__)
     from src.profiling import verified_offerings
-    from src.storage.paths import ROOT
+    from src.storage.paths import REVIEWED_PROFILES
 
     parser.add_argument("source", nargs="?", type=Path)
-    parser.add_argument("--reviewed", type=Path, default=ROOT / "config/reviewed_company_profiles.json")
+    parser.add_argument("--reviewed", type=Path, default=REVIEWED_PROFILES)
     args = parser.parse_args()
     with closing(db.connect()) as con:
         db.load_directory(con)
@@ -295,9 +296,16 @@ def local_pool(con, input_name: str) -> list[dict]:
         key = db.canonical(company["name"])
         current = pool.get(key, {"name": company["name"], "offerings": [], "skills": []})
         if track == "business":
-            existing_offerings = {offering["name"] for offering in current["offerings"]}
-            more = [offer for offer in record.get("offerings", []) if offer["name"] not in existing_offerings]
-            merged = {**record, **current, "offerings": [*current["offerings"], *more]}
+            offers = {offering["name"]: offering for offering in current["offerings"]}
+            verified = {offering["name"] for offering in verifier.public_offerings(current)}
+            cached_public = {offering["name"]: offering for offering in verifier.public_offerings(record)}
+            current_site, cached_site = (evidence.host(item.get("website")) for item in (current, record))
+            if not current_site or evidence.same_site(current_site, cached_site):
+                for offer in record.get("offerings", []):
+                    tag = offer["name"]
+                    if tag not in offers or (tag in cached_public and tag not in verified):
+                        offers[tag] = offer
+            merged = {**record, **current, "offerings": list(offers.values())}
             # A hiring-only profile must not erase first-party business metadata.
             for field in ("website", "industry", "sector", "customer_type", "geography", "evidence", "provider"):
                 if not current.get(field) and record.get(field):

@@ -6182,9 +6182,29 @@
         "source_url": "https://www.adobe.com/products/photoshop.html",
         "quote": "Official Adobe Photoshop",
         "markets": []
+      },
+      {
+        "name": "brand-template-design",
+        "title": "Adobe Express for Business",
+        "customer_type": "B2B",
+        "industry": "Creative software",
+        "source_url": "https://business.adobe.com/products/express-business.html",
+        "quote": "customizable templates, shared brand assets, and integrated approval workflows",
+        "markets": [],
+        "role": "core",
+        "weight": 1.0,
+        "buyer_segments": [
+          "Brand and marketing teams"
+        ],
+        "use_cases": [
+          "Create branded marketing assets from reusable team templates"
+        ]
       }
     ],
-    "directory_id": 2
+    "directory_id": 2,
+    "direct_competitor_scope": [
+      "brand-template-design"
+    ]
   },
   {
     "name": "Canva",
@@ -6198,6 +6218,23 @@
         "source_url": "https://www.canva.com/photo-editor/",
         "quote": "Free Online Photo Editor",
         "markets": []
+      },
+      {
+        "name": "brand-template-design",
+        "title": "Canva custom brand templates",
+        "customer_type": "B2B",
+        "industry": "Creative software",
+        "source_url": "https://www.canva.com/business/features/team-templates/",
+        "quote": "Design shared templates so your team can quickly create on-brand content.",
+        "markets": [],
+        "role": "core",
+        "weight": 1.0,
+        "buyer_segments": [
+          "Brand and marketing teams"
+        ],
+        "use_cases": [
+          "Create branded marketing assets from reusable team templates"
+        ]
       }
     ]
   },
@@ -8132,6 +8169,23 @@
         "source_url": "https://www.figma.com/design/",
         "quote": "Design and prototype in one place",
         "markets": []
+      },
+      {
+        "name": "brand-template-design",
+        "title": "Figma Buzz",
+        "customer_type": "B2B",
+        "industry": "Creative software",
+        "source_url": "https://www.figma.com/buzz/",
+        "quote": "Design marketing templates your whole team can build on",
+        "markets": [],
+        "role": "core",
+        "weight": 1.0,
+        "buyer_segments": [
+          "Brand and marketing teams"
+        ],
+        "use_cases": [
+          "Create branded marketing assets from reusable team templates"
+        ]
       }
     ]
   },
@@ -8682,6 +8736,50 @@
         ],
         "observed_date": "2026-11-26",
         "qualification_status": "pending_existing_matcher_and_review"
+      }
+    ]
+  },
+  {
+    "name": "Marq",
+    "website": "https://www.marq.com/",
+    "directory_id": null,
+    "offerings": [
+      {
+        "name": "brand-template-design",
+        "title": "Marq Content Design",
+        "customer_type": "B2B",
+        "industry": "Creative software",
+        "source_url": "https://www.marq.com/pages/platform/content-design/",
+        "quote": "Help your teams produce impactful, on-brand content",
+        "markets": [],
+        "buyer_segments": [
+          "Brand and marketing teams"
+        ],
+        "use_cases": [
+          "Create branded marketing assets from reusable team templates"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Visme",
+    "website": "https://www.visme.co/",
+    "directory_id": null,
+    "offerings": [
+      {
+        "name": "brand-template-design",
+        "title": "Visme Brand Templates",
+        "customer_type": "B2B",
+        "industry": "Creative software",
+        "source_url": "https://support.visme.co/brand-templates/",
+        "quote": "a ready-to-use, on-brand starting point for your team",
+        "markets": [],
+        "buyer_segments": [
+          "Brand and marketing teams"
+        ],
+        "use_cases": [
+          "Create branded marketing assets from reusable team templates"
+        ]
       }
     ]
   }

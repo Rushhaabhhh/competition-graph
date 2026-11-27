@@ -12,10 +12,10 @@ from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 
 from src.profiling.company_details import business_context
-from src.storage.paths import DATA, ROOT
+from src.storage.paths import DATA, SEMANTIC_SETTINGS
 
 MODES = ("baseline", "dense", "cross-encoder")
-SETTINGS = ROOT / "config/semantic_ranking.json"
+SETTINGS = SEMANTIC_SETTINGS
 DOCUMENT_VERSION = 1
 
 

@@ -1,7 +1,7 @@
-.PHONY: setup benchmark-semantic web test hiring coverage
+.PHONY: setup models build directory web hiring coverage benchmark-semantic test
 
 PYTHON := .venv/bin/python
-MIN_COMPLETE ?= 300
+MIN_COMPLETE ?= 0
 
 setup: $(PYTHON)
 	$(PYTHON) -m pip install -r requirements.txt
@@ -14,8 +14,14 @@ $(PYTHON):
 		uv venv --python 3.12 --seed .venv; \
 	fi
 
-benchmark-semantic:
-	$(PYTHON) -m src.ranking.benchmark
+models:
+	$(PYTHON) -m src.ranking.semantic
+
+build:
+	$(PYTHON) -m src.storage.build
+
+directory:
+	$(PYTHON) -m src.profiling.directory
 
 web:
 	$(PYTHON) -m src.app.server
@@ -23,8 +29,11 @@ web:
 hiring:
 	$(PYTHON) -m src.hiring.careers
 
-coverage:
-	$(PYTHON) -m src.ranking.coverage --output data/coverage.json --minimum-complete $(MIN_COMPLETE)
+coverage: build
+	$(PYTHON) -m src.ranking.coverage --output data/reports/coverage.json --minimum-complete $(MIN_COMPLETE)
+
+benchmark-semantic: build
+	$(PYTHON) -m src.ranking.benchmark --output data/reports/semantic_benchmark.json
 
 test:
 	$(PYTHON) -m unittest discover -s tests

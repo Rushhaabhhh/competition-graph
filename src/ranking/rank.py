@@ -1,21 +1,10 @@
-"""Ranking engine (spec items 2, 4, 5, 6).
+"""Score verified business offerings and observed or curated hiring profiles.
 
-Business competitors: weighted offering overlap + customer/market overlap +
-BM25 + local TF-IDF cosine, combined by a deterministic reranker. Requires
-evidence of a substitutable offering for comparable customers.
-
-Talent peers: role/skill fit (idf-discounted skills) + role/seniority mix
-similarity. Directed mobility-flow graph + PageRank tier are used only where
-authorized aggregate flow data exists; absent that, hiring-profile similarity
-is used and confidence is reported lower (spec item 6).
-
-Local models add dense similarity and cross-encoder scores to the same
-eligible candidate lists.
+Business uses offering, buyer, market, and text similarity. Talent uses
+skill, role, and seniority overlap. Optional local models rerank each track.
 """
-import json
 import math
 import re
-import time
 from collections import Counter
 
 import src.profiling.catalog as catalog
@@ -23,6 +12,7 @@ import src.profiling.company_details as company_details
 import src.storage.db as db
 import src.profiling.evidence as evidence
 import src.discovery.providers as providers
+from src.discovery import verifier
 
 CONFIG = {
     "business": {"offering": 0.40, "customer": 0.12, "market": 0.10, "bm25": 0.18, "cosine": 0.20},
@@ -113,12 +103,6 @@ def _set_jaccard(a, b):
     return len(a & b) / len(a | b)
 
 
-def _customer_sim(a, b):
-    if a not in {"B2B", "B2C", "B2B2C"} or b not in {"B2B", "B2C", "B2B2C"}:
-        return 0.0
-    return 1.0 if a == b else (0.5 if "B2B" in (a, b) and "B2B2C" in (a, b) else 0.0)
-
-
 # ---------- pool ----------
 
 def _extend_profile(local, remote):
@@ -127,7 +111,11 @@ def _extend_profile(local, remote):
     if not remote or remote.get("unavailable"):
         return local
     merged = {**local}
-    if not local.get("offerings"):
+    same_identity = (
+        not local.get("website") or not remote.get("website")
+        or evidence.same_site(evidence.host(local["website"]), evidence.host(remote["website"]))
+    )
+    if same_identity and not local.get("offerings"):
         for key in ("offerings", "offering", "sector", "industry", "customer_type", "business_model", "capabilities", "evidence"):
             if remote.get(key):
                 merged[key] = remote[key]
@@ -136,6 +124,17 @@ def _extend_profile(local, remote):
                 merged[field] = remote[field]
         if remote.get("geography"):
             merged["geography"] = sorted(set(local.get("geography", [])) | set(remote["geography"]))
+    if same_identity and remote.get("offerings"):
+        verified = verifier.public_offerings(remote)
+        if verified:
+            if not merged.get("website"):
+                merged["website"] = remote["website"]
+            by_tag = {item["name"]: item for item in merged.get("offerings", [])}
+            existing_verified = {item["name"] for item in verifier.public_offerings(merged)}
+            for item in verified:
+                if item["name"] not in existing_verified:
+                    by_tag[item["name"]] = {**by_tag.get(item["name"], {}), **item}
+            merged["offerings"] = list(by_tag.values())
     if not local.get("skills") and remote.get("skills") and local.get("hiring_evidence") != "observed":
         for field in (
             "skills", "roles", "seniority", "hiring_evidence", "hiring_source_url",
@@ -159,18 +158,23 @@ def build_pool(con, input_name, allow_web=False, diagnostics=None, *, track="bus
         ip = input_profile
     if ip is None:
         ip = {"name": input_name, "offerings": [], "skills": []}
-    field = "offerings" if track == "business" else "skills"
+
+    def has_evidence(profile):
+        if track == "business":
+            return bool(verifier.public_offerings(profile, scoped=True))
+        return bool(profile.get("skills"))
+
     if allow_web:
         if attempted is None:
             attempted = set()
-        if not ip.get(field) and key not in attempted:
+        if not has_evidence(ip) and key not in attempted:
             attempted.add(key)
             remote = providers.enrich_company(con, input_name, prefer_talent=track == "talent", diagnostics=diagnostics)
             ip = _extend_profile(ip, remote)
-        if not ip.get(field) or providers.budget_exhausted():
+        if providers.budget_exhausted() or (track == "talent" and not has_evidence(ip)):
             return ip, unique_candidates(ip, local.values())
         def needs_enrichment(candidate_id):
-            return candidate_id != key and candidate_id not in attempted and not local.get(candidate_id, {}).get(field)
+            return candidate_id != key and candidate_id not in attempted and not has_evidence(local.get(candidate_id, {}))
 
         pending = business_leads if track == "business" else None
         if pending is None or not any(needs_enrichment(candidate_id) for candidate_id in pending):
@@ -221,41 +225,13 @@ def unique_candidates(ip, candidates):
     return pool
 
 
-def _persist_candidates(con, ip, profiles):
-    seed_co = db.get_company(con, ip["name"])
-    sid = seed_co["id"] if seed_co else None
-    for p in profiles:
-        con.execute(
-            """INSERT INTO candidates(seed_company_id,name,canonical_id,bucket,market,
-               evidence_json,verified,source,created_at) VALUES(?,?,?,?,?,?,?,?,?)""",
-            (sid, p["name"], db.canonical(p["name"]), p.get("industry"),
-             (p.get("geography") or ["?"])[0], json.dumps(p.get("evidence")),
-             1, p.get("provider", "?"), time.time()))
-    con.commit()
-
-
 # ---------- business ranking ----------
 
-def _shared_offers(left, right):
-    """Compare the buyer and known markets for each offering the companies share."""
-    candidates = {offer["name"]: offer for offer in right.get("offerings", [])}
-    matches = []
-    for offer in left.get("offerings", []):
-        if (peer := candidates.get(offer["name"])) is None:
-            continue
-        markets = set(offer.get("markets") or [])
-        peer_markets = set(peer.get("markets") or [])
-        if markets and peer_markets and not markets & peer_markets:
-            continue
-        left_buyer = offer.get("customer_type") or left.get("customer_type")
-        right_buyer = peer.get("customer_type") or right.get("customer_type")
-        if compatibility := _customer_sim(left_buyer, right_buyer):
-            matches.append((offer["name"], compatibility, left_buyer, right_buyer, _set_jaccard(markets, peer_markets)))
-    return matches
-
-
 def rank_business(ip, profiles):
-    corpus = [_doc(ip, business=True)] + [_doc(p, business=True) for p in profiles]
+    eligible = list(verifier.business_pool(ip, profiles))
+    if not eligible:
+        return []
+    corpus = [_doc(ip, business=True)] + [_doc(p, business=True) for p, _ in eligible]
     idf, _, _ = _idf(corpus)
     avgdl = sum(len(d) for d in corpus) / len(corpus)
     qdoc = _doc(ip, business=True)
@@ -265,29 +241,27 @@ def rank_business(ip, profiles):
     core = {item["name"]: ia[item["name"]] for item in ip.get("offerings", []) if item.get("role") == "core"}
     core_weight = sum(core.values())
     scored = []
-    for p in profiles:
+    for p, matches in eligible:
         d = _doc(p, business=True)
         off = _weighted_overlap(ia, _wtags(p))
-        matches = _shared_offers(ip, p)
-        best = max(matches, key=lambda row: (row[1], row[4]), default=None)
-        cust = best[1] if best else _customer_sim(ip.get("customer_type"), p.get("customer_type"))
-        mkt = max(_set_jaccard(ip.get("geography"), p.get("geography")), best[4] if best else 0.0)
+        best = max(matches, key=lambda match: (match.buyer_compatibility, match.market_overlap))
+        cust = best.buyer_compatibility
+        mkt = max(_set_jaccard(ip.get("geography"), p.get("geography")), best.market_overlap)
         bm = _bm25(qdoc, d, idf, avgdl, CONFIG["k1"], CONFIG["b"])
         cos = _cosine(qvec, _tfidf_vec(d, idf))
         bm_n = bm / (bm + 3.0)  # squash to 0-1
         score = (w["offering"] * off + w["customer"] * cust + w["market"] * mkt +
                  w["bm25"] * bm_n + w["cosine"] * cos)
-        shared = sorted((match[0] for match in matches), key=lambda t: (-(ia[t] + _wtags(p)[t]), t))
+        shared = sorted((match.query["name"] for match in matches), key=lambda t: (-(ia[t] + _wtags(p)[t]), t))
         core_coverage = sum(core.get(tag, 0) for tag in shared) / core_weight if core_weight else 0.0
-        buyer_a, buyer_b = best[2:4] if best else (ip.get("customer_type"), p.get("customer_type"))
-        # spec: require evidence of a substitutable offering for comparable customers
-        qualifies = bool(shared) and cust > 0 and evidence.trusted_business(ip) and evidence.trusted_business(p)
+        buyer_a, buyer_b = best.query["customer_type"], best.candidate["customer_type"]
         expl = (f"Shares {len(shared)} offering(s): {', '.join(shared[:4]) or '—'}; "
                 f"{buyer_a or '?'}↔{buyer_b or '?'} customers; "
                 f"offering-overlap {off:.2f}, text-cosine {cos:.2f}.")
-        scored.append({"name": p["name"], "score": round(score, 4), "qualifies": qualifies,
+        scored.append({"name": p["name"], "score": round(score, 4), "qualifies": True,
                        "explanation": expl,
-                       "features": {"offering_overlap": round(off, 3),
+                       "features": {"verified_offerings": [match.proof() for match in matches],
+                                    "offering_overlap": round(off, 3),
                                     "customer_sim": cust, "market_overlap": round(mkt, 3),
                                     "bm25": round(bm_n, 3), "cosine": round(cos, 3),
                                     "shared_offerings": shared[:6],

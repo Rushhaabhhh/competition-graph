@@ -15,11 +15,11 @@ from time import perf_counter
 
 from src.ranking import rank, semantic
 from src.storage import db
-from src.storage.paths import DATA, ROOT
+from src.storage.paths import EVALUATION
 
 TRACKS = ("business", "talent")
 TARGET = rank.CONFIG["target"]
-REFERENCE = ROOT / "config/semantic_benchmark.csv"
+REFERENCE = EVALUATION / "semantic_benchmark.csv"
 
 
 def _load_grades(path):
@@ -128,12 +128,14 @@ def main():
     """Run the benchmark without writing to the application database."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--grades", type=Path, default=REFERENCE, help="CSV with seed,candidate,kind,label columns")
-    parser.add_argument("--inputs", type=Path, default=DATA / "priority_results.json")
+    parser.add_argument("--inputs", type=Path, help="Optional JSON file with a companies list")
     parser.add_argument("--output", type=Path, help="Write per-query rankings and summary to JSON")
     args = parser.parse_args()
     grades, graded_inputs = _load_grades(args.grades)
-    names = {db.canonical(row["name"]): row["name"] for row in json.loads(args.inputs.read_text())["companies"]}
-    names.update(graded_inputs)
+    names = dict(graded_inputs)
+    if args.inputs:
+        names.update({db.canonical(row["name"]): row["name"]
+                      for row in json.loads(args.inputs.read_text())["companies"]})
     if not names:
         parser.error("At least one input company is required")
     uri = Path(db.DB_PATH).resolve().as_uri() + "?mode=ro"
@@ -143,6 +145,7 @@ def main():
         snapshot.execute("DELETE FROM embedding_cache")
         report = compare(snapshot, list(names.values()), grades)
     if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: value for key, value in report.items() if key != "per_query"}, indent=2))
 
