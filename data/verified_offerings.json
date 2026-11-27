@@ -85,6 +85,24 @@
         "source_url": "https://www.akamai.com/cloud",
         "quote": "Akamai Cloud",
         "markets": []
+      },
+      {
+        "name": "web-application-firewall",
+        "title": "Akamai App & API Protector",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.akamai.com/products/app-and-api-protector",
+        "quote": "web application firewall (WAF) solution",
+        "markets": [],
+        "buyer_segments": [
+          "web and API operators"
+        ],
+        "use_cases": [
+          "application threat mitigation",
+          "API security"
+        ],
+        "observed_date": "2026-11-26",
+        "qualification_status": "pending_existing_matcher_and_review"
       }
     ]
   },
@@ -215,6 +233,15 @@
         "industry": "Database and search software",
         "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vector-search.html",
         "quote": "Vector search - Amazon OpenSearch Service",
+        "markets": []
+      },
+      {
+        "name": "content-delivery-network",
+        "title": "Content delivery network (CDN) services",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://aws.amazon.com/cloudfront/",
+        "quote": "Amazon CloudFront",
         "markets": []
       }
     ]
@@ -1948,6 +1975,15 @@
         "industry": "Database and search software",
         "source_url": "https://learn.microsoft.com/en-us/azure/search/vector-search-overview",
         "quote": "Vector Search Overview - Azure AI Search",
+        "markets": []
+      },
+      {
+        "name": "identity-access-management",
+        "title": "Enterprise identity and access management",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
+        "quote": "Microsoft Entra ID",
         "markets": []
       }
     ]
@@ -4173,6 +4209,15 @@
         "industry": "Business software",
         "source_url": "https://support.monday.com/hc/en-us/articles/360013348719-Sales-pipeline-management-with-monday-CRM",
         "quote": "Sales pipeline management with monday CRM",
+        "markets": []
+      },
+      {
+        "name": "work-management",
+        "title": "Collaborative project and work management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://monday.com/",
+        "quote": "Projects & delivery",
         "markets": []
       }
     ]
@@ -7168,6 +7213,1475 @@
         "markets": [
           "IN"
         ]
+      }
+    ]
+  },
+  {
+    "name": "Ather Energy",
+    "directory_id": 246,
+    "website": "https://atherenergy.com/",
+    "offerings": [
+      {
+        "name": "electric-scooters",
+        "title": "Ather 450 and Rizta electric scooters",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.atherenergy.com/",
+        "quote": "Ather Electric Scooter in India",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bajaj Auto",
+    "directory_id": 249,
+    "website": "https://bajajauto.com/",
+    "offerings": [
+      {
+        "name": "electric-scooters",
+        "title": "Bajaj Chetak electric scooters",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.bajajauto.com/news-media/press-releases/electric-chetak-expands-its-portfolio-now-starting-at-inr-95-998",
+        "quote": "electric scooter portfolio",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Caterpillar",
+    "directory_id": 258,
+    "website": "https://cat.com/",
+    "offerings": [
+      {
+        "name": "industrial-diesel-generator-sets",
+        "title": "Cat industrial diesel generator sets",
+        "customer_type": "B2B",
+        "industry": "Industrial power generation",
+        "source_url": "https://www.cat.com/en_US/by-industry/electric-power/ep-prod-ser-guide/diesel.html",
+        "quote": "diesel-fueled generator sets",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Cummins",
+    "directory_id": 268,
+    "website": "https://cummins.com/",
+    "offerings": [
+      {
+        "name": "industrial-diesel-generator-sets",
+        "title": "Cummins Centum industrial diesel generators",
+        "customer_type": "B2B",
+        "industry": "Industrial power generation",
+        "source_url": "https://www.cummins.com/en-apac/generators/products/c1250d6e-c1500d6e-centum-series",
+        "quote": "Centum™ Series generators",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "GE Aerospace",
+    "directory_id": 278,
+    "website": "https://geaerospace.com/",
+    "offerings": [
+      {
+        "name": "widebody-aircraft-engines",
+        "title": "GEnx widebody aircraft engines",
+        "customer_type": "B2B",
+        "industry": "Aerospace propulsion",
+        "source_url": "https://www.geaerospace.com/commercial/aircraft-engines/genx",
+        "quote": "widebody jet engine in GE Aerospace history",
+        "markets": []
+      },
+      {
+        "name": "business-jet-turbofan-engines",
+        "title": "GE Passport business jet turbofan",
+        "customer_type": "B2B",
+        "industry": "Aerospace propulsion",
+        "source_url": "https://www.geaerospace.com/commercial/aircraft-engines/passport",
+        "quote": "GE Aerospace’s Passport engine powers Bombardier’s latest and most elite ultra-long range business jet",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Generac",
+    "directory_id": null,
+    "website": "https://generac.com/",
+    "offerings": [
+      {
+        "name": "industrial-diesel-generator-sets",
+        "title": "Generac industrial diesel standby generators",
+        "customer_type": "B2B",
+        "industry": "Industrial power generation",
+        "source_url": "https://www.generac.com/industrial-products/stationary-generators/stationary-generator-3000kw-diesel-87-5l/",
+        "quote": "Industrial Generator, 3000kW",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Greaves Electric Mobility",
+    "directory_id": null,
+    "website": "https://greaveselectricmobility.com/",
+    "offerings": [
+      {
+        "name": "electric-scooters",
+        "title": "Ampere Nexus electric scooters",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://greaveselectricmobility.com/ampere-vehicles",
+        "quote": "Presenting Nexus, the new-age electric scooter",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hero MotoCorp",
+    "directory_id": null,
+    "website": "https://heromotocorp.com/",
+    "offerings": [
+      {
+        "name": "electric-scooters",
+        "title": "VIDA VX2 electric scooters",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/press-releases/2025/november-pdf/hero_motocorp_expands_vida_evooter_vx2_line_upwith_new_3_4_kwh_variant_further_strengthening_its_electric_mobility_portfolio_10112025.pdf",
+        "quote": "Hero MotoCorp expands VIDA Evooter VX2 line-up",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Honda Motor",
+    "directory_id": 230,
+    "website": "https://global.honda/",
+    "offerings": [
+      {
+        "name": "electric-scooters",
+        "title": "Honda Activa e: and QC1 electric scooters",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://global.honda/en/newsroom/news/2024/c241127aeng.html?from=motorcycle",
+        "quote": "Honda Announces ACTIVA e: and QC1 Electric Personal Commuters in India",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Matter",
+    "directory_id": null,
+    "website": "https://matter.in/",
+    "offerings": [
+      {
+        "name": "electric-motorcycles",
+        "title": "Matter AERA electric motorcycles",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.matter.in/motorbike",
+        "quote": "Pure electric performance.",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Oben Electric",
+    "directory_id": null,
+    "website": "https://obenelectric.com/",
+    "offerings": [
+      {
+        "name": "electric-motorcycles",
+        "title": "Oben Rorr electric motorcycles",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.obenelectric.com/rorr-evo",
+        "quote": "Oben Rorr Evo - Latest Electric Motorcycle in India",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Okinawa Autotech",
+    "directory_id": null,
+    "website": "https://okinawascooters.com/",
+    "offerings": [
+      {
+        "name": "electric-scooters",
+        "title": "Okinawa Praisepro and OKHI-90 electric scooters",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://okinawascooters.com/",
+        "quote": "Praisepro",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ola Electric",
+    "directory_id": 247,
+    "website": "https://olaelectric.com/",
+    "offerings": [
+      {
+        "name": "electric-scooters",
+        "title": "Ola S1 electric scooters",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.olaelectric.com/",
+        "quote": "Introducing Ola S1 3rd Gen portfolio",
+        "markets": [
+          "IN"
+        ]
+      },
+      {
+        "name": "electric-motorcycles",
+        "title": "Ola Roadster electric motorcycles",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.olaelectric.com/motorcycles/roadster",
+        "quote": "Engineered in India.",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Rehlko",
+    "directory_id": null,
+    "website": "https://rehlko.com/",
+    "offerings": [
+      {
+        "name": "industrial-diesel-generator-sets",
+        "title": "Rehlko industrial diesel backup generators",
+        "customer_type": "B2B",
+        "industry": "Industrial power generation",
+        "source_url": "https://www.powersystems.rehlko.com/diesel",
+        "quote": "Industrial diesel generators for backup power",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Revolt Motors",
+    "directory_id": null,
+    "website": "https://revoltmotors.com/",
+    "offerings": [
+      {
+        "name": "electric-motorcycles",
+        "title": "Revolt RV400 electric motorcycles",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.revoltmotors.com/rv400",
+        "quote": "The RV400 is Revolt’s iconic electric motorcycle",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "River",
+    "directory_id": null,
+    "website": "https://rideriver.com/",
+    "offerings": [
+      {
+        "name": "electric-scooters",
+        "title": "River Indie electric scooters",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.rideriver.com/",
+        "quote": "Indie",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Rolls-Royce",
+    "directory_id": 279,
+    "website": "https://rolls-royce.com/",
+    "offerings": [
+      {
+        "name": "widebody-aircraft-engines",
+        "title": "Trent XWB and Trent 7000 widebody aircraft engines",
+        "customer_type": "B2B",
+        "industry": "Aerospace propulsion",
+        "source_url": "https://www.rolls-royce.com/media/press-releases/2026/28-01-2026-rr-wins-delta-air-lines-order-for-30-trent-xwb-84-ep-and-32-trent-7000-engines.aspx",
+        "quote": "30 Trent XWB-84 EP engines and 32 Trent 7000 engines",
+        "markets": []
+      },
+      {
+        "name": "business-jet-turbofan-engines",
+        "title": "Rolls-Royce Pearl business aviation engines",
+        "customer_type": "B2B",
+        "industry": "Aerospace propulsion",
+        "source_url": "https://www.rolls-royce.com/products-and-services/civil-aerospace/business-aviation.aspx",
+        "quote": "designed to power leading business aviation aircraft",
+        "markets": []
+      },
+      {
+        "name": "industrial-diesel-generator-sets",
+        "title": "mtu industrial diesel generator sets",
+        "customer_type": "B2B",
+        "industry": "Industrial power generation",
+        "source_url": "https://www.rolls-royce.com/about/our-businesses.aspx",
+        "quote": "We offer dependable diesel and gas power solutions",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "RTX Corporation",
+    "directory_id": 280,
+    "website": "https://rtx.com/",
+    "offerings": [
+      {
+        "name": "widebody-aircraft-engines",
+        "title": "Pratt & Whitney PW4000 widebody aircraft engines",
+        "customer_type": "B2B",
+        "industry": "Aerospace propulsion",
+        "source_url": "https://www.rtx.com/en/prattwhitney/products/commercial-engines/pw4000-94",
+        "quote": "PW4000 family of high-thrust engines",
+        "markets": []
+      },
+      {
+        "name": "business-jet-turbofan-engines",
+        "title": "Pratt & Whitney PW800 business jet turbofan",
+        "customer_type": "B2B",
+        "industry": "Aerospace propulsion",
+        "source_url": "https://www.rtx.com/en/prattwhitney/products/business-aviation-engines/pw800",
+        "quote": "long-range business jet market",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Simple Energy",
+    "directory_id": null,
+    "website": "https://simpleenergy.in/",
+    "offerings": [
+      {
+        "name": "electric-scooters",
+        "title": "Simple One electric scooters",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.simpleenergy.in/",
+        "quote": "Meet the Simple One lineup",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Suzuki Motorcycle India",
+    "directory_id": null,
+    "website": "https://suzukimotorcycle.co.in/",
+    "offerings": [
+      {
+        "name": "electric-scooters",
+        "title": "Suzuki e-ACCESS electric scooters",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.suzukimotorcycle.co.in/product-details/e-access",
+        "quote": "e-ACCESS",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TVS Motor Company",
+    "directory_id": 248,
+    "website": "https://tvsmotor.com/",
+    "offerings": [
+      {
+        "name": "electric-scooters",
+        "title": "TVS iQube electric scooters",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.tvsmotor.com/electric-scooters/tvs-iqube",
+        "quote": "TVS iQube",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ultraviolette Automotive",
+    "directory_id": null,
+    "website": "https://ultraviolette.com/",
+    "offerings": [
+      {
+        "name": "electric-motorcycles",
+        "title": "Ultraviolette F77 electric motorcycles",
+        "customer_type": "B2C",
+        "industry": "Electric two-wheelers",
+        "source_url": "https://www.ultraviolette.com/f77",
+        "quote": "performance electric motorcycle",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Air India",
+    "directory_id": 466,
+    "website": "https://www.airindia.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.airindia.com/en-in/book-flights/",
+        "quote": "Book Flight Tickets Online",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "AirAsia",
+    "directory_id": null,
+    "website": "https://www.airasia.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.airasia.com/flights/",
+        "quote": "Book Cheap AirAsia Flights to Your Favorite Destinations",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Airtable",
+    "directory_id": null,
+    "website": "https://www.airtable.com/",
+    "offerings": [
+      {
+        "name": "low-code-app-development",
+        "title": "Low-code business application and workflow platform",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.airtable.com/",
+        "quote": "AI App Building",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "American Airlines",
+    "directory_id": null,
+    "website": "https://www.aa.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.aa.com/en-in/flights-from-india",
+        "quote": "American Airlines flights from India",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Asana",
+    "directory_id": null,
+    "website": "https://asana.com/",
+    "offerings": [
+      {
+        "name": "work-management",
+        "title": "Collaborative project and work management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://asana.com/product",
+        "quote": "Agentic Work Management",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Atlassian",
+    "directory_id": 7,
+    "website": "https://www.atlassian.com/",
+    "offerings": [
+      {
+        "name": "work-management",
+        "title": "Collaborative project and work management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.atlassian.com/software/jira",
+        "quote": "Jira",
+        "markets": [],
+        "additional_evidence": [
+          {
+            "name": "work-management",
+            "title": "Jira project management",
+            "customer_type": "B2B",
+            "industry": "Enterprise software",
+            "source_url": "https://www.atlassian.com/solutions/work-management/project-management",
+            "quote": "Trusted by tech teams and business teams",
+            "markets": [],
+            "buyer_segments": [
+              "technology teams",
+              "business teams",
+              "enterprise project teams"
+            ],
+            "use_cases": [
+              "project planning",
+              "work tracking",
+              "collaboration"
+            ],
+            "observed_date": "2026-11-26",
+            "qualification_status": "pending_existing_matcher_and_review"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bharti Airtel",
+    "directory_id": 376,
+    "website": "https://www.airtel.in/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.airtel.in/b2b/internet-leased-line",
+        "quote": "leased line internet speed",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Box",
+    "directory_id": null,
+    "website": "https://www.box.com/",
+    "offerings": [
+      {
+        "name": "enterprise-content-management",
+        "title": "Enterprise content management and collaboration",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.box.com/",
+        "quote": "Intelligent content management, secure collaboration, and agentic workflow",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Braze",
+    "directory_id": null,
+    "website": "https://www.braze.com/",
+    "offerings": [
+      {
+        "name": "customer-engagement",
+        "title": "Customer engagement and journey orchestration platform",
+        "customer_type": "B2B",
+        "industry": "Marketing software",
+        "source_url": "https://www.braze.com/",
+        "quote": "Journey Orchestration",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "British Airways",
+    "directory_id": 474,
+    "website": "https://www.britishairways.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.britishairways.com/content/en/in/flights",
+        "quote": "Flights with British Airways",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "BrowserStack",
+    "directory_id": 13,
+    "website": "https://www.browserstack.com/",
+    "offerings": [
+      {
+        "name": "software-test-automation",
+        "title": "Cloud browser and application test automation",
+        "customer_type": "B2B",
+        "industry": "Developer tools",
+        "source_url": "https://www.browserstack.com/",
+        "quote": "Browser automation cloud",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Chargebee",
+    "directory_id": 17,
+    "website": "https://www.chargebee.com/",
+    "offerings": [
+      {
+        "name": "subscription-billing",
+        "title": "Subscription billing and monetization software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.chargebee.com/",
+        "quote": "Billing & Monetization for SaaS and AI Companies",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "ClickHouse",
+    "directory_id": null,
+    "website": "https://clickhouse.com/",
+    "offerings": [
+      {
+        "name": "analytical-database",
+        "title": "Cloud analytical database",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://clickhouse.com/cloud",
+        "quote": "Real-time analytical database",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Cloudflare",
+    "directory_id": 65,
+    "website": "https://www.cloudflare.com/",
+    "offerings": [
+      {
+        "name": "content-delivery-network",
+        "title": "Content delivery network (CDN) services",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.cloudflare.com/products/cdn/",
+        "quote": "CDN",
+        "markets": []
+      },
+      {
+        "name": "web-application-firewall",
+        "title": "Cloudflare WAF",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.cloudflare.com/en-in/application-services/products/waf/",
+        "quote": "WAF content scanning protects your web servers and enterprise network from malware",
+        "markets": [],
+        "buyer_segments": [
+          "enterprise web application operators"
+        ],
+        "use_cases": [
+          "web application protection",
+          "file upload malware screening"
+        ],
+        "observed_date": "2026-11-26",
+        "qualification_status": "pending_existing_matcher_and_review"
+      },
+      {
+        "name": "zero-trust-network-access",
+        "title": "Cloudflare Access",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.cloudflare.com/en-in/sase/products/access/",
+        "quote": "secure access for employees and contractors",
+        "markets": [],
+        "buyer_segments": [
+          "business IT and security teams"
+        ],
+        "use_cases": [
+          "private application access",
+          "VPN replacement"
+        ],
+        "observed_date": "2026-11-26",
+        "qualification_status": "pending_existing_matcher_and_review"
+      }
+    ]
+  },
+  {
+    "name": "Cockroach Labs",
+    "directory_id": null,
+    "website": "https://www.cockroachlabs.com/",
+    "offerings": [
+      {
+        "name": "distributed-sql-database",
+        "title": "Distributed SQL database cloud service",
+        "customer_type": "B2B",
+        "industry": "Database software",
+        "source_url": "https://www.cockroachlabs.com/pricing/",
+        "quote": "CockroachDB",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Cohere",
+    "directory_id": null,
+    "website": "https://cohere.com/",
+    "offerings": [
+      {
+        "name": "enterprise-llm-platform",
+        "title": "Enterprise generative language model platform",
+        "customer_type": "B2B",
+        "industry": "AI platforms",
+        "source_url": "https://cohere.com/",
+        "quote": "Generative language models",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Confluent",
+    "directory_id": 55,
+    "website": "https://www.confluent.io/",
+    "offerings": [
+      {
+        "name": "data-streaming",
+        "title": "Managed data streaming platform",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://www.confluent.io/confluent-cloud/",
+        "quote": "Fully Managed Apache Kafka",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "CrowdStrike",
+    "directory_id": 67,
+    "website": "https://www.crowdstrike.com/",
+    "offerings": [
+      {
+        "name": "endpoint-security",
+        "title": "Enterprise endpoint protection",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/",
+        "quote": "Agentic Endpoint Security",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Datadog",
+    "directory_id": null,
+    "website": "https://www.datadoghq.com/",
+    "offerings": [
+      {
+        "name": "observability",
+        "title": "Infrastructure and application observability platform",
+        "customer_type": "B2B",
+        "industry": "Developer tools",
+        "source_url": "https://www.datadoghq.com/product/",
+        "quote": "Infrastructure & Application Monitoring as a Service",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Delta Air Lines",
+    "directory_id": null,
+    "website": "https://www.delta.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.delta.com/flightsearch/book-a-flight",
+        "quote": "Book a Flight",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Emirates",
+    "directory_id": 469,
+    "website": "https://www.emirates.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.emirates.com/in/english/",
+        "quote": "Emirates | Fly Better",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Enterpret",
+    "directory_id": null,
+    "website": "https://www.enterpret.com/",
+    "offerings": [
+      {
+        "name": "customer-feedback-analytics",
+        "title": "Customer feedback analytics for product teams",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.enterpret.com/",
+        "quote": "Enterpret AI Insights",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Etihad Airways",
+    "directory_id": 473,
+    "website": "https://www.etihad.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.etihad.com/en-in/flights/",
+        "quote": "Plan ahead with international flight deals on Etihad",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Fastly",
+    "directory_id": null,
+    "website": "https://www.fastly.com/",
+    "offerings": [
+      {
+        "name": "content-delivery-network",
+        "title": "Content delivery network (CDN) services",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://www.fastly.com/products/cdn",
+        "quote": "Fastly CDN",
+        "markets": []
+      },
+      {
+        "name": "web-application-firewall",
+        "title": "Fastly Next-Gen WAF",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.fastly.com/products/web-application-api-protection",
+        "quote": "Fastly Next-Gen Web Application Firewall (WAF)",
+        "markets": [],
+        "buyer_segments": [
+          "web application operators",
+          "enterprise security teams"
+        ],
+        "use_cases": [
+          "HTTP threat blocking",
+          "edge deployment"
+        ],
+        "observed_date": "2026-11-26",
+        "qualification_status": "pending_existing_matcher_and_review"
+      }
+    ]
+  },
+  {
+    "name": "Figma",
+    "directory_id": null,
+    "website": "https://www.figma.com/",
+    "offerings": [
+      {
+        "name": "collaborative-design",
+        "title": "Collaborative digital design and prototyping",
+        "customer_type": "B2B",
+        "industry": "Creative software",
+        "source_url": "https://www.figma.com/design/",
+        "quote": "Design and prototype in one place",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Fivetran",
+    "directory_id": null,
+    "website": "https://www.fivetran.com/",
+    "offerings": [
+      {
+        "name": "data-integration",
+        "title": "Automated data movement and integration",
+        "customer_type": "B2B",
+        "industry": "Data platforms",
+        "source_url": "https://www.fivetran.com/",
+        "quote": "Automated data movement platform",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "flydubai",
+    "directory_id": null,
+    "website": "https://www.flydubai.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.flydubai.com/en-in/flights/",
+        "quote": "Flights to Dubai",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Fortinet",
+    "directory_id": 69,
+    "website": "https://www.fortinet.com/",
+    "offerings": [
+      {
+        "name": "endpoint-security",
+        "title": "Enterprise endpoint protection",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.fortinet.com/products/endpoint-security/forticlient",
+        "quote": "Endpoint Protection",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Grafana Labs",
+    "directory_id": null,
+    "website": "https://grafana.com/",
+    "offerings": [
+      {
+        "name": "observability",
+        "title": "Infrastructure and application observability platform",
+        "customer_type": "B2B",
+        "industry": "Developer tools",
+        "source_url": "https://grafana.com/products/cloud/",
+        "quote": "Full-stack observability",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Infosys",
+    "directory_id": 27,
+    "website": "https://www.infosys.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed IT services and consulting",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.infosys.com/services/application-development-maintenance.html",
+        "quote": "Application Development & Maintenance (ADM) Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "KLM",
+    "directory_id": null,
+    "website": "https://www.klm.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.klm.com/en-us/flights",
+        "quote": "KLM flights: creating memorable experiences",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lufthansa",
+    "directory_id": null,
+    "website": "https://www.lufthansa.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.lufthansa.com/lhg/in/en",
+        "quote": "Book flights to destinations all over the world",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Miro",
+    "directory_id": null,
+    "website": "https://miro.com/",
+    "offerings": [
+      {
+        "name": "visual-collaboration",
+        "title": "Digital visual collaboration workspace",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://miro.com/",
+        "quote": "Intelligent Canvas",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "MoEngage",
+    "directory_id": 23,
+    "website": "https://www.moengage.com/",
+    "offerings": [
+      {
+        "name": "customer-engagement",
+        "title": "Customer engagement and journey orchestration platform",
+        "customer_type": "B2B",
+        "industry": "Marketing software",
+        "source_url": "https://www.moengage.com/",
+        "quote": "Agentic Customer Engagement Platform",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Okta",
+    "directory_id": 70,
+    "website": "https://www.okta.com/",
+    "offerings": [
+      {
+        "name": "identity-access-management",
+        "title": "Enterprise identity and access management",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.okta.com/products/single-sign-on-workforce-identity/",
+        "quote": "Enterprise Single Sign-On (SSO)",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "OpenAI",
+    "directory_id": null,
+    "website": "https://openai.com/",
+    "offerings": [
+      {
+        "name": "enterprise-llm-platform",
+        "title": "Enterprise generative language model platform",
+        "customer_type": "B2B",
+        "industry": "AI platforms",
+        "source_url": "https://openai.com/api/",
+        "quote": "Build leading AI products on OpenAI’s platform",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Palo Alto Networks",
+    "directory_id": 66,
+    "website": "https://www.paloaltonetworks.com/",
+    "offerings": [
+      {
+        "name": "endpoint-security",
+        "title": "Enterprise endpoint protection",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.paloaltonetworks.com/cortex/cortex-xdr",
+        "quote": "CORTEX XDR",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Ping Identity",
+    "directory_id": null,
+    "website": "https://www.pingidentity.com/",
+    "offerings": [
+      {
+        "name": "identity-access-management",
+        "title": "Enterprise identity and access management",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.pingidentity.com/en.html",
+        "quote": "Identity Security for the Digital Enterprise",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Postman",
+    "directory_id": 14,
+    "website": "https://www.postman.com/",
+    "offerings": [
+      {
+        "name": "api-development",
+        "title": "API development and engineering platform",
+        "customer_type": "B2B",
+        "industry": "Developer tools",
+        "source_url": "https://www.postman.com/product/",
+        "quote": "AI-native platform for API engineering",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Qatar Airways",
+    "directory_id": 470,
+    "website": "https://www.qatarairways.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.qatarairways.com/en-in/homepage.html/Book",
+        "quote": "Book Flights - Book & Fly from India",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Recurly",
+    "directory_id": null,
+    "website": "https://recurly.com/",
+    "offerings": [
+      {
+        "name": "subscription-billing",
+        "title": "Subscription billing and monetization software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://recurly.com/",
+        "quote": "Grow, retain, and recover subscription revenue",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Redwood Software",
+    "directory_id": null,
+    "website": "https://www.redwood.com/",
+    "offerings": [
+      {
+        "name": "business-process-automation",
+        "title": "Enterprise business process automation",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.redwood.com/",
+        "quote": "Enterprise Workload Automation",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Reliance Jio",
+    "directory_id": 377,
+    "website": "https://www.jio.com/",
+    "offerings": [
+      {
+        "name": "business-broadband",
+        "title": "Dedicated internet and business broadband in India",
+        "customer_type": "B2B",
+        "industry": "Telecommunications",
+        "source_url": "https://www.jio.com/business/services/connectivity/high-speed-internet/",
+        "quote": "High Speed Internet & Wi-Fi for Business",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sauce Labs",
+    "directory_id": null,
+    "website": "https://saucelabs.com/",
+    "offerings": [
+      {
+        "name": "software-test-automation",
+        "title": "Cloud browser and application test automation",
+        "customer_type": "B2B",
+        "industry": "Developer tools",
+        "source_url": "https://saucelabs.com/",
+        "quote": "enterprise test automation",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Scoot",
+    "directory_id": null,
+    "website": "https://www.flyscoot.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.flyscoot.com/flights/en-in/flights-from-india",
+        "quote": "Book Cheap Flights from India with Scoot",
+        "markets": [
+          "IN"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SentinelOne",
+    "directory_id": 75,
+    "website": "https://www.sentinelone.com/",
+    "offerings": [
+      {
+        "name": "endpoint-security",
+        "title": "Enterprise endpoint protection",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.sentinelone.com/platform/",
+        "quote": "Endpoint Security",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Smartsheet",
+    "directory_id": null,
+    "website": "https://www.smartsheet.com/",
+    "offerings": [
+      {
+        "name": "work-management",
+        "title": "Collaborative project and work management software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.smartsheet.com/",
+        "quote": "THE EXECUTION HUB FOR ENTERPRISE WORK",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Sophos",
+    "directory_id": null,
+    "website": "https://www.sophos.com/",
+    "offerings": [
+      {
+        "name": "endpoint-security",
+        "title": "Enterprise endpoint protection",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.sophos.com/en-us/products/endpoint-security",
+        "quote": "Sophos Endpoint",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "United Airlines",
+    "directory_id": null,
+    "website": "https://www.united.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/travel_airline_operations",
+        "title": "Passenger flights",
+        "customer_type": "B2C",
+        "industry": "Airlines",
+        "source_url": "https://www.united.com/en/us/book-flight/united-reservations",
+        "quote": "United Airlines - Airline Tickets, Travel Deals and Flights",
+        "markets": [
+          "US"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Vercel",
+    "directory_id": null,
+    "website": "https://vercel.com/",
+    "offerings": [
+      {
+        "name": "web-application-hosting",
+        "title": "Web application deployment and hosting platform",
+        "customer_type": "B2B",
+        "industry": "Cloud infrastructure",
+        "source_url": "https://vercel.com/",
+        "quote": "Build and deploy",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Wipro",
+    "directory_id": 28,
+    "website": "https://www.wipro.com/",
+    "offerings": [
+      {
+        "name": "1.0.0-pilot/it_services_delivery",
+        "title": "Managed enterprise application services",
+        "customer_type": "B2B",
+        "industry": "IT services",
+        "source_url": "https://www.wipro.com/infrastructure/application-management-services/",
+        "quote": "Enterprise Application Management Services",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Zscaler",
+    "directory_id": 68,
+    "website": "https://www.zscaler.com/",
+    "offerings": [
+      {
+        "name": "zero-trust-network-access",
+        "title": "Zero trust private application access",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.zscaler.com/products-and-solutions/zscaler-private-access",
+        "quote": "Zscaler Private Access",
+        "markets": [],
+        "buyer_segments": [
+          "organizations with private applications"
+        ],
+        "use_cases": [
+          "secure application access",
+          "user segmentation"
+        ],
+        "observed_date": "2026-11-26",
+        "qualification_status": "pending_existing_matcher_and_review"
+      }
+    ]
+  },
+  {
+    "name": "Zuora",
+    "directory_id": null,
+    "website": "https://www.zuora.com/",
+    "offerings": [
+      {
+        "name": "subscription-billing",
+        "title": "Subscription billing and monetization software",
+        "customer_type": "B2B",
+        "industry": "Business software",
+        "source_url": "https://www.zuora.com/",
+        "quote": "Recurring Billing Applications",
+        "markets": []
+      }
+    ]
+  },
+  {
+    "name": "Anthropic",
+    "directory_id": null,
+    "website": "https://www.anthropic.com/",
+    "offerings": [
+      {
+        "name": "enterprise-llm-platform",
+        "title": "Enterprise generative language model platform",
+        "customer_type": "B2B",
+        "industry": "AI platforms",
+        "source_url": "https://www-cdn.anthropic.com/files/4zrzovbb/website/34783bca828d7fa331f515ced26f1c9232151b2c.pdf",
+        "quote": "The Claude Platform",
+        "markets": [],
+        "original_source_url": "https://claude.com/platform/api",
+        "additional_evidence": [
+          {
+            "name": "enterprise-llm-platform",
+            "title": "Enterprise generative language model platform",
+            "customer_type": "B2B",
+            "industry": "AI platforms",
+            "source_url": "https://claude.com/platform/api",
+            "quote": "Claude Platform",
+            "markets": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Netskope",
+    "website": "https://www.netskope.com/",
+    "directory_id": null,
+    "offerings": [
+      {
+        "name": "zero-trust-network-access",
+        "title": "Netskope One Private Access",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://www.netskope.com/products/private-access",
+        "quote": "zero trust network access (ZTNA) to private applications",
+        "markets": [],
+        "buyer_segments": [
+          "organizations operating private applications"
+        ],
+        "use_cases": [
+          "VPN replacement",
+          "device posture checks"
+        ],
+        "observed_date": "2026-11-26",
+        "qualification_status": "pending_existing_matcher_and_review"
+      }
+    ]
+  },
+  {
+    "name": "Teamwork.com",
+    "website": "https://www.teamwork.com/",
+    "directory_id": null,
+    "offerings": [
+      {
+        "name": "work-management",
+        "title": "Teamwork client project management",
+        "customer_type": "B2B",
+        "industry": "Enterprise software",
+        "source_url": "https://support.teamwork.com/projects/getting-started/manage-client-work-pipeline-to-project",
+        "quote": "service teams managing client work from initial deal through to delivery",
+        "markets": [],
+        "buyer_segments": [
+          "client-facing service teams"
+        ],
+        "use_cases": [
+          "project delivery",
+          "resource planning",
+          "client work coordination"
+        ],
+        "observed_date": "2026-11-26",
+        "qualification_status": "pending_existing_matcher_and_review"
       }
     ]
   }

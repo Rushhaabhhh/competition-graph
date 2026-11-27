@@ -596,5 +596,302 @@
     "name": "Bank of America",
     "url": "https://ghr.wd1.myworkdayjobs.com/Lateral-US",
     "provider": "workday"
+  },
+  {
+    "name": "Couchbase",
+    "url": "https://job-boards.greenhouse.io/couchbaseinc",
+    "board_name": "Couchbase"
+  },
+  {
+    "name": "Affirm",
+    "url": "https://job-boards.greenhouse.io/affirm",
+    "board_name": "Affirm",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Ahrefs",
+    "url": "https://job-boards.greenhouse.io/ahrefsjobs",
+    "board_name": "Ahrefs",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Airtable",
+    "url": "https://job-boards.greenhouse.io/airtable",
+    "board_name": "Airtable",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Anthropic",
+    "url": "https://job-boards.greenhouse.io/anthropic",
+    "board_name": "Anthropic",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Asana",
+    "url": "https://asana.com/jobs"
+  },
+  {
+    "name": "Box",
+    "url": "https://job-boards.greenhouse.io/boxinc",
+    "board_name": "Box",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Braze",
+    "url": "https://job-boards.greenhouse.io/braze",
+    "board_name": "Braze",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Brex",
+    "url": "https://www.brex.com/careers"
+  },
+  {
+    "name": "Bubble",
+    "url": "https://jobs.ashbyhq.com/bubble"
+  },
+  {
+    "name": "Chime",
+    "url": "https://job-boards.greenhouse.io/chime",
+    "board_name": "Chime Financial, Inc",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Clay Labs",
+    "url": "https://jobs.ashbyhq.com/claylabs"
+  },
+  {
+    "name": "Cockroach Labs",
+    "url": "https://www.cockroachlabs.com/careers/open-positions/"
+  },
+  {
+    "name": "Cohere",
+    "url": "https://jobs.ashbyhq.com/cohere"
+  },
+  {
+    "name": "Coinbase",
+    "url": "https://www.coinbase.com/careers"
+  },
+  {
+    "name": "Datadog",
+    "url": "https://careers.datadoghq.com/"
+  },
+  {
+    "name": "Discord",
+    "url": "https://job-boards.greenhouse.io/discord",
+    "board_name": "Discord",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Dropbox",
+    "url": "https://www.dropbox.jobs/en/"
+  },
+  {
+    "name": "Encora",
+    "url": "https://job-boards.greenhouse.io/encora10",
+    "board_name": "Encora",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Enterpret",
+    "url": "https://job-boards.greenhouse.io/enterpret",
+    "board_name": "Enterpret",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Everlaw",
+    "url": "https://job-boards.greenhouse.io/everlaw",
+    "board_name": "Everlaw",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Figma",
+    "url": "https://www.figma.com/careers/"
+  },
+  {
+    "name": "Fivetran",
+    "url": "https://www.fivetran.com/careers"
+  },
+  {
+    "name": "Freshworks",
+    "url": "https://careers.smartrecruiters.com/Freshworks",
+    "board_name": "Freshworks",
+    "provider": "smartrecruiters"
+  },
+  {
+    "name": "Grafana Labs",
+    "url": "https://job-boards.greenhouse.io/grafanalabs",
+    "board_name": "Grafana Labs",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Hex",
+    "url": "https://jobs.ashbyhq.com/hex"
+  },
+  {
+    "name": "Instacart",
+    "url": "https://www.instacart.careers/current-openings"
+  },
+  {
+    "name": "Karya",
+    "url": "https://job-boards.greenhouse.io/karya",
+    "board_name": "Karya",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "OneTrust",
+    "url": "https://job-boards.greenhouse.io/onetrust",
+    "board_name": "OneTrust",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "OpenAI",
+    "url": "https://jobs.ashbyhq.com/openai"
+  },
+  {
+    "name": "Perplexity",
+    "url": "https://jobs.ashbyhq.com/perplexity"
+  },
+  {
+    "name": "Ramp",
+    "url": "https://jobs.ashbyhq.com/ramp"
+  },
+  {
+    "name": "Redwood Software",
+    "url": "https://job-boards.greenhouse.io/redwoodsoftware",
+    "board_name": "Redwood Software",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Robinhood",
+    "url": "https://careers.robinhood.com/"
+  },
+  {
+    "name": "Sauce Labs",
+    "url": "https://job-boards.greenhouse.io/saucelabs",
+    "board_name": "Sauce Labs Inc.",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "ShipBob",
+    "url": "https://job-boards.greenhouse.io/shipbobinc",
+    "board_name": "ShipBob, Inc.",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "UJET",
+    "url": "https://job-boards.greenhouse.io/ujet",
+    "board_name": "UJET",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Vercel",
+    "url": "https://job-boards.greenhouse.io/vercel",
+    "board_name": "Vercel",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Verifone",
+    "url": "https://job-boards.greenhouse.io/verifone",
+    "board_name": "Verifone",
+    "provider": "greenhouse"
+  },
+  {
+    "name": "Reliance Jio",
+    "url": "https://careers.jio.com/",
+    "website": "https://www.jio.com/",
+    "identity_evidence_url": "https://careers.jio.com/howwehire.aspx",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "Target",
+    "url": "https://corporate.target.com/careers",
+    "website": "https://www.target.com/",
+    "identity_evidence_url": "https://corporate.target.com/jobs/w70/28/lead-engineer-backend",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "FedEx",
+    "url": "https://careers.fedex.com/",
+    "website": "https://www.fedex.com/",
+    "identity_evidence_url": "https://careers.fedex.com/",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "Redis",
+    "url": "https://redis.io/company/careers/",
+    "website": "https://redis.io/",
+    "identity_evidence_url": "https://redis.io/company/careers/",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "RBL Bank",
+    "url": "https://www.rbl.bank.in/careers",
+    "website": "https://www.rbl.bank.in/",
+    "identity_evidence_url": "https://www.rbl.bank.in/careers",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "ICICI Bank",
+    "url": "https://careers.icici.bank.in/",
+    "website": "https://www.icici.bank.in/",
+    "identity_evidence_url": "https://careers.icici.bank.in/",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "Costco",
+    "url": "https://careers.costco.com/jobs",
+    "website": "https://www.costco.com/",
+    "identity_evidence_url": "https://www.costco.com/f/-/careers/",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "Lidl",
+    "url": "https://careers.lidl.com/jobs",
+    "website": "https://www.lidl.com/",
+    "identity_evidence_url": "https://careers.lidl.com/jobs",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "Vodafone Idea",
+    "url": "https://careers.vodafoneidea.com/go/All-Current-Job-Opportunities/4268701/",
+    "website": "https://www.myvi.in/",
+    "identity_evidence_url": "https://careers.vodafoneidea.com/job/Bangalore-Manager-TM-Zonal-Field-Engineer/785547201/",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "DSV",
+    "url": "https://www.dsv.com/en/careers/job-search",
+    "website": "https://www.dsv.com/",
+    "identity_evidence_url": "https://www.dsv.com/en/careers/job-search",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "DSV",
+    "url": "https://jobs.dsv.com/go/Jobs%40DSV/2713001/",
+    "website": "https://www.dsv.com/",
+    "identity_evidence_url": "https://jobs.dsv.com/job/Seoul-Freight-Forwarder-Seou-07800/1460486833/",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "Kuehne+Nagel",
+    "url": "https://jobs.kuehne-nagel.com/global/en/",
+    "website": "https://www.kuehne-nagel.com/",
+    "identity_evidence_url": "https://jobs.kuehne-nagel.com/global/en/",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "CEVA Logistics",
+    "url": "https://www.cevalogistics.com/en/careers",
+    "website": "https://www.cevalogistics.com/",
+    "identity_evidence_url": "https://www.cevalogistics.com/en/careers",
+    "observed_date": "2026-11-26"
+  },
+  {
+    "name": "CMA CGM",
+    "url": "https://jobs.cmacgm-group.com/",
+    "website": "https://www.cma-cgm.com/",
+    "identity_evidence_url": "https://www.cma-cgm.com/local/india/job-opportunities",
+    "observed_date": "2026-11-26"
   }
 ]

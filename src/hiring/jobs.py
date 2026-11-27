@@ -105,7 +105,7 @@ def summarize(raw):
     for row in rows:
         if not isinstance(row, dict):
             continue
-        requisition = row.get("requisition_id") or row.get("requisitionId") or row.get("internal_job_id") or row.get("jobReqId") or row.get("refNumber") or row.get("id") or row.get("jobUrl")
+        requisition = row.get("requisition_id") or row.get("posting_id") or row.get("requisitionId") or row.get("internal_job_id") or row.get("jobReqId") or row.get("refNumber") or row.get("id") or row.get("jobUrl")
         title = row.get("title") or row.get("text") or row.get("name")
         if not requisition or not isinstance(title, str) or str(requisition) in seen:
             continue

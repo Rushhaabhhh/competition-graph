@@ -2,6 +2,8 @@
 
 import json
 from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -142,7 +144,14 @@ class SearchLatencyTests(TestCase):
             import src.profiling.catalog as catalog
             from src.storage.paths import ROOT
 
-            catalog.import_reviewed(con, ROOT / "config/reviewed_company_profiles.json")
+            # Keep this latency regression independent of the growing live catalog.
+            names = {"Infosys", "Wipro", "Snowflake", "BSNL", "Bharti Airtel",
+                     "Reliance Jio", "Vodafone Idea", "Razorpay", "Ola Electric", "Rolls-Royce"}
+            rows = json.loads((ROOT / "config/reviewed_company_profiles.json").read_text())
+            with TemporaryDirectory() as directory:
+                fixture = Path(directory) / "profiles.json"
+                fixture.write_text(json.dumps([row for row in rows if row["name"] in names]))
+                catalog.import_reviewed(con, fixture)
 
             def discover(_con, _profile, **kwargs):
                 provisional = pipeline.results(con, "fixture")

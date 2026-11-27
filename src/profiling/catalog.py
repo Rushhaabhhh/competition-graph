@@ -163,29 +163,48 @@ def import_catalog(con, source_path: Path) -> dict:
 
 
 def import_reviewed(con, path: Path) -> int:
-    """Correct original company identities with an explicit first-party evidence file."""
+    """Import reviewed directory and external identities with first-party evidence."""
     rows = json.loads(path.read_text(encoding="utf-8"))
     with con:
         for row in rows:
             company = db.get_company(con, row["name"])
             website = evidence.host(row["website"])
             if (
-                not company or company["sno"] is None
+                not website
                 or not evidence.same_site(website, evidence.host(row["evidence_url"]))
                 or row["customer_type"] not in {"B2B", "B2C", "B2B2C"}
+                or (company and company["sno"] is None and company["website"]
+                    and not evidence.same_site(website, evidence.host(company["website"])))
             ):
                 raise ValueError(f"Invalid reviewed identity or official evidence for {row['name']}")
+            if company is None:
+                key = db.canonical(row["name"], row["website"])
+                company = con.execute("SELECT * FROM companies WHERE canonical_id=?", (key,)).fetchone()
+                if company is None:
+                    company_id = con.execute(
+                        "INSERT INTO companies(name,canonical_id,website) VALUES(?,?,?)",
+                        (row["name"], key, row["website"]),
+                    ).lastrowid
+                    company = con.execute("SELECT * FROM companies WHERE id=?", (company_id,)).fetchone()
             previous = con.execute(
                 "SELECT record_json FROM catalog_profiles WHERE company_id=?", (company["id"],)
             ).fetchone()
             record = _decoded(previous[0] if previous else None, {})
             if evidence.host(record.get("website")) not in (website, None):
                 record = {}
+            prior_offerings = record.get("offerings", [])
+            if not isinstance(prior_offerings, list):
+                prior_offerings = []
+            if not any(item.get("name") == row["tag"] for item in prior_offerings if isinstance(item, dict)):
+                prior_offerings = [*prior_offerings, {"name": row["tag"], "weight": 1.0 if not prior_offerings else 0.7,
+                                                       "role": "core" if not prior_offerings else "adjacent"}]
+            existing_evidence = record.get("evidence") if isinstance(record.get("evidence"), dict) else {}
             record.update(
                 name=company["name"], website=row["website"], sector=row["sector"],
                 industry=row["industry"], offering=row["offering"], customer_type=row["customer_type"],
-                offerings=[{"name": row["tag"], "weight": 1.0, "role": "core"}],
-                provider="reviewed_official", evidence={"official_urls": [row["evidence_url"]]},
+                offerings=prior_offerings,
+                provider="reviewed_official", evidence={**existing_evidence, "official_urls": sorted({
+                    *existing_evidence.get("official_urls", []), row["evidence_url"]})},
             )
             if row.get("geography"):
                 record["geography"] = row["geography"]
