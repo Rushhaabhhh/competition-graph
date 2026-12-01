@@ -7,6 +7,7 @@ from contextlib import closing
 from pathlib import Path
 
 import src.profiling.catalog as catalog
+from src.discovery import verifier
 import src.storage.db as db
 import src.ranking.rank as rank
 
@@ -24,7 +25,9 @@ def evaluate(con):
         local = {db.canonical(p["name"]): p for p in catalog.local_pool(con, company["name"])}
         query = local.pop(db.canonical(company["name"]), None)
         pool = rank.unique_candidates(query, local.values()) if query else []
-        business = sum(p["qualifies"] for p in rank.rank_business(query, pool)) if query and query.get("offerings") else 0
+        business_rows = rank.rank_business(query, pool) if query else []
+        business = len(business_rows)
+        matched_lines = {scope["id"] for row in business_rows for scope in row["features"]["business_lines"]}
         talent = sum(p["qualifies"] for p in rank.rank_talent(query, pool)) if query and query.get("skills") else 0
         counts["inputs"] += 1
         counts["with_business_results"] += business > 0
@@ -38,7 +41,8 @@ def evaluate(con):
             "id": company["sno"], "name": company["name"],
             "business_qualified": business, "talent_qualified": talent,
             "business_result_count": min(business, target), "talent_result_count": min(talent, target),
-            "has_offering_evidence": bool(query and query.get("offerings")),
+            "has_offering_evidence": bool(query and verifier.public_offerings(query, scoped=True)),
+            "business_lines_with_results": len(matched_lines),
             "hiring_evidence": hiring,
             "hiring_source_url": query.get("hiring_source_url") if query else None,
             "hiring_snapshot_date": query.get("hiring_snapshot_date") if query else None,

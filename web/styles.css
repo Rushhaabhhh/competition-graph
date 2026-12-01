@@ -45,3 +45,13 @@ h3 { font-size: 15px; margin: 0; font-weight: 650; }
 @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
 @media (max-width: 430px) { .container { width: calc(100% - 28px); } .search-row { flex-direction: column; } button { width: 100%; } .details div { grid-template-columns: 1fr; gap: 0; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.verification { margin-block: 1rem; padding: 0.85rem 1rem; }
+.verification summary { cursor: pointer; font-weight: 600; }
+.verification-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-top: 0.75rem; }
+.verification-filters input, .verification-filters select { font: inherit; }
+#verification-rows { padding-inline-start: 1.25rem; }
+#verification-rows li { margin-block: 0.4rem; }
+
+.business-scope { padding: 0.65rem 1rem; border-bottom: 1px solid #e4e8ed; }
+.business-scope select { font: inherit; margin-left: 0.5rem; max-width: 100%; }

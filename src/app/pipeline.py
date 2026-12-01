@@ -14,6 +14,7 @@ import src.discovery.inventory as inventory
 import src.discovery.providers as providers
 import src.ranking.rank as rank
 from src.ranking import semantic
+from src.profiling import business_lines
 import src.profiling.seed as seed
 
 
@@ -75,6 +76,27 @@ def _index_verified_business(con, company_id, profile, indexed):
         inventory.index_profile(con, company_id, "business", {**profile, "offerings": approved})
 
 
+def _store_verification(con, run_id, decisions, leads, attempted, scopes, target_evidence, sources):
+    """Write final decisions and preserve discovery leads that never gained evidence."""
+    company_scope = target_evidence["scope"]["kind"] == "company"
+    rows = [decision.audit_row(company_scope=company_scope) for decision in decisions]
+    seen = {db.canonical(row["name"]) for row in rows}
+    for key, name in leads.items():
+        if key in seen:
+            continue
+        reason = "lookup_unavailable" if key in attempted else "lookup_pending"
+        rows.append(verifier.Decision({"name": name}, "unverified", reason).audit_row())
+    for row in rows:
+        row["discovery_sources"] = sources.get(db.canonical(row["name"]), [])
+    rows.sort(key=lambda row: (row["name"].casefold(), row["name"]))
+    counts = {status: sum(row["status"] == status for row in rows)
+              for status in ("verified", "rejected", "unverified", "scoped_only")}
+    con.execute(
+        "INSERT OR REPLACE INTO business_verification(run_id,decisions_json) VALUES(?,?)",
+        (run_id, json.dumps({"counts": counts, "candidates": rows, "scopes": scopes, "target_evidence": target_evidence}, ensure_ascii=False)),
+    )
+
+
 def _store_results(con, run_id, input_id, track, rows, blocker, version):
     con.execute("DELETE FROM results WHERE run_id=? AND track=?", (run_id, track))
     for r in rows:
@@ -91,7 +113,7 @@ def _store_results(con, run_id, input_id, track, rows, blocker, version):
 MAX_DISCOVERY_ROUNDS = 3
 
 
-def run(con, input_name, run_id=None):
+def run(con, input_name, run_id=None, *, scope=None):
     """Run a search under a request budget shared by both tracks."""
     limit = int(os.environ.get("PEERFINDER_MAX_PROVIDER_REQUESTS", "32"))
     if not 0 <= limit <= 100:
@@ -102,7 +124,7 @@ def run(con, input_name, run_id=None):
     mode = semantic.selected_mode()
     model = semantic.load_ranker(mode, semantic.model_dir()) if mode != "baseline" else None
     with providers.request_budget(limit, seconds):
-        return _run(con, input_name, run_id, mode=mode, model=model)
+        return _run(con, input_name, run_id, mode=mode, model=model, scope=scope)
 
 
 def _ranking_version(mode):
@@ -123,19 +145,54 @@ def start_run(con, input_name, run_id, *, mode=None):
     return company
 
 
-def _run(con, input_name, run_id=None, *, mode, model):
+def available_scopes(profile):
+    """List the non-company scopes supported by current target evidence."""
+    claims = [offer for offer in verifier.public_offerings(profile) if verifier.owned_product(profile, offer)]
+    return business_lines.search_scopes(claims)
+
+
+def business_discovery_sources(query, profiles, *, scope=None):
+    """Combine stored disclosure and product leads with scoped offering retrieval."""
+    leads, sources = {}, {}
+    claims = verifier.public_offerings(query, scoped=True, scope=scope)
+    lines = {business_lines.line_for(claim)[0] for claim in claims}
+    for field, route in (("disclosed_competitors", "official_disclosure"),
+                         ("product_alternative_leads", "product_alternative")):
+        for lead in query.get(field, []):
+            if scope and lead.get("business_lines") and not lines.intersection(lead["business_lines"]):
+                continue
+            key = db.canonical(lead["name"])
+            leads[key] = lead["name"]
+            sources.setdefault(key, []).append({"route": route, "source_url": lead["source_url"]})
+    target_signals = {claim["name"] for claim in claims}
+    for profile in profiles:
+        if target_signals.intersection(inventory.signals(profile, "business")):
+            sources.setdefault(db.canonical(profile["name"]), []).append(
+                {"route": "offering_similarity", "source_url": None}
+            )
+    return leads, sources
+
+
+def _run(con, input_name, run_id=None, *, mode, model, scope=None):
     run_id = run_id or uuid.uuid4().hex[:12]
     co = start_run(con, input_name, run_id, mode=mode)
     version = _ranking_version(mode)
 
     diagnostics = []
     ip, profiles = rank.build_pool(con, input_name, allow_web=False, diagnostics=diagnostics)
-    business_leads = {}
+    business_leads, discovery_sources = business_discovery_sources(ip, profiles, scope=scope)
+    target_lookup = {"status": "not_attempted"}
     business_target = providers.BUSINESS_POOL_TARGET
     initial_limit = rank.CONFIG["target"]
 
+    decisions = []
+
     def _rank():
-        scored_business, scored_talent = rank.rank_tracks(con, ip, profiles, model=model)
+        nonlocal decisions
+        decisions = list(verifier.decisions(ip, profiles, scope=scope))
+        scored_business, scored_talent = rank.rank_tracks(
+            con, ip, profiles, model=model, business_decisions=decisions, scope=scope,
+        )
         business, business_block = rank.finalize(scored_business, initial_limit, include_additional=True)
         talent, talent_block = rank.finalize(scored_talent, initial_limit, track="talent", include_additional=True)
         return business, business_block, talent, talent_block
@@ -155,18 +212,29 @@ def _run(con, input_name, run_id=None, *, mode, model):
                 (run_id, len(business_leads), len(business), business_target),
             )
 
+    def business_needs_expansion():
+        if (target_lookup["status"] == "not_attempted"
+                and verifier.profile_completeness(ip, scope=scope)["needs_enrichment"]):
+            return True
+        if len(biz_ranked) < business_target:
+            return True
+        covered = {business_lines.line_for(match.query)[0]
+                   for decision in decisions for match in decision.matches
+                   if scope is not None or match.company_eligible}
+        return bool(business_lines.grouped_offerings(ip, scope=scope).keys() - covered)
+
     _set(con, run_id, progress=0.5, stage="ranking local evidence")
     biz_ranked, biz_block, tal_ranked, tal_block = _rank()
     pool = {db.canonical(p["name"]): p for p in profiles}
     attempted = {"business": set(), "talent": set()}
     unavailable = set()
-    if (len(biz_ranked) < business_target or tal_block) and (
+    if (business_needs_expansion() or tal_block) and (
         providers.llm_available() or providers.websearch_available()
     ):
         _publish(biz_ranked, biz_block, tal_ranked, tal_block)
     for round_number in range(MAX_DISCOVERY_ROUNDS):
         for track in ("business", "talent"):
-            short = len(biz_ranked) < business_target if track == "business" else tal_block
+            short = business_needs_expansion() if track == "business" else tal_block
             if not short or track in unavailable or providers.budget_exhausted():
                 continue
             if not (providers.llm_available() or providers.websearch_available()):
@@ -179,7 +247,9 @@ def _run(con, input_name, run_id=None, *, mode, model):
             updated, more = rank.build_pool(
                 con, input_name, allow_web=True, diagnostics=diagnostics, track=track,
                 round_number=round_number, known_pool=pool, attempted=attempted[track],
-                input_profile=ip, business_leads=business_leads, enrich_limit=enrich_limit,
+                input_profile=ip, business_leads=business_leads, enrich_limit=enrich_limit, scope=scope,
+                target_lookup=target_lookup,
+                discovery_sources=discovery_sources if track == "business" else None,
             )
             ip = rank._extend_profile(ip, updated)
             if not ip.get("offerings" if track == "business" else "skills"):
@@ -191,18 +261,18 @@ def _run(con, input_name, run_id=None, *, mode, model):
             profiles = rank.unique_candidates(ip, pool.values())
             biz_ranked, biz_block, tal_ranked, tal_block = _rank()
             _publish(biz_ranked, biz_block, tal_ranked, tal_block)
-        if (len(biz_ranked) >= business_target and not tal_block) or providers.budget_exhausted():
+        if (not business_needs_expansion() and not tal_block) or providers.budget_exhausted():
             break
 
-    if not verifier.public_offerings(ip, scoped=True):
-        biz_block = "Business competitors: no verified public offering for the input company."
+    if not verifier.public_offerings(ip, scoped=True, scope=scope):
+        biz_block = "Business competitors: no qualified product evidence in the selected scope."
     if not tal_ranked and not ip.get("skills"):
         tal_block = "Talent peers: no hiring-skill evidence in the input profile."
 
     _set(con, run_id, progress=0.85, stage="persisting")
     input_id = _persist_profile(con, ip)
     verified_business_names = {
-        db.canonical(profile["name"]) for profile, _ in verifier.business_pool(ip, profiles)
+        db.canonical(decision.candidate["name"]) for decision in decisions if decision.status == "verified"
     }
     indexed_business = {
         row["company_id"]: json.loads(row["record_json"])
@@ -224,7 +294,7 @@ def _run(con, input_name, run_id=None, *, mode, model):
     _publish(biz_ranked, biz_block, tal_ranked, tal_block, final=True)
 
     messages = [item for item in (biz_block, tal_block) if item]
-    if messages:
+    if messages or diagnostics:
         messages.extend(dict.fromkeys(diagnostics))
         if providers.deadline_reached():
             messages.append("Live lookup time budget reached.")
@@ -233,6 +303,24 @@ def _run(con, input_name, run_id=None, *, mode, model):
         messages.append(providers.provider_status())
     blocker = " ".join(messages) or None
     status = "incomplete" if blocker else "done"
+    if scope is None:
+        all_business = rank.rank_business(ip, profiles, decisions=decisions, include_substitutes=True)
+        scopes = rank.scope_results(ip, all_business, initial_limit)
+        known_line_ids = {item["id"] for item in scopes}
+        scopes = [{**item, "kind": "business_unit"} for item in scopes]
+        for item in available_scopes(ip):
+            if item["kind"] == "business_unit" and item["id"] in known_line_ids:
+                continue
+            scoped = rank.rank_business(ip, profiles, scope=item)
+            scopes.append({**item, "count": len(scoped), "results": [
+                dict(row, rank=index) for index, row in enumerate(scoped[:initial_limit], 1)
+            ]})
+    else:
+        scopes = []
+    target_evidence = verifier.profile_completeness(ip, scope=scope, lookup_status=target_lookup["status"])
+    with con:
+        leads = {key: name for key, name in business_leads.items() if key != db.canonical(ip["name"])}
+        _store_verification(con, run_id, decisions, leads, attempted["business"], scopes, target_evidence, discovery_sources)
     _set(con, run_id, status=status, progress=1.0, stage=status, blocker=blocker)
     return run_id
 
@@ -265,4 +353,12 @@ def results(con, run_id):
             additional[track] = ranked[initial_limit:]
     if additional is not None:
         out["additional"] = additional
+        audit = con.execute(
+            "SELECT decisions_json FROM business_verification WHERE run_id=?", (run_id,),
+        ).fetchone()
+        if audit:
+            verification = json.loads(audit[0])
+            out["business_scopes"] = verification.pop("scopes", [])
+            out["target_evidence"] = verification.pop("target_evidence", None)
+            out["business_verification"] = verification
     return out

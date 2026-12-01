@@ -11,7 +11,11 @@
         "industry": "IT services",
         "source_url": "https://www.accenture.com/en/services/cloud/application-managed-services",
         "quote": "Application Management Services & Solutions",
-        "markets": []
+        "markets": [],
+        "product_name": "Application Management Services & Solutions",
+        "product_owner": "Accenture",
+        "offering_role": "primary",
+        "role_evidence_quote": "Application Management Services & Solutions"
       },
       {
         "name": "operations-performance-consulting",
@@ -36,7 +40,11 @@
         "industry": "Data platforms",
         "source_url": "https://docs.actian.com/actiandataplatform/User/Introducing_Actian_Warehouse.html",
         "quote": "Introducing Actian Warehouse",
-        "markets": []
+        "markets": [],
+        "product_name": "Introducing Actian Warehouse",
+        "product_owner": "Actian",
+        "offering_role": "primary",
+        "role_evidence_quote": "Introducing Actian Warehouse"
       }
     ]
   },
@@ -134,7 +142,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.alibabacloud.com/en/product/ecs",
         "quote": "Cloud Servers",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloud Servers",
+        "product_owner": "Alibaba Cloud",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloud Servers"
       },
       {
         "name": "data-warehouse",
@@ -143,7 +155,11 @@
         "industry": "Data platforms",
         "source_url": "https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-mysql/getting-started/getting-started-for-data-warehouse",
         "quote": "AnalyticDB Data Warehouse Edition",
-        "markets": []
+        "markets": [],
+        "product_name": "AnalyticDB Data Warehouse Edition",
+        "product_owner": "Alibaba Cloud",
+        "offering_role": "primary",
+        "role_evidence_quote": "AnalyticDB Data Warehouse Edition"
       },
       {
         "name": "hosted-gpu-compute",
@@ -152,7 +168,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.alibabacloud.com/help/en/ecs/user-guide/gpu-accelerated-compute-optimized-and-vgpu-accelerated-instance-families-1",
         "quote": "Alibaba Cloud GPU ECS instances (gn/vgn/sgn series) - Elastic Compute Service - Alibaba Cloud Documentation Center",
-        "markets": []
+        "markets": [],
+        "product_name": "Alibaba Cloud GPU ECS instances (gn/vgn/sgn series) - Elastic Compute Service - Alibaba Cloud Documentation Center",
+        "product_owner": "Alibaba Cloud",
+        "offering_role": "primary",
+        "role_evidence_quote": "Alibaba Cloud GPU ECS instances (gn/vgn/sgn series) - Elastic Compute Service - Alibaba Cloud Documentation Center"
       }
     ]
   },
@@ -171,7 +191,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Ally Bank Spending Account",
+        "product_owner": "Ally Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ally Bank Spending Account"
       }
     ]
   },
@@ -190,7 +214,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Amalgamated Bank Purpose Checking",
+        "product_owner": "Amalgamated Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Amalgamated Bank Purpose Checking"
       }
     ]
   },
@@ -206,7 +234,21 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Instances.html",
         "quote": "Amazon EC2 instances",
-        "markets": []
+        "markets": [
+          "US"
+        ],
+        "product_name": "Amazon EC2",
+        "markets_complete": false,
+        "market_source_url": "https://docs.aws.amazon.com/general/latest/gr/ec2-service.html",
+        "product_owner": "Amazon Web Services",
+        "offering_role": "primary",
+        "buyer_segments": [
+          "enterprise-sap-platform-teams"
+        ],
+        "workloads": [
+          "production-sap-hana"
+        ],
+        "workload_source_url": "https://docs.aws.amazon.com/sap/latest/general/sap-hana-aws-ec2.html"
       },
       {
         "name": "data-warehouse",
@@ -215,7 +257,11 @@
         "industry": "Data platforms",
         "source_url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
         "quote": "Amazon Redshift",
-        "markets": []
+        "markets": [],
+        "product_name": "Amazon Redshift",
+        "product_owner": "Amazon Web Services",
+        "offering_role": "primary",
+        "role_evidence_quote": "Amazon Redshift"
       },
       {
         "name": "hosted-gpu-compute",
@@ -233,7 +279,10 @@
         "industry": "Database and search software",
         "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vector-search.html",
         "quote": "Vector search - Amazon OpenSearch Service",
-        "markets": []
+        "markets": [],
+        "product_name": "Amazon OpenSearch Service",
+        "product_owner": "Amazon Web Services",
+        "offering_role": "secondary"
       },
       {
         "name": "content-delivery-network",
@@ -243,8 +292,25 @@
         "source_url": "https://aws.amazon.com/cloudfront/",
         "quote": "Amazon CloudFront",
         "markets": []
+      },
+      {
+        "name": "operational-document-database",
+        "title": "Managed operational document database",
+        "customer_type": "B2B",
+        "industry": "Operational databases",
+        "source_url": "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html",
+        "quote": "Amazon DocumentDB makes it easy to set up, operate, and scale MongoDB-compatible databases in the cloud.",
+        "markets": [],
+        "product_name": "Amazon DocumentDB",
+        "product_owner": "Amazon Web Services",
+        "offering_role": "primary",
+        "role": "core",
+        "weight": 1.0
       }
-    ]
+    ],
+    "corporate_group_id": "amazon",
+    "corporate_parent": "Amazon",
+    "corporate_group_source_url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders"
   },
   {
     "name": "Atlantic.Net",
@@ -258,7 +324,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.atlantic.net/cloud-platform/",
         "quote": "Cloud Platform: Servers, Storage and API",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloud Platform: Servers, Storage and API",
+        "product_owner": "Atlantic.Net",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloud Platform: Servers, Storage and API"
       },
       {
         "name": "hosted-gpu-compute",
@@ -267,7 +337,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.atlantic.net/gpu-server-hosting/",
         "quote": "NVIDIA GPU Server Hosting for AI and HPC - Atlantic.Net",
-        "markets": []
+        "markets": [],
+        "product_name": "NVIDIA GPU Server Hosting for AI and HPC - Atlantic.Net",
+        "product_owner": "Atlantic.Net",
+        "offering_role": "primary",
+        "role_evidence_quote": "NVIDIA GPU Server Hosting for AI and HPC - Atlantic.Net"
       }
     ]
   },
@@ -322,7 +396,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "BancFirst E-Connect Account",
+        "product_owner": "BancFirst",
+        "offering_role": "primary",
+        "role_evidence_quote": "BancFirst E-Connect Account"
       }
     ]
   },
@@ -341,7 +419,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Bangor Savings Bank Benefit Promise℠ Account",
+        "product_owner": "Bangor Savings Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Bangor Savings Bank Benefit Promise℠ Account"
       }
     ]
   },
@@ -360,7 +442,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Bank of America SafeBalance Banking",
+        "product_owner": "Bank of America",
+        "offering_role": "primary",
+        "role_evidence_quote": "Bank of America SafeBalance Banking"
       }
     ]
   },
@@ -379,7 +465,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Banner Bank Banner's Digital Account",
+        "product_owner": "Banner Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Banner Bank Banner's Digital Account"
       }
     ]
   },
@@ -398,7 +488,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Berkshire Bank MyFreedom Checking",
+        "product_owner": "Berkshire Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Berkshire Bank MyFreedom Checking"
       }
     ]
   },
@@ -414,7 +508,11 @@
         "industry": "IT services",
         "source_url": "https://www.birlasoft.com/services/application-infrastructure-services/application-services",
         "quote": "Managed Application Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Managed Application Services",
+        "product_owner": "Birlasoft",
+        "offering_role": "primary",
+        "role_evidence_quote": "Managed Application Services"
       }
     ]
   },
@@ -433,7 +531,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "BMO Smart Money Checking",
+        "product_owner": "BMO Bank US",
+        "offering_role": "primary",
+        "role_evidence_quote": "BMO Smart Money Checking"
       }
     ]
   },
@@ -468,7 +570,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Busey Bank Bridge Checking",
+        "product_owner": "Busey Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Busey Bank Bridge Checking"
       }
     ]
   },
@@ -484,7 +590,11 @@
         "industry": "Logistics",
         "source_url": "https://www.chrobinson.com/en-gb/shippers/freight-services/ocean/",
         "quote": "Ocean Shipping and Freight Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean Shipping and Freight Services",
+        "product_owner": "C.H. Robinson",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean Shipping and Freight Services"
       }
     ]
   },
@@ -503,7 +613,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Capital One 360 Checking Account",
+        "product_owner": "Capital One",
+        "offering_role": "primary",
+        "role_evidence_quote": "Capital One 360 Checking Account"
       }
     ]
   },
@@ -540,7 +654,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Cathay Bank Everyday Checking",
+        "product_owner": "Cathay Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cathay Bank Everyday Checking"
       }
     ]
   },
@@ -574,7 +692,11 @@
         "industry": "Logistics",
         "source_url": "https://www.cevalogistics.com/en/what-we-do/ocean-freight",
         "quote": "Ocean freight forwarder",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean freight forwarder",
+        "product_owner": "CEVA Logistics",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean freight forwarder"
       }
     ]
   },
@@ -590,7 +712,11 @@
         "industry": "IT services",
         "source_url": "https://www.cgi.com/en/application-services",
         "quote": "Application development and maintenance services",
-        "markets": []
+        "markets": [],
+        "product_name": "Application development and maintenance services",
+        "product_owner": "CGI",
+        "offering_role": "primary",
+        "role_evidence_quote": "Application development and maintenance services"
       }
     ]
   },
@@ -608,7 +734,11 @@
         "quote": "online checking account",
         "markets": [
           "US"
-        ]
+        ],
+        "product_name": "online checking account",
+        "product_owner": "Charles Schwab",
+        "offering_role": "primary",
+        "role_evidence_quote": "online checking account"
       }
     ]
   },
@@ -640,7 +770,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.cherryservers.com/knowledge/docs/compute/virtual-servers",
         "quote": "Virtual Servers",
-        "markets": []
+        "markets": [],
+        "product_name": "Virtual Servers",
+        "product_owner": "Cherry Servers",
+        "offering_role": "primary",
+        "role_evidence_quote": "Virtual Servers"
       }
     ]
   },
@@ -659,7 +793,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "CIBC Bank USA EasyPath Access Account",
+        "product_owner": "CIBC Bank USA",
+        "offering_role": "primary",
+        "role_evidence_quote": "CIBC Bank USA EasyPath Access Account"
       }
     ]
   },
@@ -678,7 +816,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Citi Access Checking",
+        "product_owner": "Citigroup",
+        "offering_role": "primary",
+        "role_evidence_quote": "Citi Access Checking"
       }
     ]
   },
@@ -697,7 +839,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Citizens EverValue Checking Account",
+        "product_owner": "Citizens Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Citizens EverValue Checking Account"
       }
     ]
   },
@@ -713,7 +859,11 @@
         "industry": "Data platforms",
         "source_url": "https://www.cloudera.com/products/data-warehouse.html",
         "quote": "Cloudera Data Warehouse",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloudera Data Warehouse",
+        "product_owner": "Cloudera",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloudera Data Warehouse"
       }
     ]
   },
@@ -729,7 +879,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.cloudsigma.com/pages/cloud-servers",
         "quote": "Cloud Servers",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloud Servers",
+        "product_owner": "CloudSigma",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloud Servers"
       }
     ]
   },
@@ -745,7 +899,11 @@
         "industry": "IT services",
         "source_url": "https://www.coforge.com/capabilities/engineering/modern-application-management-services",
         "quote": "Modern Application Management Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Modern Application Management Services",
+        "product_owner": "Coforge",
+        "offering_role": "primary",
+        "role_evidence_quote": "Modern Application Management Services"
       }
     ]
   },
@@ -780,7 +938,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Columbia Bank Foundation Checking",
+        "product_owner": "Columbia Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Columbia Bank Foundation Checking"
       }
     ]
   },
@@ -796,7 +958,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://docs.contabo.com/docs/products/cloud-vps/",
         "quote": "Cloud VPS",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloud VPS",
+        "product_owner": "Contabo",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloud VPS"
       }
     ]
   },
@@ -828,7 +994,11 @@
         "industry": "Business software",
         "source_url": "https://newsroom.darwinbox.com/darwinbox-launches-cortex-ai-native-hcm-platform",
         "quote": "HCM platform",
-        "markets": []
+        "markets": [],
+        "product_name": "HCM platform",
+        "product_owner": "Darwinbox",
+        "offering_role": "primary",
+        "role_evidence_quote": "HCM platform"
       }
     ]
   },
@@ -844,7 +1014,11 @@
         "industry": "Data platforms",
         "source_url": "https://docs.databricks.com/aws/en/sql/",
         "quote": "Data warehousing on Databricks",
-        "markets": []
+        "markets": [],
+        "product_name": "Data warehousing on Databricks",
+        "product_owner": "Databricks",
+        "offering_role": "primary",
+        "role_evidence_quote": "Data warehousing on Databricks"
       }
     ]
   },
@@ -860,7 +1034,11 @@
         "industry": "Logistics",
         "source_url": "https://deugro.com/services/ocean-freight/",
         "quote": "Ocean Freight",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean Freight",
+        "product_owner": "deugro",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean Freight"
       }
     ]
   },
@@ -892,7 +1070,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.digitalocean.com/products/droplets",
         "quote": "virtual machines",
-        "markets": []
+        "markets": [],
+        "product_name": "virtual machines",
+        "product_owner": "DigitalOcean",
+        "offering_role": "primary",
+        "role_evidence_quote": "virtual machines"
       },
       {
         "name": "hosted-gpu-compute",
@@ -901,7 +1083,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://docs.digitalocean.com/products/droplets/details/gpu-availability/",
         "quote": "GPU Droplet Availability by Region",
-        "markets": []
+        "markets": [],
+        "product_name": "GPU Droplet Availability by Region",
+        "product_owner": "DigitalOcean",
+        "offering_role": "primary",
+        "role_evidence_quote": "GPU Droplet Availability by Region"
       }
     ]
   },
@@ -952,7 +1138,11 @@
         "industry": "Logistics",
         "source_url": "https://www.dpworld.com/en/supply-chain-solutions/freight-forwarding/ocean",
         "quote": "Ocean Freight Services and Solutions",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean Freight Services and Solutions",
+        "product_owner": "DP World",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean Freight Services and Solutions"
       }
     ]
   },
@@ -1000,7 +1190,11 @@
         "industry": "Logistics",
         "source_url": "https://www.dsv.com/en/our-solutions/modes-of-transport/sea-freight",
         "quote": "Sea freight services",
-        "markets": []
+        "markets": [],
+        "product_name": "Sea freight services",
+        "product_owner": "DSV",
+        "offering_role": "primary",
+        "role_evidence_quote": "Sea freight services"
       }
     ]
   },
@@ -1050,7 +1244,11 @@
         "industry": "IT services",
         "source_url": "https://www.endava.com/capabilities/modern-managed-services/modern-application-management",
         "quote": "Modern Application Management",
-        "markets": []
+        "markets": [],
+        "product_name": "Modern Application Management",
+        "product_owner": "Endava",
+        "offering_role": "primary",
+        "role_evidence_quote": "Modern Application Management"
       }
     ]
   },
@@ -1098,7 +1296,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.exoscale.com/compute/",
         "quote": "Cloud Servers",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloud Servers",
+        "product_owner": "Exoscale",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloud Servers"
       },
       {
         "name": "hosted-gpu-compute",
@@ -1139,7 +1341,11 @@
         "industry": "Logistics",
         "source_url": "https://www.fedex.com/en-us/logistics/ocean-freight-forwarding.html",
         "quote": "International Ocean Freight Shipping for Businesses",
-        "markets": []
+        "markets": [],
+        "product_name": "International Ocean Freight Shipping for Businesses",
+        "product_owner": "FedEx",
+        "offering_role": "primary",
+        "role_evidence_quote": "International Ocean Freight Shipping for Businesses"
       }
     ]
   },
@@ -1158,7 +1364,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Fifth Third Bank Express Account",
+        "product_owner": "Fifth Third Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Fifth Third Bank Express Account"
       }
     ]
   },
@@ -1192,7 +1402,11 @@
         "quote": "Personal Checking Account",
         "markets": [
           "US"
-        ]
+        ],
+        "product_name": "Personal Checking Account",
+        "product_owner": "First Citizens Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Personal Checking Account"
       }
     ]
   },
@@ -1246,7 +1460,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Flagstar Bank Flagstar One Account",
+        "product_owner": "Flagstar Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Flagstar Bank Flagstar One Account"
       }
     ]
   },
@@ -1262,7 +1480,11 @@
         "industry": "Logistics",
         "source_url": "https://www.flexport.com/products/ocean-freight/",
         "quote": "Ocean Freight Forwarding",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean Freight Forwarding",
+        "product_owner": "Flexport",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean Freight Forwarding"
       }
     ]
   },
@@ -1297,7 +1519,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Fulton Bank Xpress Account",
+        "product_owner": "Fulton Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Fulton Bank Xpress Account"
       }
     ]
   },
@@ -1313,7 +1539,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://gcore.com/cloud/virtual-machines",
         "quote": "Cloud Virtual Machine Hosting",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloud Virtual Machine Hosting",
+        "product_owner": "Gcore",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloud Virtual Machine Hosting"
       }
     ]
   },
@@ -1329,7 +1559,11 @@
         "industry": "Logistics",
         "source_url": "https://www.gw-world.com/solutions/transport/sea-freight",
         "quote": "Global Sea Freight Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Global Sea Freight Services",
+        "product_owner": "Gebrüder Weiss",
+        "offering_role": "primary",
+        "role_evidence_quote": "Global Sea Freight Services"
       }
     ]
   },
@@ -1345,7 +1579,11 @@
         "industry": "Logistics",
         "source_url": "https://geodis.com/transport-services/ocean-freight",
         "quote": "Ocean Freight",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean Freight",
+        "product_owner": "GEODIS",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean Freight"
       }
     ]
   },
@@ -1393,7 +1631,21 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://cloud.google.com/products/compute",
         "quote": "Virtual machines",
-        "markets": []
+        "markets": [
+          "US"
+        ],
+        "product_name": "Google Compute Engine",
+        "markets_complete": false,
+        "market_source_url": "https://docs.cloud.google.com/compute/docs/regions-zones",
+        "product_owner": "Google Cloud",
+        "offering_role": "primary",
+        "buyer_segments": [
+          "enterprise-sap-platform-teams"
+        ],
+        "workloads": [
+          "production-sap-hana"
+        ],
+        "workload_source_url": "https://docs.cloud.google.com/sap/docs/sap-hana-planning-guide"
       },
       {
         "name": "data-warehouse",
@@ -1401,8 +1653,11 @@
         "customer_type": "B2B",
         "industry": "Data platforms",
         "source_url": "https://docs.cloud.google.com/bigquery/docs/introduction",
-        "quote": "BigQuery",
-        "markets": []
+        "quote": "a cloud-based data warehouse and powerful analytic tools",
+        "markets": [],
+        "product_name": "Google BigQuery",
+        "product_owner": "Google Cloud",
+        "offering_role": "primary"
       },
       {
         "name": "hosted-gpu-compute",
@@ -1411,7 +1666,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://docs.cloud.google.com/compute/docs/gpus/",
         "quote": "GPU machine types  |  Compute Engine  |  Google Cloud Documentation",
-        "markets": []
+        "markets": [],
+        "product_name": "GPU machine types  |  Compute Engine  |  Google Cloud Documentation",
+        "product_owner": "Google Cloud",
+        "offering_role": "primary",
+        "role_evidence_quote": "GPU machine types  |  Compute Engine  |  Google Cloud Documentation"
       },
       {
         "name": "vector-similarity-search",
@@ -1420,9 +1679,29 @@
         "industry": "Database and search software",
         "source_url": "https://docs.cloud.google.com/vertex-ai/docs/vector-search/overview",
         "quote": "Vector Search",
-        "markets": []
+        "markets": [],
+        "product_name": "Vertex AI Vector Search",
+        "product_owner": "Google Cloud",
+        "offering_role": "primary"
+      },
+      {
+        "name": "operational-document-database",
+        "title": "Managed operational document database",
+        "customer_type": "B2B",
+        "industry": "Operational databases",
+        "source_url": "https://cloud.google.com/products/firestore",
+        "quote": "Enterprise-grade document database with MongoDB compatibility",
+        "markets": [],
+        "product_name": "Firestore",
+        "product_owner": "Google Cloud",
+        "offering_role": "primary",
+        "role": "core",
+        "weight": 1.0
       }
-    ]
+    ],
+    "corporate_group_id": "alphabet",
+    "corporate_parent": "Alphabet",
+    "corporate_group_source_url": "https://abc.xyz/investor/events/event-details/2026/2025-Q4-Earnings-Call-2026-Dr_C033hS6/default.aspx"
   },
   {
     "name": "Happiest Minds Technologies",
@@ -1436,7 +1715,11 @@
         "industry": "IT services",
         "source_url": "https://www.happiestminds.com/services/application-maintenance-support-ams/",
         "quote": "Application Maintenance & Support",
-        "markets": []
+        "markets": [],
+        "product_name": "Application Maintenance & Support",
+        "product_owner": "Happiest Minds Technologies",
+        "offering_role": "primary",
+        "role_evidence_quote": "Application Maintenance & Support"
       }
     ]
   },
@@ -1502,7 +1785,11 @@
         "industry": "Logistics",
         "source_url": "https://www.hellmann.com/en/products/seafreight",
         "quote": "Seafreight",
-        "markets": []
+        "markets": [],
+        "product_name": "Seafreight",
+        "product_owner": "Hellmann Worldwide Logistics",
+        "offering_role": "primary",
+        "role_evidence_quote": "Seafreight"
       }
     ]
   },
@@ -1518,7 +1805,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.hetzner.com/cloud/",
         "quote": "Cloud Server",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloud Server",
+        "product_owner": "Hetzner",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloud Server"
       },
       {
         "name": "hosted-gpu-compute",
@@ -1559,7 +1850,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.huaweicloud.com/intl/en-us/product/ecs.html",
         "quote": "Cloud Server",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloud Server",
+        "product_owner": "Huawei Cloud",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloud Server"
       },
       {
         "name": "data-warehouse",
@@ -1568,7 +1863,11 @@
         "industry": "Data platforms",
         "source_url": "https://support.huaweicloud.com/eu/wtsnew-dws/index.html",
         "quote": "Data Warehouse Service",
-        "markets": []
+        "markets": [],
+        "product_name": "Data Warehouse Service",
+        "product_owner": "Huawei Cloud",
+        "offering_role": "primary",
+        "role_evidence_quote": "Data Warehouse Service"
       },
       {
         "name": "hosted-gpu-compute",
@@ -1577,7 +1876,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://support.huaweicloud.com/intl/en-us/productdesc-ecs/ecs_01_0045.html",
         "quote": "GPU-accelerated ECSs",
-        "markets": []
+        "markets": [],
+        "product_name": "GPU-accelerated ECSs",
+        "product_owner": "Huawei Cloud",
+        "offering_role": "primary",
+        "role_evidence_quote": "GPU-accelerated ECSs"
       }
     ]
   },
@@ -1595,7 +1898,11 @@
         "quote": "Open a Checking Account",
         "markets": [
           "US"
-        ]
+        ],
+        "product_name": "Open a Checking Account",
+        "product_owner": "Huntington Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Open a Checking Account"
       }
     ]
   },
@@ -1611,7 +1918,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.ibm.com/products/virtual-servers",
         "quote": "Cloud Virtual Server",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloud Virtual Server",
+        "product_owner": "IBM",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloud Virtual Server"
       },
       {
         "name": "data-warehouse",
@@ -1620,7 +1931,11 @@
         "industry": "Data platforms",
         "source_url": "https://www.ibm.com/products/db2-warehouse",
         "quote": "IBM Db2 Warehouse",
-        "markets": []
+        "markets": [],
+        "product_name": "IBM Db2 Warehouse",
+        "product_owner": "IBM",
+        "offering_role": "primary",
+        "role_evidence_quote": "IBM Db2 Warehouse"
       },
       {
         "name": "1.0.0-pilot/it_services_delivery",
@@ -1629,7 +1944,11 @@
         "industry": "IT services",
         "source_url": "https://www.ibm.com/consulting/applications",
         "quote": "Application Management Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Application Management Services",
+        "product_owner": "IBM",
+        "offering_role": "primary",
+        "role_evidence_quote": "Application Management Services"
       },
       {
         "name": "hosted-gpu-compute",
@@ -1638,7 +1957,25 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.ibm.com/cloud/gpu-ai-accelerator/nvidia",
         "quote": "NVIDIA GPUs on IBM Cloud",
-        "markets": []
+        "markets": [],
+        "product_name": "NVIDIA GPUs on IBM Cloud",
+        "product_owner": "IBM",
+        "offering_role": "primary",
+        "role_evidence_quote": "NVIDIA GPUs on IBM Cloud"
+      },
+      {
+        "name": "operational-document-database",
+        "title": "Managed operational document database",
+        "customer_type": "B2B",
+        "industry": "Operational databases",
+        "source_url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-what-is-cloudant",
+        "quote": "IBM Cloudant is a document database available as a Database-as-a-Service (DBaaS) that runs in the IBM Cloud.",
+        "markets": [],
+        "product_name": "IBM Cloudant",
+        "product_owner": "IBM",
+        "offering_role": "primary",
+        "role": "core",
+        "weight": 1.0
       }
     ]
   },
@@ -1732,7 +2069,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.kamatera.com/products/cloud-servers/",
         "quote": "Cloud Servers",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloud Servers",
+        "product_owner": "Kamatera",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloud Servers"
       }
     ]
   },
@@ -1751,7 +2092,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "KeyBank Hassle-Free Account",
+        "product_owner": "KeyBank",
+        "offering_role": "primary",
+        "role_evidence_quote": "KeyBank Hassle-Free Account"
       }
     ]
   },
@@ -1799,7 +2144,11 @@
         "industry": "Logistics",
         "source_url": "https://www.kuehne-nagel.com/services/sea-freight",
         "quote": "Sea freight shipping solutions",
-        "markets": []
+        "markets": [],
+        "product_name": "Sea freight shipping solutions",
+        "product_owner": "Kuehne+Nagel",
+        "offering_role": "primary",
+        "role_evidence_quote": "Sea freight shipping solutions"
       }
     ]
   },
@@ -1815,7 +2164,11 @@
         "industry": "IT services",
         "source_url": "https://www.kyndryl.com/us/en/services/applications/application-management",
         "quote": "Application Management Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Application Management Services",
+        "product_owner": "Kyndryl",
+        "offering_role": "primary",
+        "role_evidence_quote": "Application Management Services"
       }
     ]
   },
@@ -1840,7 +2193,10 @@
         "industry": "Business software",
         "source_url": "https://www.leadsquared.com/sales-crm-pricing/",
         "quote": "Sales CRM",
-        "markets": []
+        "markets": [],
+        "product_name": "LeadSquared Sales CRM",
+        "product_owner": "LeadSquared",
+        "offering_role": "primary"
       }
     ]
   },
@@ -1875,7 +2231,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "M&T Bank MyWay Banking Checking Account",
+        "product_owner": "M&T Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "M&T Bank MyWay Banking Checking Account"
       }
     ]
   },
@@ -1907,7 +2267,11 @@
         "industry": "Logistics",
         "source_url": "https://mahindralogistics.com/freight-forwarding-solutions/ocean-freight/",
         "quote": "Ocean Freight Forwarding Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean Freight Forwarding Services",
+        "product_owner": "Mahindra Logistics",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean Freight Forwarding Services"
       }
     ]
   },
@@ -1939,7 +2303,21 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://azure.microsoft.com/en-us/pricing/details/virtual-machines/windows/",
         "quote": "Windows Virtual Machines",
-        "markets": []
+        "markets": [
+          "US"
+        ],
+        "product_name": "Azure Virtual Machines",
+        "markets_complete": false,
+        "market_source_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/regions",
+        "product_owner": "Microsoft",
+        "offering_role": "primary",
+        "buyer_segments": [
+          "enterprise-sap-platform-teams"
+        ],
+        "workloads": [
+          "production-sap-hana"
+        ],
+        "workload_source_url": "https://learn.microsoft.com/en-us/azure/sap/workloads/hana-vm-operations"
       },
       {
         "name": "data-warehouse",
@@ -1948,7 +2326,10 @@
         "industry": "Data platforms",
         "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/",
         "quote": "Fabric Data Warehouse",
-        "markets": []
+        "markets": [],
+        "product_name": "Azure Synapse Analytics",
+        "product_owner": "Microsoft",
+        "offering_role": "primary"
       },
       {
         "name": "sales-pipeline-crm",
@@ -1957,7 +2338,10 @@
         "industry": "Business software",
         "source_url": "https://www.microsoft.com/en-us/dynamics-365/products/sales",
         "quote": "Dynamics 365 Sales",
-        "markets": []
+        "markets": [],
+        "product_name": "Dynamics 365 Sales",
+        "product_owner": "Microsoft",
+        "offering_role": "primary"
       },
       {
         "name": "hosted-gpu-compute",
@@ -1975,7 +2359,10 @@
         "industry": "Database and search software",
         "source_url": "https://learn.microsoft.com/en-us/azure/search/vector-search-overview",
         "quote": "Vector Search Overview - Azure AI Search",
-        "markets": []
+        "markets": [],
+        "product_name": "Azure Cosmos DB",
+        "product_owner": "Microsoft",
+        "offering_role": "secondary"
       },
       {
         "name": "identity-access-management",
@@ -1984,7 +2371,221 @@
         "industry": "Cybersecurity",
         "source_url": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
         "quote": "Microsoft Entra ID",
+        "markets": [],
+        "product_name": "Microsoft Entra ID",
+        "product_owner": "Microsoft",
+        "offering_role": "primary"
+      },
+      {
+        "name": "video-meetings",
+        "title": "Microsoft Teams online meetings",
+        "product_name": "Microsoft Teams",
+        "customer_type": "B2B",
+        "industry": "Collaboration software",
+        "source_url": "https://www.microsoft.com/en-us/microsoft-teams/online-meetings",
+        "quote": "video conferencing software that brings web conferencing, and audio calls together",
+        "markets": [],
+        "weight": 1.0,
+        "role": "core",
+        "workflow": "video-meetings",
+        "entity_role": "product_vendor",
+        "buyer_outcome": "remote-video-meeting",
+        "delivery_mode": "software",
+        "buyer_segments": [
+          "business teams"
+        ],
+        "product_owner": "Microsoft",
+        "offering_role": "primary"
+      },
+      {
+        "name": "operational-document-database",
+        "title": "Managed operational document database",
+        "customer_type": "B2B",
+        "industry": "Operational databases",
+        "source_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/overview",
+        "quote": "It can accommodate all your operational data models, including document, vector, key-value, graph, and table.",
+        "markets": [],
+        "product_name": "Azure Cosmos DB",
+        "product_owner": "Microsoft",
+        "offering_role": "primary",
+        "role": "core",
+        "weight": 1.0
+      },
+      {
+        "name": "team-channel-messaging",
+        "title": "Persistent team messaging and channels",
+        "customer_type": "B2B",
+        "industry": "Business collaboration",
+        "source_url": "https://www.microsoft.com/en/microsoft-365/business/how-to-use",
+        "quote": "Chat one on one or in groups with colleagues, partners, or customers. Use channels to organize projects, discussions, and files.",
+        "product_name": "Microsoft Teams",
+        "product_owner": "Microsoft",
+        "offering_role": "primary",
+        "buyer_segments": [
+          "business teams"
+        ],
+        "workloads": [
+          "persistent-team-messaging"
+        ],
         "markets": []
+      },
+      {
+        "name": "endpoint-security",
+        "title": "Enterprise endpoint detection and response",
+        "customer_type": "B2B",
+        "industry": "Cybersecurity",
+        "source_url": "https://learn.microsoft.com/en-us/windows/security/cloud-services/microsoft-defender-for-endpoint",
+        "quote": "enterprise endpoint detection and response solution that helps security teams detect, disrupt, investigate, and respond to advanced threats",
+        "product_name": "Microsoft Defender for Endpoint",
+        "product_owner": "Microsoft",
+        "offering_role": "primary",
+        "buyer_segments": [
+          "enterprise-security-teams"
+        ],
+        "workloads": [
+          "endpoint-detection-and-response"
+        ],
+        "markets": []
+      },
+      {
+        "name": "business-productivity-suite",
+        "title": "Business document, spreadsheet, and presentation suite",
+        "customer_type": "B2B",
+        "industry": "Office productivity",
+        "source_url": "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-standard",
+        "quote": "Get apps such as Word, Excel, and PowerPoint across devices",
+        "product_name": "Microsoft 365 Business Standard",
+        "product_owner": "Microsoft",
+        "offering_role": "primary",
+        "markets": []
+      },
+      {
+        "name": "desktop-operating-system",
+        "title": "Personal computer operating system",
+        "customer_type": "B2C",
+        "industry": "Desktop operating systems",
+        "source_url": "https://www.microsoft.com/en-us/windows/windows-11",
+        "quote": "Windows 11 has features, apps, tools, and programs to help you do what you do",
+        "product_name": "Windows 11",
+        "product_owner": "Microsoft",
+        "offering_role": "primary",
+        "markets": []
+      },
+      {
+        "name": "console-gaming",
+        "title": "Console gaming platform",
+        "customer_type": "B2C",
+        "industry": "Console gaming",
+        "source_url": "https://www.microsoft.com/investor/reports/ar26/",
+        "quote": "XBOX hardware and XBOX content and services",
+        "product_name": "Xbox",
+        "product_owner": "Microsoft",
+        "offering_role": "primary",
+        "markets": []
+      },
+      {
+        "name": "erp-financial-close",
+        "product_name": "Dynamics 365 Finance",
+        "product_owner": "Microsoft",
+        "offering_role": "primary",
+        "title": "Core finance accounting and close",
+        "industry": "Enterprise financial software",
+        "quote": "Expedite financial close and reporting with self-serve analytics and agents.",
+        "source_url": "https://www.microsoft.com/en-us/dynamics-365/products/finance",
+        "customer_type": "B2B",
+        "markets": [],
+        "buyer_segments": [
+          "enterprise-finance-teams"
+        ],
+        "workloads": [
+          "record-to-report"
+        ]
+      },
+      {
+        "name": "agile-issue-tracking",
+        "product_name": "Azure Boards",
+        "product_owner": "Microsoft",
+        "offering_role": "primary",
+        "title": "Agile software issue tracking",
+        "industry": "Developer tools",
+        "quote": "Define and update issues, bugs, user stories, and other work with customizable Kanban, Scrum, and Agile tools.",
+        "source_url": "https://learn.microsoft.com/azure/devops/boards/",
+        "customer_type": "B2B",
+        "markets": [],
+        "buyer_segments": [
+          "software-delivery-teams"
+        ],
+        "workloads": [
+          "agile-issue-tracking"
+        ]
+      }
+    ],
+    "portfolio_review": {
+      "source_url": "https://www.microsoft.com/investor/reports/ar26/",
+      "business_lines": [
+        "cloud-infrastructure",
+        "operational-databases",
+        "data-and-analytics",
+        "security-and-identity",
+        "collaboration",
+        "sales-crm",
+        "productivity-software",
+        "desktop-operating-systems",
+        "gaming-platforms",
+        "search-advertising",
+        "enterprise-resource-planning",
+        "developer-tools"
+      ]
+    },
+    "product_alternative_leads": [
+      {
+        "name": "Slack",
+        "source_url": "https://slack.com/features/channels",
+        "business_lines": [
+          "collaboration"
+        ]
+      },
+      {
+        "name": "PlayStation",
+        "source_url": "https://www.playstation.com/en-us/ps5/",
+        "business_lines": [
+          "gaming-platforms"
+        ]
+      },
+      {
+        "name": "Apple",
+        "source_url": "https://support.apple.com/en-us/109033",
+        "business_lines": [
+          "desktop-operating-systems"
+        ]
+      },
+      {
+        "name": "CrowdStrike",
+        "source_url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
+        "business_lines": [
+          "security-and-identity"
+        ]
+      },
+      {
+        "name": "Palo Alto Networks",
+        "source_url": "https://www.paloaltonetworks.com/cortex/cortex-xdr",
+        "business_lines": [
+          "security-and-identity"
+        ]
+      },
+      {
+        "name": "Ping Identity",
+        "source_url": "https://docs.pingidentity.com/pingone/introduction_to_pingone/p1_introduction.html",
+        "business_lines": [
+          "security-and-identity"
+        ]
+      },
+      {
+        "name": "Atlassian",
+        "business_lines": [
+          "developer-tools"
+        ],
+        "source_url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-the-calendar-view-of-your-plan/"
       }
     ]
   },
@@ -2016,7 +2617,11 @@
         "industry": "Data platforms",
         "source_url": "https://motherduck.com/product/",
         "quote": "Serverless Data Warehouse Built on DuckDB",
-        "markets": []
+        "markets": [],
+        "product_name": "Serverless Data Warehouse Built on DuckDB",
+        "product_owner": "MotherDuck",
+        "offering_role": "primary",
+        "role_evidence_quote": "Serverless Data Warehouse Built on DuckDB"
       }
     ]
   },
@@ -2032,7 +2637,11 @@
         "industry": "IT services",
         "source_url": "https://www.mphasis.com/home/services/application-services/application-management-services.html",
         "quote": "Application Development and Maintenance Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Application Development and Maintenance Services",
+        "product_owner": "Mphasis",
+        "offering_role": "primary",
+        "role_evidence_quote": "Application Development and Maintenance Services"
       }
     ]
   },
@@ -2048,7 +2657,11 @@
         "industry": "IT services",
         "source_url": "https://www.nagarro.com/en/services/ams",
         "quote": "Application Development and Managed Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Application Development and Managed Services",
+        "product_owner": "Nagarro",
+        "offering_role": "primary",
+        "role_evidence_quote": "Application Development and Managed Services"
       }
     ]
   },
@@ -2064,7 +2677,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.netcup.com/en/server/vps",
         "quote": "VPS hosting",
-        "markets": []
+        "markets": [],
+        "product_name": "VPS hosting",
+        "product_owner": "netcup",
+        "offering_role": "primary",
+        "role_evidence_quote": "VPS hosting"
       }
     ]
   },
@@ -2080,7 +2697,11 @@
         "industry": "Logistics",
         "source_url": "https://www.nipponexpress.com/service/transportation/ocean/",
         "quote": "International Ocean Freight Shipping",
-        "markets": []
+        "markets": [],
+        "product_name": "International Ocean Freight Shipping",
+        "product_owner": "Nippon Express",
+        "offering_role": "primary",
+        "role_evidence_quote": "International Ocean Freight Shipping"
       }
     ]
   },
@@ -2128,7 +2749,11 @@
         "industry": "Data platforms",
         "source_url": "https://ocient.com/core-data-warehouse/",
         "quote": "Core Data Warehouse",
-        "markets": []
+        "markets": [],
+        "product_name": "Core Data Warehouse",
+        "product_owner": "Ocient",
+        "offering_role": "primary",
+        "role_evidence_quote": "Core Data Warehouse"
       }
     ]
   },
@@ -2147,7 +2772,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Old National Bank EZ Access Checking Account",
+        "product_owner": "Old National Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Old National Bank EZ Access Checking Account"
       }
     ]
   },
@@ -2188,7 +2817,11 @@
         "industry": "Data platforms",
         "source_url": "https://docs.oracle.com/en/cloud/paas/autonomous-data-warehouse-cloud/cloud_architect.html",
         "quote": "Autonomous Data Warehouse",
-        "markets": []
+        "markets": [],
+        "product_name": "Autonomous Data Warehouse",
+        "product_owner": "Oracle",
+        "offering_role": "primary",
+        "role_evidence_quote": "Autonomous Data Warehouse"
       },
       {
         "name": "sales-pipeline-crm",
@@ -2197,7 +2830,10 @@
         "industry": "Business software",
         "source_url": "https://www.oracle.com/cx/sales/",
         "quote": "Oracle Fusion Sales",
-        "markets": []
+        "markets": [],
+        "product_name": "Oracle Fusion Sales",
+        "product_owner": "Oracle",
+        "offering_role": "primary"
       },
       {
         "name": "hcm",
@@ -2215,7 +2851,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.oracle.com/cloud/compute/gpu/",
         "quote": "GPU, Virtual Machines and Bare Metal",
-        "markets": []
+        "markets": [],
+        "product_name": "GPU, Virtual Machines and Bare Metal",
+        "product_owner": "Oracle",
+        "offering_role": "primary",
+        "role_evidence_quote": "GPU, Virtual Machines and Bare Metal"
       },
       {
         "name": "vector-similarity-search",
@@ -2224,7 +2864,42 @@
         "industry": "Database and search software",
         "source_url": "https://www.oracle.com/database/ai-vector-search/faq/",
         "quote": "Oracle AI Vector Search FAQ",
-        "markets": []
+        "markets": [],
+        "product_name": "Oracle AI Database",
+        "product_owner": "Oracle",
+        "offering_role": "secondary"
+      },
+      {
+        "name": "operational-document-database",
+        "title": "Managed operational document database",
+        "customer_type": "B2B",
+        "industry": "Operational databases",
+        "source_url": "https://docs.oracle.com/en/cloud/paas/autonomous-json-database/index.html",
+        "quote": "Oracle Autonomous AI JSON Database is a feature-scoped service for storing and retrieving JSON document collections using SQL or Document APIs.",
+        "markets": [],
+        "product_name": "Oracle Autonomous AI JSON Database",
+        "product_owner": "Oracle",
+        "offering_role": "primary",
+        "role": "core",
+        "weight": 1.0
+      },
+      {
+        "name": "erp-financial-close",
+        "product_name": "Oracle Fusion Cloud Financial Management",
+        "product_owner": "Oracle",
+        "offering_role": "primary",
+        "title": "Core finance accounting and close",
+        "industry": "Enterprise financial software",
+        "quote": "Oracle Fusion Cloud Financial Management provides a governed system of record for finance",
+        "source_url": "https://www.oracle.com/erp/financial-management/",
+        "customer_type": "B2B",
+        "markets": [],
+        "buyer_segments": [
+          "enterprise-finance-teams"
+        ],
+        "workloads": [
+          "record-to-report"
+        ]
       }
     ]
   },
@@ -2240,7 +2915,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.ovhcloud.com/en/public-cloud/prices/",
         "quote": "Virtual Machine Instances",
-        "markets": []
+        "markets": [],
+        "product_name": "Virtual Machine Instances",
+        "product_owner": "OVHcloud",
+        "offering_role": "primary",
+        "role_evidence_quote": "Virtual Machine Instances"
       },
       {
         "name": "hosted-gpu-compute",
@@ -2249,7 +2928,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://docs.ovhcloud.com/en/guides/public-cloud/compute/deploy-a-gpu-instance",
         "quote": "Deploying a GPU instance - OVHcloud Documentation",
-        "markets": []
+        "markets": [],
+        "product_name": "Deploying a GPU instance - OVHcloud Documentation",
+        "product_owner": "OVHcloud",
+        "offering_role": "primary",
+        "role_evidence_quote": "Deploying a GPU instance - OVHcloud Documentation"
       }
     ]
   },
@@ -2268,7 +2951,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Park National Bank Safe Start Checking",
+        "product_owner": "Park National Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Park National Bank Safe Start Checking"
       }
     ]
   },
@@ -2336,7 +3023,11 @@
         "industry": "IT services",
         "source_url": "https://www.persistent.com/services/application-development-and-management/",
         "quote": "Application Development and Management Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Application Development and Management Services",
+        "product_owner": "Persistent Systems",
+        "offering_role": "primary",
+        "role_evidence_quote": "Application Development and Management Services"
       }
     ]
   },
@@ -2391,7 +3082,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "PNC Bank Simple Checking",
+        "product_owner": "PNC Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "PNC Bank Simple Checking"
       }
     ]
   },
@@ -2407,7 +3102,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://spot.rackspace.com/docs/en/virtual-machines",
         "quote": "Virtual Machines",
-        "markets": []
+        "markets": [],
+        "product_name": "Virtual Machines",
+        "product_owner": "Rackspace Technology",
+        "offering_role": "primary",
+        "role_evidence_quote": "Virtual Machines"
       }
     ]
   },
@@ -2457,7 +3156,11 @@
         "industry": "Logistics",
         "source_url": "https://www.rhenus.group/in/en/ocean-freight/",
         "quote": "Ocean freight solutions",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean freight solutions",
+        "product_owner": "Rhenus Logistics",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean freight solutions"
       }
     ]
   },
@@ -2476,7 +3179,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Santander Bank Santander Essential Checking",
+        "product_owner": "Santander Bank US",
+        "offering_role": "primary",
+        "role_evidence_quote": "Santander Bank Santander Essential Checking"
       }
     ]
   },
@@ -2501,7 +3208,10 @@
         "industry": "Business software",
         "source_url": "https://www.sap.com/uk/products/crm/sales-cloud.html",
         "quote": "SAP Sales Cloud",
-        "markets": []
+        "markets": [],
+        "product_name": "SAP Sales Cloud",
+        "product_owner": "SAP",
+        "offering_role": "primary"
       },
       {
         "name": "hcm",
@@ -2511,6 +3221,24 @@
         "source_url": "https://www.sap.com/successfactors",
         "quote": "SAP SuccessFactors",
         "markets": []
+      },
+      {
+        "name": "erp-financial-close",
+        "product_name": "SAP Cloud ERP",
+        "product_owner": "SAP",
+        "offering_role": "primary",
+        "title": "Core finance accounting and close",
+        "industry": "Enterprise financial software",
+        "quote": "Unify financial data and automate the close process",
+        "source_url": "https://www.sap.com/products/erp/grow/finance.html",
+        "customer_type": "B2B",
+        "markets": [],
+        "buyer_segments": [
+          "enterprise-finance-teams"
+        ],
+        "workloads": [
+          "record-to-report"
+        ]
       }
     ]
   },
@@ -2526,7 +3254,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.scaleway.com/en/virtual-instances/",
         "quote": "Virtual Instances",
-        "markets": []
+        "markets": [],
+        "product_name": "Virtual Instances",
+        "product_owner": "Scaleway",
+        "offering_role": "primary",
+        "role_evidence_quote": "Virtual Instances"
       },
       {
         "name": "hosted-gpu-compute",
@@ -2535,7 +3267,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.scaleway.com/en/docs/gpu/",
         "quote": "GPU Instances Documentation",
-        "markets": []
+        "markets": [],
+        "product_name": "GPU Instances Documentation",
+        "product_owner": "Scaleway",
+        "offering_role": "primary",
+        "role_evidence_quote": "GPU Instances Documentation"
       }
     ]
   },
@@ -2551,7 +3287,11 @@
         "industry": "Logistics",
         "source_url": "https://www.scangl.com/services/ocean-freight/",
         "quote": "Ocean freight shipping services worldwide",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean freight shipping services worldwide",
+        "product_owner": "Scan Global Logistics",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean freight shipping services worldwide"
       }
     ]
   },
@@ -2567,7 +3307,11 @@
         "industry": "Logistics",
         "source_url": "https://www.sekologistics.com/en/services/freight-forwarding/ocean-freight-forwarding/",
         "quote": "Ocean Freight Forwarding",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean Freight Forwarding",
+        "product_owner": "SEKO Logistics",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean Freight Forwarding"
       }
     ]
   },
@@ -2583,7 +3327,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.servers.com/products/cloud-servers",
         "quote": "Cloud Server",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloud Server",
+        "product_owner": "Servers.com",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloud Server"
       }
     ]
   },
@@ -2699,7 +3447,11 @@
         "industry": "Data platforms",
         "source_url": "https://docs.snowflake.com/en/user-guide/warehouses",
         "quote": "Virtual warehouses",
-        "markets": []
+        "markets": [],
+        "product_name": "Virtual warehouses",
+        "product_owner": "Snowflake",
+        "offering_role": "primary",
+        "role_evidence_quote": "Virtual warehouses"
       }
     ]
   },
@@ -2715,7 +3467,11 @@
         "industry": "IT services",
         "source_url": "https://www.sonata-software.com/platformation-services/application-management-services",
         "quote": "Custom Application Management Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Custom Application Management Services",
+        "product_owner": "Sonata Software",
+        "offering_role": "primary",
+        "role_evidence_quote": "Custom Application Management Services"
       }
     ]
   },
@@ -2832,7 +3588,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Synovus Bank Budget Checking",
+        "product_owner": "Synovus Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Synovus Bank Budget Checking"
       }
     ]
   },
@@ -2867,7 +3627,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "TD Bank TD Essential Banking",
+        "product_owner": "TD Bank US",
+        "offering_role": "primary",
+        "role_evidence_quote": "TD Bank TD Essential Banking"
       }
     ]
   },
@@ -2924,7 +3688,11 @@
         "industry": "Data platforms",
         "source_url": "https://docs.teradata.com/r/Teradata-VantageCloud-Enterprise/Welcome-to-VantageCloud-Enterprise",
         "quote": "VantageCloud Enterprise",
-        "markets": []
+        "markets": [],
+        "product_name": "VantageCloud Enterprise",
+        "product_owner": "Teradata",
+        "offering_role": "primary",
+        "role_evidence_quote": "VantageCloud Enterprise"
       }
     ]
   },
@@ -2940,7 +3708,11 @@
         "industry": "Logistics",
         "source_url": "https://www.tollgroup.com/locations/emea/netherlands/ocean-freight",
         "quote": "Ocean Freight",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean Freight",
+        "product_owner": "Toll Group",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean Freight"
       }
     ]
   },
@@ -2959,7 +3731,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Truist Confidence Account",
+        "product_owner": "Truist",
+        "offering_role": "primary",
+        "role_evidence_quote": "Truist Confidence Account"
       }
     ]
   },
@@ -2978,7 +3754,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "U.S. Bank Safe Debit Account",
+        "product_owner": "U.S. Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "U.S. Bank Safe Debit Account"
       }
     ]
   },
@@ -3010,7 +3790,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://upcloud.com/global/products/linux-cloud-servers/",
         "quote": "Cloud Servers",
-        "markets": []
+        "markets": [],
+        "product_name": "Cloud Servers",
+        "product_owner": "UpCloud",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cloud Servers"
       }
     ]
   },
@@ -3026,7 +3810,11 @@
         "industry": "Logistics",
         "source_url": "https://www.ups.com/us/en/supplychain/freight/ocean",
         "quote": "Ocean Freight Shipping",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean Freight Shipping",
+        "product_owner": "UPS",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean Freight Shipping"
       }
     ]
   },
@@ -3061,7 +3849,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Valley National Bank Valley Journey Checking",
+        "product_owner": "Valley National Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Valley National Bank Valley Journey Checking"
       }
     ]
   },
@@ -3093,7 +3885,11 @@
         "industry": "IT services",
         "source_url": "https://www.virtusa.com/services/engineer-automate/enterprise-platforms/sap-services/sap-application-management",
         "quote": "SAP Application Management Services",
-        "markets": []
+        "markets": [],
+        "product_name": "SAP Application Management Services",
+        "product_owner": "Virtusa",
+        "offering_role": "primary",
+        "role_evidence_quote": "SAP Application Management Services"
       }
     ]
   },
@@ -3125,7 +3921,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://docs.vultr.com/product-overviews/cloud-compute",
         "quote": "Shared-CPU Cloud Virtual Machines",
-        "markets": []
+        "markets": [],
+        "product_name": "Shared-CPU Cloud Virtual Machines",
+        "product_owner": "Vultr",
+        "offering_role": "primary",
+        "role_evidence_quote": "Shared-CPU Cloud Virtual Machines"
       },
       {
         "name": "hosted-gpu-compute",
@@ -3134,7 +3934,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://docs.vultr.com/products/compute/instances/cloud-gpu/provisioning",
         "quote": "Provision Vultr Cloud GPU Instances with NVIDIA GPUs",
-        "markets": []
+        "markets": [],
+        "product_name": "Provision Vultr Cloud GPU Instances with NVIDIA GPUs",
+        "product_owner": "Vultr",
+        "offering_role": "primary",
+        "role_evidence_quote": "Provision Vultr Cloud GPU Instances with NVIDIA GPUs"
       }
     ]
   },
@@ -3153,7 +3957,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Washington Trust Simply Free Account",
+        "product_owner": "Washington Trust",
+        "offering_role": "primary",
+        "role_evidence_quote": "Washington Trust Simply Free Account"
       }
     ]
   },
@@ -3172,7 +3980,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Wells Fargo Clear Access Banking",
+        "product_owner": "Wells Fargo",
+        "offering_role": "primary",
+        "role_evidence_quote": "Wells Fargo Clear Access Banking"
       }
     ]
   },
@@ -3222,7 +4034,11 @@
         "industry": "Logistics",
         "source_url": "https://blogs.yvf.yusen-logistics.com/ca/ocean-freight-forwarding",
         "quote": "Ocean Freight Forwarding",
-        "markets": []
+        "markets": [],
+        "product_name": "Ocean Freight Forwarding",
+        "product_owner": "Yusen Logistics",
+        "offering_role": "primary",
+        "role_evidence_quote": "Ocean Freight Forwarding"
       }
     ]
   },
@@ -3257,7 +4073,11 @@
         "markets": [
           "US"
         ],
-        "registry_url": "https://joinbankon.org/accounts/"
+        "registry_url": "https://joinbankon.org/accounts/",
+        "product_name": "Zions Bank OnBudget Banking",
+        "product_owner": "Zions Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Zions Bank OnBudget Banking"
       }
     ]
   },
@@ -3273,7 +4093,11 @@
         "industry": "IT services",
         "source_url": "https://hexaware.com/wp-content/uploads/2023/11/NextGen-Application-Managed-Services-saves-1.6M-over-3-years-for-a-leading-US-based-employee-benefits-company.pdf",
         "quote": "NextGen Application Managed Services",
-        "markets": []
+        "markets": [],
+        "product_name": "NextGen Application Managed Services",
+        "product_owner": "Hexaware Technologies",
+        "offering_role": "primary",
+        "role_evidence_quote": "NextGen Application Managed Services"
       }
     ]
   },
@@ -3289,7 +4113,11 @@
         "industry": "IT services",
         "source_url": "https://www.capgemini.com/solutions/ai-powered-adm-services/",
         "quote": "Application Development and Maintenance Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Application Development and Maintenance Services",
+        "product_owner": "Capgemini",
+        "offering_role": "primary",
+        "role_evidence_quote": "Application Development and Maintenance Services"
       },
       {
         "name": "operations-performance-consulting",
@@ -3314,7 +4142,11 @@
         "industry": "IT services",
         "source_url": "https://www.deloitte.com/an/en/services/consulting/services/deloitte-application-management-services.html",
         "quote": "ongoing maintenance, monitoring, and optimization for packaged and custom IT applications",
-        "markets": []
+        "markets": [],
+        "product_name": "ongoing maintenance, monitoring, and optimization for packaged and custom IT applications",
+        "product_owner": "Deloitte",
+        "offering_role": "primary",
+        "role_evidence_quote": "ongoing maintenance, monitoring, and optimization for packaged and custom IT applications"
       },
       {
         "name": "operations-performance-consulting",
@@ -3339,7 +4171,11 @@
         "industry": "IT services",
         "source_url": "https://www.ey.com/en_us/services/managed-services",
         "quote": "Empowering utilities through effective application managed services",
-        "markets": []
+        "markets": [],
+        "product_name": "Empowering utilities through effective application managed services",
+        "product_owner": "EY",
+        "offering_role": "primary",
+        "role_evidence_quote": "Empowering utilities through effective application managed services"
       },
       {
         "name": "operations-performance-consulting",
@@ -3364,7 +4200,11 @@
         "industry": "IT services",
         "source_url": "https://www.pwc.com/us/en/services/managed-services/technology/application-evolution.html",
         "quote": "Application Evolution Managed Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Application Evolution Managed Services",
+        "product_owner": "PwC",
+        "offering_role": "primary",
+        "role_evidence_quote": "Application Evolution Managed Services"
       },
       {
         "name": "operations-performance-consulting",
@@ -3389,7 +4229,11 @@
         "industry": "IT services",
         "source_url": "https://kpmg.com/us/en/capabilities-services/advisory-services/kpmg-managed-services.html",
         "quote": "Managed application and cloud services",
-        "markets": []
+        "markets": [],
+        "product_name": "Managed application and cloud services",
+        "product_owner": "KPMG",
+        "offering_role": "primary",
+        "role_evidence_quote": "Managed application and cloud services"
       },
       {
         "name": "operations-performance-consulting",
@@ -3453,7 +4297,11 @@
         "industry": "IT services",
         "source_url": "https://www.itcinfotech.com/services-details-2/",
         "quote": "Managed services and application monitoring",
-        "markets": []
+        "markets": [],
+        "product_name": "Managed services and application monitoring",
+        "product_owner": "ITC Infotech",
+        "offering_role": "primary",
+        "role_evidence_quote": "Managed services and application monitoring"
       }
     ]
   },
@@ -3591,7 +4439,11 @@
         "quote": "Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Savings Account",
+        "product_owner": "HSBC",
+        "offering_role": "primary",
+        "role_evidence_quote": "Savings Account"
       }
     ]
   },
@@ -3645,7 +4497,11 @@
         "quote": "Online Digital Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Online Digital Savings Account",
+        "product_owner": "RBL Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Online Digital Savings Account"
       }
     ]
   },
@@ -3663,7 +4519,11 @@
         "quote": "Regular Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Regular Savings Account",
+        "product_owner": "HDFC Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Regular Savings Account"
       }
     ]
   },
@@ -3717,7 +4577,11 @@
         "quote": "Open Savings Account Online",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Open Savings Account Online",
+        "product_owner": "Kotak Mahindra Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Open Savings Account Online"
       }
     ]
   },
@@ -3734,7 +4598,11 @@
         "quote": "Saving Bank Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Saving Bank Account",
+        "product_owner": "State Bank of India",
+        "offering_role": "primary",
+        "role_evidence_quote": "Saving Bank Account"
       }
     ]
   },
@@ -3751,7 +4619,11 @@
         "quote": "Baroda Super Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Baroda Super Savings Account",
+        "product_owner": "Bank of Baroda",
+        "offering_role": "primary",
+        "role_evidence_quote": "Baroda Super Savings Account"
       }
     ]
   },
@@ -3768,7 +4640,11 @@
         "quote": "Savings Bank Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Savings Bank Account",
+        "product_owner": "Canara Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Savings Bank Account"
       }
     ]
   },
@@ -3785,7 +4661,11 @@
         "quote": "Regular Savings Bank Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Regular Savings Bank Account",
+        "product_owner": "Union Bank of India",
+        "offering_role": "primary",
+        "role_evidence_quote": "Regular Savings Bank Account"
       }
     ]
   },
@@ -3802,7 +4682,11 @@
         "quote": "Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Savings Account",
+        "product_owner": "Indian Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Savings Account"
       }
     ]
   },
@@ -3819,7 +4703,11 @@
         "quote": "Open a UCO Bank Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Open a UCO Bank Savings Account",
+        "product_owner": "UCO Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Open a UCO Bank Savings Account"
       }
     ]
   },
@@ -3836,7 +4724,11 @@
         "quote": "Open Savings Account Online",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Open Savings Account Online",
+        "product_owner": "Bank of India",
+        "offering_role": "primary",
+        "role_evidence_quote": "Open Savings Account Online"
       }
     ]
   },
@@ -3853,7 +4745,11 @@
         "quote": "Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Savings Account",
+        "product_owner": "Punjab National Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Savings Account"
       }
     ]
   },
@@ -3870,7 +4766,11 @@
         "quote": "Cent Samvridhi Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Cent Samvridhi Savings Account",
+        "product_owner": "Central Bank of India",
+        "offering_role": "primary",
+        "role_evidence_quote": "Cent Samvridhi Savings Account"
       }
     ]
   },
@@ -3887,7 +4787,11 @@
         "quote": "SAVINGS BANK ACCOUNTS",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "SAVINGS BANK ACCOUNTS",
+        "product_owner": "Indian Overseas Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "SAVINGS BANK ACCOUNTS"
       }
     ]
   },
@@ -3904,7 +4808,11 @@
         "quote": "Open Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Open Savings Account",
+        "product_owner": "Punjab & Sind Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Open Savings Account"
       }
     ]
   },
@@ -3938,7 +4846,11 @@
         "quote": "Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Savings Account",
+        "product_owner": "YES BANK",
+        "offering_role": "primary",
+        "role_evidence_quote": "Savings Account"
       }
     ]
   },
@@ -3955,7 +4867,11 @@
         "quote": "Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Savings Account",
+        "product_owner": "Federal Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Savings Account"
       }
     ]
   },
@@ -3972,7 +4888,11 @@
         "quote": "Open Savings Bank Account Online",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Open Savings Bank Account Online",
+        "product_owner": "IndusInd Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Open Savings Bank Account Online"
       }
     ]
   },
@@ -3989,7 +4909,11 @@
         "quote": "Savings Accounts",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Savings Accounts",
+        "product_owner": "Bandhan Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Savings Accounts"
       }
     ]
   },
@@ -4006,7 +4930,11 @@
         "quote": "Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Savings Account",
+        "product_owner": "South Indian Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Savings Account"
       }
     ]
   },
@@ -4023,7 +4951,11 @@
         "quote": "CUB Basic Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "CUB Basic Savings Account",
+        "product_owner": "City Union Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "CUB Basic Savings Account"
       }
     ]
   },
@@ -4057,7 +4989,11 @@
         "quote": "Regular Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Regular Savings Account",
+        "product_owner": "Equitas Small Finance Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Regular Savings Account"
       }
     ]
   },
@@ -4074,7 +5010,11 @@
         "quote": "Open Regular Savings Account Online",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Open Regular Savings Account Online",
+        "product_owner": "Ujjivan Small Finance Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Open Regular Savings Account Online"
       }
     ]
   },
@@ -4091,7 +5031,11 @@
         "quote": "Savings Account",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Savings Account",
+        "product_owner": "Suryoday Small Finance Bank",
+        "offering_role": "primary",
+        "role_evidence_quote": "Savings Account"
       }
     ]
   },
@@ -4107,9 +5051,13 @@
         "industry": "Business software",
         "source_url": "https://www.salesforce.com/sales/cloud/",
         "quote": "Sales Cloud",
-        "markets": []
+        "markets": [],
+        "product_name": "Sales Cloud",
+        "product_owner": "Salesforce",
+        "offering_role": "primary"
       }
-    ]
+    ],
+    "corporate_group_id": "salesforce"
   },
   {
     "name": "ServiceNow",
@@ -4121,9 +5069,12 @@
         "title": "Sales pipeline and opportunity management CRM",
         "customer_type": "B2B",
         "industry": "Business software",
-        "source_url": "https://www.servicenow.com/docs/r/order-management/opportunity-management.html",
-        "quote": "Opportunity Management",
-        "markets": []
+        "source_url": "https://www.servicenow.com/docs/r/customer-relationship-management/crm-product-portfolio.html",
+        "quote": "Sales CRM Manage your sales cycle, including lead and opportunity management, quote generation, order management, contract renewals, and invoicing.",
+        "markets": [],
+        "product_name": "ServiceNow Sales CRM",
+        "product_owner": "ServiceNow",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4139,7 +5090,10 @@
         "industry": "Business software",
         "source_url": "https://www.zoho.com/crm/cx-platform/features/sales.html",
         "quote": "Zoho CRM: Unified sales platform",
-        "markets": []
+        "markets": [],
+        "product_name": "Zoho CRM",
+        "product_owner": "Zoho",
+        "offering_role": "primary"
       },
       {
         "name": "hcm",
@@ -4164,7 +5118,10 @@
         "industry": "Business software",
         "source_url": "https://www.freshworks.com/crm/sales/",
         "quote": "Freshsales: Streamlined Sales CRM Solution",
-        "markets": []
+        "markets": [],
+        "product_name": "Freshsales",
+        "product_owner": "Freshworks",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4179,7 +5136,10 @@
         "industry": "Business software",
         "source_url": "https://www.hubspot.com/products/sales?product=crm",
         "quote": "AI Sales Software for Pipeline & Closed Deals",
-        "markets": []
+        "markets": [],
+        "product_name": "HubSpot Sales Hub",
+        "product_owner": "HubSpot",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4194,7 +5154,10 @@
         "industry": "Business software",
         "source_url": "https://www.pipedrive.com/",
         "quote": "Sales CRM & Pipeline Management Software",
-        "markets": []
+        "markets": [],
+        "product_name": "Pipedrive",
+        "product_owner": "Pipedrive",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4207,9 +5170,12 @@
         "title": "Sales pipeline and opportunity management CRM",
         "customer_type": "B2B",
         "industry": "Business software",
-        "source_url": "https://support.monday.com/hc/en-us/articles/360013348719-Sales-pipeline-management-with-monday-CRM",
-        "quote": "Sales pipeline management with monday CRM",
-        "markets": []
+        "source_url": "https://monday.com/crm",
+        "quote": "monday CRM is an intuitive and flexible platform for revenue teams to manage sales pipelines and customer relationships from pre- to post-sale.",
+        "markets": [],
+        "product_name": "monday CRM",
+        "product_owner": "Monday.com",
+        "offering_role": "primary"
       },
       {
         "name": "work-management",
@@ -4233,7 +5199,10 @@
         "industry": "Business software",
         "source_url": "https://www.sugarcrm.com/",
         "quote": "The sales CRM for B2B growth",
-        "markets": []
+        "markets": [],
+        "product_name": "SugarCRM",
+        "product_owner": "SugarCRM",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4246,9 +5215,12 @@
         "title": "Sales pipeline and opportunity management CRM",
         "customer_type": "B2B",
         "industry": "Business software",
-        "source_url": "https://www.creatio.com/en-gb/glossary/sales-crm",
-        "quote": "Sales CRM",
-        "markets": []
+        "source_url": "https://www.creatio.com/sales",
+        "quote": "Manage end-to-end sales cycle — with no limits",
+        "markets": [],
+        "product_name": "Creatio Sales",
+        "product_owner": "Creatio",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4263,7 +5235,10 @@
         "industry": "Business software",
         "source_url": "https://www.insightly.com/pricing-plans/?plan=crm",
         "quote": "Insightly CRM pricing plans",
-        "markets": []
+        "markets": [],
+        "product_name": "Insightly CRM",
+        "product_owner": "Insightly",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4293,7 +5268,10 @@
         "industry": "Business software",
         "source_url": "https://close.com/",
         "quote": "Close CRM",
-        "markets": []
+        "markets": [],
+        "product_name": "Close CRM",
+        "product_owner": "Close",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4308,7 +5286,10 @@
         "industry": "Business software",
         "source_url": "https://www.nimble.com/sales-crm-for-small-business/",
         "quote": "Simple & Easy-To-Use CRM for Small Business",
-        "markets": []
+        "markets": [],
+        "product_name": "Nimble CRM",
+        "product_owner": "Nimble",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4321,9 +5302,12 @@
         "title": "Sales pipeline and opportunity management CRM",
         "customer_type": "B2B",
         "industry": "Business software",
-        "source_url": "https://capsulecrm.com/features/sales-pipeline/",
-        "quote": "Sales Pipeline",
-        "markets": []
+        "source_url": "https://capsulecrm.com/",
+        "quote": "Sales Pipeline Sell, forecast, and grow.",
+        "markets": [],
+        "product_name": "Capsule CRM",
+        "product_owner": "Capsule",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4338,7 +5322,10 @@
         "industry": "Business software",
         "source_url": "https://www.salesmate.io/simple-crm/",
         "quote": "Simple CRM Software",
-        "markets": []
+        "markets": [],
+        "product_name": "Salesmate CRM",
+        "product_owner": "Salesmate",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4351,9 +5338,12 @@
         "title": "Sales pipeline and opportunity management CRM",
         "customer_type": "B2B",
         "industry": "Business software",
-        "source_url": "https://keap.com/compare",
-        "quote": "Small Business CRM & Automation",
-        "markets": []
+        "source_url": "https://keap.com/pricing/",
+        "quote": "Customer relationship management (CRM)",
+        "markets": [],
+        "product_name": "Keap CRM",
+        "product_owner": "Keap",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4368,7 +5358,10 @@
         "industry": "Business software",
         "source_url": "https://www.vtiger.com/",
         "quote": "All in One AI-Powered CRM Platform",
-        "markets": []
+        "markets": [],
+        "product_name": "Vtiger CRM",
+        "product_owner": "Vtiger",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4396,9 +5389,12 @@
         "title": "Sales pipeline and opportunity management CRM",
         "customer_type": "B2B",
         "industry": "Business software",
-        "source_url": "https://helpdesk.bitrix24.com/open/25797227/",
-        "quote": "Create and configure CRM forms for sales",
-        "markets": []
+        "source_url": "https://www.bitrix24.com/tools/crm/",
+        "quote": "Manage leads, deals, contacts, pipelines, access permissions & roles",
+        "markets": [],
+        "product_name": "Bitrix24 CRM",
+        "product_owner": "Bitrix24",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4413,7 +5409,10 @@
         "industry": "Business software",
         "source_url": "https://www.sage.com/en-us/products/sage-crm/sales/",
         "quote": "Sales Features with Sage CRM",
-        "markets": []
+        "markets": [],
+        "product_name": "Sage CRM",
+        "product_owner": "Sage",
+        "offering_role": "primary"
       },
       {
         "name": "hcm",
@@ -4437,7 +5436,10 @@
         "industry": "Business software",
         "source_url": "https://www.act.com/en-gb/sales-crm/",
         "quote": "Manage your sales efforts with Act!",
-        "markets": []
+        "markets": [],
+        "product_name": "Act! CRM",
+        "product_owner": "Act!",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4450,9 +5452,12 @@
         "title": "Sales pipeline and opportunity management CRM",
         "customer_type": "B2B",
         "industry": "Business software",
-        "source_url": "https://lessannoyingcrm.com/industry/sales",
-        "quote": "Sales Industry",
-        "markets": []
+        "source_url": "https://lessannoyingcrm.com/pricing",
+        "quote": "Unlimited pipelines",
+        "markets": [],
+        "product_name": "Less Annoying CRM",
+        "product_owner": "Less Annoying CRM",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4467,7 +5472,10 @@
         "industry": "Business software",
         "source_url": "https://www.superoffice.com/crm/sales",
         "quote": "Sales CRM",
-        "markets": []
+        "markets": [],
+        "product_name": "SuperOffice CRM",
+        "product_owner": "SuperOffice",
+        "offering_role": "primary"
       }
     ]
   },
@@ -4497,7 +5505,11 @@
         "industry": "Business software",
         "source_url": "https://employmenthero.com/products/",
         "quote": "Human Resource Information System",
-        "markets": []
+        "markets": [],
+        "product_name": "Human Resource Information System",
+        "product_owner": "Employment Hero",
+        "offering_role": "primary",
+        "role_evidence_quote": "Human Resource Information System"
       }
     ]
   },
@@ -4513,7 +5525,11 @@
         "industry": "Business software",
         "source_url": "https://www.workday.com/en-us/products/human-capital-management/overview.html",
         "quote": "Human Capital Management (HCM) Software",
-        "markets": []
+        "markets": [],
+        "product_name": "Human Capital Management (HCM) Software",
+        "product_owner": "Workday",
+        "offering_role": "primary",
+        "role_evidence_quote": "Human Capital Management (HCM) Software"
       }
     ]
   },
@@ -4543,7 +5559,11 @@
         "industry": "Business software",
         "source_url": "https://www.ukg.com/products/ukg-pro",
         "quote": "Human Capital Management (HCM) Software",
-        "markets": []
+        "markets": [],
+        "product_name": "Human Capital Management (HCM) Software",
+        "product_owner": "UKG",
+        "offering_role": "primary",
+        "role_evidence_quote": "Human Capital Management (HCM) Software"
       }
     ]
   },
@@ -4573,7 +5593,11 @@
         "industry": "Business software",
         "source_url": "https://ca.paycom.com/software/hr-management/",
         "quote": "HR Management Software",
-        "markets": []
+        "markets": [],
+        "product_name": "HR Management Software",
+        "product_owner": "Paycom",
+        "offering_role": "primary",
+        "role_evidence_quote": "HR Management Software"
       }
     ]
   },
@@ -4588,7 +5612,11 @@
         "industry": "Business software",
         "source_url": "https://www.paylocity.com/products/hr/",
         "quote": "HCM Software",
-        "markets": []
+        "markets": [],
+        "product_name": "HCM Software",
+        "product_owner": "Paylocity",
+        "offering_role": "primary",
+        "role_evidence_quote": "HCM Software"
       }
     ]
   },
@@ -4633,7 +5661,11 @@
         "industry": "Business software",
         "source_url": "https://www.rippling.com/products/hr/hris",
         "quote": "HRIS Software",
-        "markets": []
+        "markets": [],
+        "product_name": "HRIS Software",
+        "product_owner": "Rippling",
+        "offering_role": "primary",
+        "role_evidence_quote": "HRIS Software"
       }
     ]
   },
@@ -4663,7 +5695,11 @@
         "industry": "Business software",
         "source_url": "https://www.hibob.com/platform/core/",
         "quote": "Core HR",
-        "markets": []
+        "markets": [],
+        "product_name": "Core HR",
+        "product_owner": "HiBob",
+        "offering_role": "primary",
+        "role_evidence_quote": "Core HR"
       }
     ]
   },
@@ -4738,7 +5774,11 @@
         "industry": "Business software",
         "source_url": "https://hrone.cloud/pricing/",
         "quote": "HR Software Pricing Plans",
-        "markets": []
+        "markets": [],
+        "product_name": "HR Software Pricing Plans",
+        "product_owner": "HROne",
+        "offering_role": "primary",
+        "role_evidence_quote": "HR Software Pricing Plans"
       }
     ]
   },
@@ -4753,7 +5793,11 @@
         "industry": "Business software",
         "source_url": "https://factohr.com/hr-software/",
         "quote": "HR Software",
-        "markets": []
+        "markets": [],
+        "product_name": "HR Software",
+        "product_owner": "factoHR",
+        "offering_role": "primary",
+        "role_evidence_quote": "HR Software"
       }
     ]
   },
@@ -4768,7 +5812,11 @@
         "industry": "Business software",
         "source_url": "https://www.greythr.com/help-admin/core-hr/",
         "quote": "Core HR Management",
-        "markets": []
+        "markets": [],
+        "product_name": "Core HR Management",
+        "product_owner": "greytHR",
+        "offering_role": "primary",
+        "role_evidence_quote": "Core HR Management"
       }
     ]
   },
@@ -4813,7 +5861,11 @@
         "industry": "Business software",
         "source_url": "https://www.deel.com/solutions/hr/",
         "quote": "HR Software for Global Teams",
-        "markets": []
+        "markets": [],
+        "product_name": "HR Software for Global Teams",
+        "product_owner": "Deel",
+        "offering_role": "primary",
+        "role_evidence_quote": "HR Software for Global Teams"
       }
     ]
   },
@@ -4858,7 +5910,11 @@
         "industry": "Business software",
         "source_url": "https://www.hrcloud.com/platform",
         "quote": "All in One HR Software",
-        "markets": []
+        "markets": [],
+        "product_name": "All in One HR Software",
+        "product_owner": "HR Cloud",
+        "offering_role": "primary",
+        "role_evidence_quote": "All in One HR Software"
       }
     ]
   },
@@ -5519,7 +6575,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://nebius.com/prices",
         "quote": "NVIDIA GPU Pricing",
-        "markets": []
+        "markets": [],
+        "product_name": "NVIDIA GPU Pricing",
+        "product_owner": "Nebius",
+        "offering_role": "primary",
+        "role_evidence_quote": "NVIDIA GPU Pricing"
       }
     ]
   },
@@ -5534,7 +6594,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.runpod.io/pricing?sid=a35e4537-4f0e-48dd-8a45-2dbe0ba32cfa",
         "quote": "GPU Cloud Pricing",
-        "markets": []
+        "markets": [],
+        "product_name": "GPU Cloud Pricing",
+        "product_owner": "Runpod",
+        "offering_role": "primary",
+        "role_evidence_quote": "GPU Cloud Pricing"
       }
     ]
   },
@@ -5549,7 +6613,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.e2enetworks.com/gpu-cloud",
         "quote": "GPU Cloud India",
-        "markets": []
+        "markets": [],
+        "product_name": "GPU Cloud India",
+        "product_owner": "E2E Networks",
+        "offering_role": "primary",
+        "role_evidence_quote": "GPU Cloud India"
       }
     ]
   },
@@ -5564,7 +6632,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://voltagepark.com/pricing?tier=on-demand",
         "quote": "H100 GPU Pricing",
-        "markets": []
+        "markets": [],
+        "product_name": "H100 GPU Pricing",
+        "product_owner": "Voltage Park",
+        "offering_role": "primary",
+        "role_evidence_quote": "H100 GPU Pricing"
       }
     ]
   },
@@ -5579,7 +6651,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://cloud.sesterce.com/compute",
         "quote": "GPU Rental - Cloud GPU",
-        "markets": []
+        "markets": [],
+        "product_name": "GPU Rental - Cloud GPU",
+        "product_owner": "Sesterce",
+        "offering_role": "primary",
+        "role_evidence_quote": "GPU Rental - Cloud GPU"
       }
     ]
   },
@@ -5594,7 +6670,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.hyperstack.cloud/",
         "quote": "Fast, On-Demand Cloud GPU Solutions for AI & ML",
-        "markets": []
+        "markets": [],
+        "product_name": "Fast, On-Demand Cloud GPU Solutions for AI & ML",
+        "product_owner": "Hyperstack",
+        "offering_role": "primary",
+        "role_evidence_quote": "Fast, On-Demand Cloud GPU Solutions for AI & ML"
       }
     ]
   },
@@ -5609,7 +6689,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.civo.com/docs/compute/gpu-instances",
         "quote": "GPU Instances on Civo",
-        "markets": []
+        "markets": [],
+        "product_name": "GPU Instances on Civo",
+        "product_owner": "Civo",
+        "offering_role": "primary",
+        "role_evidence_quote": "GPU Instances on Civo"
       }
     ]
   },
@@ -5654,7 +6738,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://verda.com/gpu-instances",
         "quote": "GPU instances - Verda, full-stack AI cloud",
-        "markets": []
+        "markets": [],
+        "product_name": "GPU instances - Verda, full-stack AI cloud",
+        "product_owner": "Verda",
+        "offering_role": "primary",
+        "role_evidence_quote": "GPU instances - Verda, full-stack AI cloud"
       }
     ]
   },
@@ -5684,7 +6772,11 @@
         "industry": "Cloud infrastructure",
         "source_url": "https://www.gmicloud.ai/en/gpus",
         "quote": "NVIDIA GPU Cloud Infrastructure for Enterprise AI — GMI Cloud",
-        "markets": []
+        "markets": [],
+        "product_name": "NVIDIA GPU Cloud Infrastructure for Enterprise AI — GMI Cloud",
+        "product_owner": "GMI Cloud",
+        "offering_role": "primary",
+        "role_evidence_quote": "NVIDIA GPU Cloud Infrastructure for Enterprise AI — GMI Cloud"
       }
     ]
   },
@@ -6181,7 +7273,11 @@
         "industry": "Creative software",
         "source_url": "https://www.adobe.com/products/photoshop.html",
         "quote": "Official Adobe Photoshop",
-        "markets": []
+        "markets": [],
+        "workflow": "raster-photo-editing",
+        "entity_role": "product_vendor",
+        "buyer_outcome": "edited-photographs",
+        "delivery_mode": "software"
       },
       {
         "name": "brand-template-design",
@@ -6198,7 +7294,14 @@
         ],
         "use_cases": [
           "Create branded marketing assets from reusable team templates"
-        ]
+        ],
+        "workflow": "brand-template-design",
+        "entity_role": "product_vendor",
+        "buyer_outcome": "branded-assets-from-team-templates",
+        "delivery_mode": "software",
+        "product_name": "Adobe Express",
+        "product_owner": "Adobe",
+        "offering_role": "primary"
       }
     ],
     "directory_id": 2,
@@ -6217,7 +7320,11 @@
         "industry": "Creative software",
         "source_url": "https://www.canva.com/photo-editor/",
         "quote": "Free Online Photo Editor",
-        "markets": []
+        "markets": [],
+        "workflow": "raster-photo-editing",
+        "entity_role": "product_vendor",
+        "buyer_outcome": "edited-photographs",
+        "delivery_mode": "software"
       },
       {
         "name": "brand-template-design",
@@ -6234,7 +7341,14 @@
         ],
         "use_cases": [
           "Create branded marketing assets from reusable team templates"
-        ]
+        ],
+        "workflow": "brand-template-design",
+        "entity_role": "product_vendor",
+        "buyer_outcome": "branded-assets-from-team-templates",
+        "delivery_mode": "software",
+        "product_name": "Canva",
+        "product_owner": "Canva",
+        "offering_role": "primary"
       }
     ]
   },
@@ -6262,9 +7376,13 @@
         "title": "Photography and raster-image editing software",
         "customer_type": "B2C",
         "industry": "Creative software",
-        "source_url": "https://www.acdsee.com/en/products/photo-studio-ultimate/features/",
-        "quote": "Features",
-        "markets": []
+        "source_url": "https://www.acdsee.com/en/products/photo-studio-ultimate/",
+        "quote": "Layered Editing, RAW Photo Editing, Digital Asset Management",
+        "markets": [],
+        "workflow": "raster-photo-editing",
+        "entity_role": "product_vendor",
+        "buyer_outcome": "edited-photographs",
+        "delivery_mode": "software"
       }
     ]
   },
@@ -6354,6 +7472,18 @@
         "industry": "Creative software",
         "source_url": "https://www.apple.com/pixelmator-pro/",
         "quote": "Pixelmator Pro - Apple",
+        "markets": []
+      },
+      {
+        "name": "desktop-operating-system",
+        "title": "Personal computer operating system",
+        "customer_type": "B2C",
+        "industry": "Desktop operating systems",
+        "source_url": "https://support.apple.com/en-us/109033",
+        "quote": "Learn which Mac operating system (macOS) is installed on your Mac",
+        "product_name": "macOS",
+        "product_owner": "Apple",
+        "offering_role": "primary",
         "markets": []
       }
     ]
@@ -6519,10 +7649,105 @@
         "industry": "Database and search software",
         "source_url": "https://www.mongodb.com/docs/vector-search/",
         "quote": "MongoDB Vector Search Overview - MongoDB Vector Search - MongoDB Docs",
+        "markets": [],
+        "product_name": "MongoDB Atlas",
+        "product_owner": "MongoDB",
+        "offering_role": "secondary"
+      },
+      {
+        "name": "operational-document-database",
+        "title": "Managed operational document database",
+        "customer_type": "B2B",
+        "industry": "Operational databases",
+        "source_url": "https://www.mongodb.com/docs/atlas/",
+        "quote": "Run transactional workloads at scale: Flexible document modeling and elastic scaling handle both steady growth and traffic spikes.",
+        "markets": [],
+        "product_name": "MongoDB Atlas",
+        "product_owner": "MongoDB",
+        "offering_role": "primary",
+        "role": "core",
+        "weight": 1.0
+      },
+      {
+        "name": "self-managed-document-databases",
+        "title": "Self-managed operational document database",
+        "customer_type": "B2B",
+        "industry": "Operational databases",
+        "source_url": "https://www.mongodb.com/docs/deployment/",
+        "quote": "MongoDB Enterprise — Production-ready self-managed deployments, offering enterprise tools to balance automation with control over your infrastructure.",
+        "product_name": "MongoDB Enterprise Advanced",
+        "product_owner": "MongoDB",
+        "offering_role": "primary",
+        "workflow": "self-managed-document-databases",
+        "entity_role": "database_vendor",
+        "buyer_outcome": "operate-own-document-database",
+        "delivery_mode": "self_managed",
+        "buyer_segments": [
+          "application-platform-teams"
+        ],
+        "workloads": [
+          "document-application-storage"
+        ],
         "markets": []
       }
     ],
-    "directory_id": 56
+    "directory_id": 56,
+    "portfolio_review": {
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm",
+      "business_lines": [
+        "operational-databases"
+      ],
+      "required_workflows": [
+        "operational-document-database",
+        "self-managed-document-databases"
+      ]
+    },
+    "disclosed_competitors": [
+      {
+        "name": "IBM",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm",
+        "business_lines": [
+          "operational-databases"
+        ]
+      },
+      {
+        "name": "Oracle",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm",
+        "business_lines": [
+          "operational-databases"
+        ]
+      },
+      {
+        "name": "Microsoft",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm",
+        "business_lines": [
+          "operational-databases"
+        ]
+      },
+      {
+        "name": "Amazon Web Services",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm",
+        "business_lines": [
+          "operational-databases"
+        ]
+      },
+      {
+        "name": "Google Cloud",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm",
+        "business_lines": [
+          "operational-databases"
+        ]
+      }
+    ],
+    "product_alternative_leads": [
+      {
+        "name": "Couchbase",
+        "source_url": "https://www.couchbase.com/products/server/",
+        "business_lines": [
+          "operational-databases"
+        ]
+      }
+    ]
   },
   {
     "name": "Pinecone",
@@ -6535,7 +7760,10 @@
         "industry": "Database and search software",
         "source_url": "https://www.pinecone.io/product/",
         "quote": "Pinecone Products",
-        "markets": []
+        "markets": [],
+        "product_name": "Pinecone",
+        "product_owner": "Pinecone",
+        "offering_role": "primary"
       }
     ]
   },
@@ -6550,7 +7778,10 @@
         "industry": "Database and search software",
         "source_url": "https://qdrant.tech/documentation/cloud/",
         "quote": "Managed Cloud - Qdrant",
-        "markets": []
+        "markets": [],
+        "product_name": "Qdrant Cloud",
+        "product_owner": "Qdrant",
+        "offering_role": "primary"
       }
     ]
   },
@@ -6565,7 +7796,10 @@
         "industry": "Database and search software",
         "source_url": "https://docs.weaviate.io/weaviate",
         "quote": "Weaviate Database",
-        "markets": []
+        "markets": [],
+        "product_name": "Weaviate",
+        "product_owner": "Weaviate",
+        "offering_role": "primary"
       }
     ]
   },
@@ -6580,7 +7814,10 @@
         "industry": "Database and search software",
         "source_url": "https://docs.zilliz.com/docs/migrate-from-milvus",
         "quote": "Migrate from Milvus to Zilliz Cloud",
-        "markets": []
+        "markets": [],
+        "product_name": "Zilliz Cloud",
+        "product_owner": "Zilliz",
+        "offering_role": "primary"
       }
     ]
   },
@@ -6595,7 +7832,10 @@
         "industry": "Database and search software",
         "source_url": "https://www.elastic.co/docs/solutions/search/vector",
         "quote": "Vector search in Elasticsearch",
-        "markets": []
+        "markets": [],
+        "product_name": "Elasticsearch",
+        "product_owner": "Elastic",
+        "offering_role": "secondary"
       }
     ],
     "directory_id": 57
@@ -6611,7 +7851,10 @@
         "industry": "Database and search software",
         "source_url": "https://redis.io/docs/latest/develop/ai/redisvl/concepts/search-and-indexing/",
         "quote": "Search & Indexing",
-        "markets": []
+        "markets": [],
+        "product_name": "Redis",
+        "product_owner": "Redis",
+        "offering_role": "secondary"
       }
     ],
     "directory_id": 64
@@ -6627,6 +7870,45 @@
         "industry": "Database and search software",
         "source_url": "https://docs.couchbase.com/cloud/vector-search/vector-search.html",
         "quote": "Vector Search Using Search Vector Indexes",
+        "markets": [],
+        "product_name": "Couchbase Capella",
+        "product_owner": "Couchbase",
+        "offering_role": "secondary"
+      },
+      {
+        "name": "operational-document-database",
+        "title": "Managed operational document database",
+        "customer_type": "B2B",
+        "industry": "Operational databases",
+        "source_url": "https://www.couchbase.com/products/capella/",
+        "quote": "Capella runs Couchbase Server, the same engine teams run on premises: JSON, key-value, SQL, full-text and vector search",
+        "markets": [],
+        "product_name": "Couchbase Capella",
+        "product_owner": "Couchbase",
+        "offering_role": "primary",
+        "role": "core",
+        "weight": 1.0
+      },
+      {
+        "name": "self-managed-document-databases",
+        "title": "Self-managed operational document database",
+        "customer_type": "B2B",
+        "industry": "Operational databases",
+        "source_url": "https://www.couchbase.com/products/server/",
+        "quote": "Couchbase Server is one fast database for your apps and AI agents, on premises or in any cloud.",
+        "product_name": "Couchbase Server",
+        "product_owner": "Couchbase",
+        "offering_role": "primary",
+        "workflow": "self-managed-document-databases",
+        "entity_role": "database_vendor",
+        "buyer_outcome": "operate-own-document-database",
+        "delivery_mode": "self_managed",
+        "buyer_segments": [
+          "application-platform-teams"
+        ],
+        "workloads": [
+          "document-application-storage"
+        ],
         "markets": []
       }
     ],
@@ -6643,7 +7925,10 @@
         "industry": "Database and search software",
         "source_url": "https://neo4j.com/docs/cypher-manual/current/indexes/search-indexes/",
         "quote": "Search indexes - Cypher Manual",
-        "markets": []
+        "markets": [],
+        "product_name": "Neo4j",
+        "product_owner": "Neo4j",
+        "offering_role": "secondary"
       }
     ]
   },
@@ -6688,7 +7973,10 @@
         "industry": "Database and search software",
         "source_url": "https://www.trychroma.com/pricing",
         "quote": "Pricing - Chroma",
-        "markets": []
+        "markets": [],
+        "product_name": "Chroma",
+        "product_owner": "Chroma",
+        "offering_role": "primary"
       }
     ]
   },
@@ -6858,7 +8146,11 @@
         "quote": "Leased Line",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Leased Line",
+        "product_owner": "RailTel",
+        "offering_role": "primary",
+        "role_evidence_quote": "Leased Line"
       }
     ]
   },
@@ -6892,7 +8184,11 @@
         "quote": "Internet Leased Line Connection",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Internet Leased Line Connection",
+        "product_owner": "ACT Fibernet",
+        "offering_role": "primary",
+        "role_evidence_quote": "Internet Leased Line Connection"
       }
     ]
   },
@@ -6926,7 +8222,11 @@
         "quote": "Internet Leased Line Connection",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Internet Leased Line Connection",
+        "product_owner": "Spectra",
+        "offering_role": "primary",
+        "role_evidence_quote": "Internet Leased Line Connection"
       }
     ]
   },
@@ -6943,7 +8243,11 @@
         "quote": "Internet Leased Line",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Internet Leased Line",
+        "product_owner": "World Phone Internet Services",
+        "offering_role": "primary",
+        "role_evidence_quote": "Internet Leased Line"
       }
     ]
   },
@@ -7011,7 +8315,11 @@
         "quote": "Fiber Internet & Leased Line",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Fiber Internet & Leased Line",
+        "product_owner": "Mach1 Broadband",
+        "offering_role": "primary",
+        "role_evidence_quote": "Fiber Internet & Leased Line"
       }
     ]
   },
@@ -7096,7 +8404,11 @@
         "quote": "Internet Leased Line for Businesses",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "Internet Leased Line for Businesses",
+        "product_owner": "Triple Play",
+        "offering_role": "primary",
+        "role_evidence_quote": "Internet Leased Line for Businesses"
       }
     ]
   },
@@ -7802,6 +9114,24 @@
             "qualification_status": "pending_existing_matcher_and_review"
           }
         ]
+      },
+      {
+        "name": "agile-issue-tracking",
+        "product_name": "Jira",
+        "product_owner": "Atlassian",
+        "offering_role": "primary",
+        "title": "Agile software issue tracking",
+        "industry": "Developer tools",
+        "quote": "You can reschedule issues by dragging and dropping the work item to the new date",
+        "source_url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-the-calendar-view-of-your-plan/",
+        "customer_type": "B2B",
+        "markets": [],
+        "buyer_segments": [
+          "software-delivery-teams"
+        ],
+        "workloads": [
+          "agile-issue-tracking"
+        ]
       }
     ]
   },
@@ -7819,7 +9149,11 @@
         "quote": "leased line internet speed",
         "markets": [
           "IN"
-        ]
+        ],
+        "product_name": "leased line internet speed",
+        "product_owner": "Bharti Airtel",
+        "offering_role": "primary",
+        "role_evidence_quote": "leased line internet speed"
       }
     ]
   },
@@ -8028,12 +9362,21 @@
     "offerings": [
       {
         "name": "endpoint-security",
-        "title": "Enterprise endpoint protection",
+        "title": "Enterprise endpoint detection and response",
         "customer_type": "B2B",
         "industry": "Cybersecurity",
-        "source_url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/",
-        "quote": "Agentic Endpoint Security",
-        "markets": []
+        "source_url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
+        "quote": "Pioneering endpoint detection and response (EDR) backed by world-class threat intelligence and native AI.",
+        "markets": [],
+        "product_name": "Falcon Insight XDR",
+        "product_owner": "CrowdStrike",
+        "offering_role": "primary",
+        "buyer_segments": [
+          "enterprise-security-teams"
+        ],
+        "workloads": [
+          "endpoint-detection-and-response"
+        ]
       }
     ]
   },
@@ -8185,7 +9528,14 @@
         ],
         "use_cases": [
           "Create branded marketing assets from reusable team templates"
-        ]
+        ],
+        "workflow": "brand-template-design",
+        "entity_role": "product_vendor",
+        "buyer_outcome": "branded-assets-from-team-templates",
+        "delivery_mode": "software",
+        "product_name": "Figma Buzz",
+        "product_owner": "Figma",
+        "offering_role": "primary"
       }
     ]
   },
@@ -8267,7 +9617,11 @@
         "industry": "IT services",
         "source_url": "https://www.infosys.com/services/application-development-maintenance.html",
         "quote": "Application Development & Maintenance (ADM) Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Application Development & Maintenance (ADM) Services",
+        "product_owner": "Infosys",
+        "offering_role": "primary",
+        "role_evidence_quote": "Application Development & Maintenance (ADM) Services"
       }
     ]
   },
@@ -8351,7 +9705,10 @@
         "industry": "Cybersecurity",
         "source_url": "https://www.okta.com/products/single-sign-on-workforce-identity/",
         "quote": "Enterprise Single Sign-On (SSO)",
-        "markets": []
+        "markets": [],
+        "product_name": "Okta Workforce Identity Cloud",
+        "product_owner": "Okta",
+        "offering_role": "primary"
       }
     ]
   },
@@ -8378,12 +9735,21 @@
     "offerings": [
       {
         "name": "endpoint-security",
-        "title": "Enterprise endpoint protection",
+        "title": "Enterprise endpoint detection and response",
         "customer_type": "B2B",
         "industry": "Cybersecurity",
         "source_url": "https://www.paloaltonetworks.com/cortex/cortex-xdr",
-        "quote": "CORTEX XDR",
-        "markets": []
+        "quote": "Cortex XDR® connects data from endpoint, network, cloud, agentic endpoint, identity, and email sources",
+        "markets": [],
+        "product_name": "Cortex XDR",
+        "product_owner": "Palo Alto Networks",
+        "offering_role": "primary",
+        "buyer_segments": [
+          "enterprise-security-teams"
+        ],
+        "workloads": [
+          "endpoint-detection-and-response"
+        ]
       }
     ]
   },
@@ -8394,12 +9760,15 @@
     "offerings": [
       {
         "name": "identity-access-management",
-        "title": "Enterprise identity and access management",
+        "title": "Workforce identity access management",
         "customer_type": "B2B",
-        "industry": "Cybersecurity",
-        "source_url": "https://www.pingidentity.com/en.html",
-        "quote": "Identity Security for the Digital Enterprise",
-        "markets": []
+        "industry": "Workforce identity",
+        "source_url": "https://docs.pingidentity.com/pingone/introduction_to_pingone/p1_introduction.html",
+        "quote": "Centralize single sign-on (SSO), Directory, and basic MFA for software as a service (SaaS) apps",
+        "markets": [],
+        "product_name": "PingOne for Workforce",
+        "product_owner": "Ping Identity",
+        "offering_role": "primary"
       }
     ]
   },
@@ -8615,7 +9984,11 @@
         "industry": "IT services",
         "source_url": "https://www.wipro.com/infrastructure/application-management-services/",
         "quote": "Enterprise Application Management Services",
-        "markets": []
+        "markets": [],
+        "product_name": "Enterprise Application Management Services",
+        "product_owner": "Wipro",
+        "offering_role": "primary",
+        "role_evidence_quote": "Enterprise Application Management Services"
       }
     ]
   },
@@ -8757,7 +10130,14 @@
         ],
         "use_cases": [
           "Create branded marketing assets from reusable team templates"
-        ]
+        ],
+        "workflow": "brand-template-design",
+        "entity_role": "product_vendor",
+        "buyer_outcome": "branded-assets-from-team-templates",
+        "delivery_mode": "software",
+        "product_name": "Marq",
+        "product_owner": "Marq",
+        "offering_role": "primary"
       }
     ]
   },
@@ -8779,7 +10159,184 @@
         ],
         "use_cases": [
           "Create branded marketing assets from reusable team templates"
-        ]
+        ],
+        "workflow": "brand-template-design",
+        "entity_role": "product_vendor",
+        "buyer_outcome": "branded-assets-from-team-templates",
+        "delivery_mode": "software",
+        "product_name": "Visme",
+        "product_owner": "Visme",
+        "offering_role": "primary"
+      }
+    ]
+  },
+  {
+    "name": "Design Jobs Board",
+    "website": "https://designjobsboard.com/",
+    "directory_id": null,
+    "offerings": [
+      {
+        "name": "job-listing-publication",
+        "title": "Publish creative job listings",
+        "customer_type": "B2B",
+        "industry": "Recruitment",
+        "source_url": "https://www.designjobsboard.com/about/",
+        "quote": "find and advertise new vacancies across the creative industries",
+        "markets": [],
+        "role": "core",
+        "weight": 1.0,
+        "workflow": "job-listing-publication",
+        "entity_role": "job_board",
+        "buyer_outcome": "published-job-listing",
+        "delivery_mode": "marketplace"
+      }
+    ]
+  },
+  {
+    "name": "Google Workspace",
+    "website": "https://workspace.google.com/",
+    "directory_id": null,
+    "offerings": [
+      {
+        "name": "video-meetings",
+        "title": "Google Meet",
+        "product_name": "Google Meet",
+        "customer_type": "B2B",
+        "industry": "Collaboration software",
+        "source_url": "https://workspace.google.com/products/meet/",
+        "quote": "Video conferencing for business",
+        "markets": [],
+        "weight": 1.0,
+        "role": "core",
+        "workflow": "video-meetings",
+        "entity_role": "product_vendor",
+        "buyer_outcome": "remote-video-meeting",
+        "delivery_mode": "software",
+        "buyer_segments": [
+          "business teams"
+        ],
+        "product_owner": "Google Workspace",
+        "offering_role": "primary"
+      },
+      {
+        "name": "business-productivity-suite",
+        "title": "Business document, spreadsheet, and presentation suite",
+        "customer_type": "B2B",
+        "industry": "Office productivity",
+        "source_url": "https://workspace.google.com/business/",
+        "quote": "Google Workspace includes productivity apps like Gmail, Docs, Drive, Meet and more",
+        "product_name": "Google Workspace",
+        "product_owner": "Google Workspace",
+        "offering_role": "primary",
+        "markets": []
+      }
+    ],
+    "corporate_group_id": "alphabet",
+    "corporate_parent": "Alphabet",
+    "corporate_group_source_url": "https://abc.xyz/investor/events/event-details/2026/2025-Q4-Earnings-Call-2026-Dr_C033hS6/default.aspx"
+  },
+  {
+    "name": "Zoom",
+    "website": "https://www.zoom.com/",
+    "directory_id": null,
+    "website_aliases": [
+      "zoom.us"
+    ],
+    "identity_source_url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064261",
+    "offerings": [
+      {
+        "name": "video-meetings",
+        "title": "Zoom Meetings",
+        "product_name": "Zoom Meetings",
+        "customer_type": "B2B",
+        "industry": "Collaboration software",
+        "source_url": "https://www.zoom.com/en/products/virtual-meetings/",
+        "quote": "Online meetings with built-in AI",
+        "markets": [],
+        "weight": 1.0,
+        "role": "core",
+        "workflow": "video-meetings",
+        "entity_role": "product_vendor",
+        "buyer_outcome": "remote-video-meeting",
+        "delivery_mode": "software",
+        "buyer_segments": [
+          "business teams"
+        ],
+        "product_owner": "Zoom",
+        "offering_role": "primary"
+      }
+    ]
+  },
+  {
+    "name": "Cisco Webex",
+    "website": "https://www.webex.com/",
+    "directory_id": null,
+    "offerings": [
+      {
+        "name": "video-meetings",
+        "title": "Webex Meetings",
+        "product_name": "Webex Meetings",
+        "customer_type": "B2B",
+        "industry": "Collaboration software",
+        "source_url": "https://www.webex.com/us/en/products/suite/meetings.html",
+        "quote": "video conferencing platform that helps teams meet, collaborate, and keep momentum moving",
+        "markets": [],
+        "weight": 1.0,
+        "role": "core",
+        "workflow": "video-meetings",
+        "entity_role": "product_vendor",
+        "buyer_outcome": "remote-video-meeting",
+        "delivery_mode": "software",
+        "buyer_segments": [
+          "business teams"
+        ],
+        "product_owner": "Cisco Webex",
+        "offering_role": "primary"
+      }
+    ]
+  },
+  {
+    "name": "Slack",
+    "website": "https://slack.com/",
+    "offerings": [
+      {
+        "name": "team-channel-messaging",
+        "title": "Persistent team messaging and channels",
+        "customer_type": "B2B",
+        "industry": "Business collaboration",
+        "source_url": "https://slack.com/features/channels",
+        "quote": "Channels are flexible, transparent spaces for working together. Discuss projects, share files, even automate processes",
+        "product_name": "Slack",
+        "product_owner": "Slack",
+        "offering_role": "primary",
+        "buyer_segments": [
+          "business teams"
+        ],
+        "workloads": [
+          "persistent-team-messaging"
+        ],
+        "markets": []
+      }
+    ],
+    "corporate_group_id": "salesforce",
+    "corporate_parent": "Salesforce",
+    "corporate_group_source_url": "https://www.salesforce.com/news/press-releases/2021/07/21/salesforce-slack-deal-close/"
+  },
+  {
+    "name": "PlayStation",
+    "website": "https://www.playstation.com/",
+    "offerings": [
+      {
+        "name": "console-gaming",
+        "title": "Console gaming platform",
+        "customer_type": "B2C",
+        "industry": "Console gaming",
+        "source_url": "https://www.playstation.com/en-us/ps5/",
+        "quote": "PlayStation®5 and PS5® Digital Edition consoles",
+        "product_name": "PlayStation 5",
+        "product_owner": "PlayStation",
+        "offering_role": "primary",
+        "markets": []
       }
     ]
   }

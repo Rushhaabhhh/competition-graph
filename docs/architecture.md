@@ -47,7 +47,7 @@ flowchart TD
         L2["L2 · Feature and bucket scoring"]
         Dense["Dense embeddings<br/>Compare qualified profiles by meaning"]
         L3["L3 · Fine-grained multi-signal aggregation"]
-        Rules["Deterministic reranker<br/>Business shortlist and core-offering coverage"]
+        Rules["Deterministic reranker<br/>Verified business-line coverage"]
         Cross["Cross-encoder reranker<br/>Score up to 50 query–candidate pairs per track"]
 
         L1 --> L2 --> Dense --> L3 --> Rules --> Cross
@@ -92,29 +92,39 @@ flowchart TD
 
 1. Search the stored catalog and cached evidence for leads. Search providers can add names when the pool is short.
 2. Check each side of a proposed match for a specific product or service on the company’s own site. Save the matched offering, industry, buyer type, known markets, excerpt and URL. Broad tags guide retrieval. Job pages, comparisons and unsupported keyword mentions cannot qualify a pair.
-3. Admit a pair when both sides substantiate the same workflow for compatible buyers and any known markets overlap. Apply the same checks when reusing cached profiles. If a source is unavailable, use previously verified evidence and return the results it supports.
-4. Pass the verified offering and its industry to business scoring. For Adobe, the configured scope is branded asset creation from reusable team templates. Canva, Figma Buzz, Marq and Visme have supporting product evidence. A photography editor does not qualify through Photoshop overlap in that scope.
+3. Verify that both product owners substantiate a shared workflow for compatible buyers. Use documented buyer segments and markets when available. Apply the same checks to saved evidence.
+4. Send category-level matches to the relevant scoped view. A shared IaaS tag needs a documented buyer segment and workload in common to qualify for the company list. The audit records scoped substitutes and their sources.
+5. Pass eligible offerings and their business lines to scoring. For Adobe, the configured scope is branded asset creation from reusable team templates. Canva, Figma Buzz, Marq and Visme have supporting product evidence. A photography editor does not qualify through Photoshop overlap in that scope.
 
 [Business verifier](../src/discovery/verifier.py) · [Public offering catalog](../data/reference/verified_offerings.json)
 
-The engine calculates each score as **the sum of each signal multiplied by its weight**.
+Company results identify product-line and multi-line matches. Each row shows
+documented offering coverage, the supporting products, and the evidence basis.
+A scoped view can also show infrastructure substitutes. The discovery audit
+compares a separate sourced reference list with candidates discovered, admitted
+by the verifier, and present in the first 25.
 
-| Track                  | What qualifies                                                                                                           | Scoring weights                                                                                |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| **Direct competitors** | First-party evidence of a specific shared offering for compatible buyers in overlapping markets when known. | 40% offering overlap, 12% buyer compatibility, 10% market overlap, 18% BM25, 20% TF-IDF cosine |
-| **Talent peers**       | Shared skills backed by observed postings or a curated offline profile for each employer.                                | 45% skill overlap, 20% role mix, 15% seniority mix, 20% TF-IDF cosine                          |
-
-- **Offerings and skills.** Weighted Jaccard divides shared weight by total combined weight. For offerings, that is $\sum\min(w_A,w_B)/\sum\max(w_A,w_B)$ across the offering tags. For skills, rarer skills carry more weight.
-- **Role and seniority mix.** Compare the share of postings in each category.
-- **Text.** BM25 rewards matching terms and adjusts for document length. TF-IDF cosine compares profiles while giving common words less influence. [Scoring code](../src/ranking/rank.py)
+Group verified offerings into business lines. A line combines related product
+workflows, such as cloud VM hosting and hosted GPU compute. Each verified pair
+still needs a match on a specific workflow. Discovery rotates through distinct
+offering lines within the request budget.
 
 ## 4. Ranking and reranking
 
-**Qualified candidates → dense similarity → deterministic ordering → cross-encoder reranking.**
+- **Business.** Within a line, coverage is the matched input workflow weight
+  divided by the line's documented workflow weight. The company-wide view
+  weights each line by its highest offering weight and rolls up candidates with
+  reviewed common ownership. Product market overlap uses documented offering
+  availability. Missing availability is unknown.
+- **Text signals.** BM25 and TF-IDF help distinguish ties in the overall business
+  view. Dense embeddings and a cross-encoder add tie-break signals when enabled.
+  Semantic inputs include verified product names and evidence excerpts.
+- **Talent.** The existing skill, role mix and seniority ranker keeps its
+  separate scoring and semantic reranking.
 
-1. **Dense embeddings compare profile meaning.** MiniLM encodes profiles separately and compares their vectors by cosine. This helps match wording like “enterprise leased lines” and “dedicated business internet.” SQLite reuses vectors by model version and text hash.
-2. **The business reranker rewards core matches.** Take up to 75 qualified business candidates and blend 90% of their current score with 10% of the share of the input’s core offerings matched, measured by offering weight. The talent list keeps its combined hiring and dense scores.
-3. **The cross-encoder compares each pair together.** It reads the input’s search intent and one candidate profile at a time for the first 50 candidates per track. [Semantic scoring](../src/ranking/semantic.py)
+The overall shortlist is capped at 75. Each line view takes up to 25 candidates
+from the verified pool before that overall cap. [Ranking](../src/ranking/rank.py)
+· [Semantic scoring](../src/ranking/semantic.py)
 
 ## 5. Results
 

@@ -49,7 +49,7 @@ class ProviderExpansionTests(TestCase):
                 pipeline.run(con, "Stripe")
             self.assertEqual(gateway.call_count, 6)
             self.assertIn("AI Gateway discovery failed (TimeoutError).", first["blocker"])
-            self.assertIn("Business competitors: no verified public offering", first["blocker"])
+            self.assertIn("Business competitors: no qualified product evidence", first["blocker"])
             self.assertEqual(first["status"], "incomplete")
 
     def test_gateway_model_lookup_rejection_disables_calls_for_process(self):
@@ -177,12 +177,14 @@ class BusinessShortlistTests(TestCase):
         return {
             "name": name, "website": site, "provider": "websearch",
             "industry": "Fixture industry", "customer_type": "B2B",
+            "portfolio_review": {"business_lines": ["fixture-core"], "source_url": site + "/products"},
             "offerings": [
                 {"name": "fixture-adjacent", "title": "Adjacent products", "weight": 0.2, "role": "adjacent"},
                 {"name": "fixture-core", "title": "Specific product", "weight": 1, "role": "core",
                  "customer_type": "B2B", "markets": ["IN"], "industry": "Fixture industry",
-                 "source_kind": "public_product_page", "source_url": site + "/products",
-                 "quote": "Specific product for businesses"},
+                 "source_kind": "reviewed_public", "source_url": site + "/products",
+                 "quote": "Specific product for businesses", "product_name": f"{name} Product",
+                 "product_owner": name, "offering_role": "primary"},
             ],
             "evidence": {"official_urls": [site + "/products"]},
         }

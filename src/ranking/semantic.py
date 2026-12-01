@@ -12,6 +12,8 @@ from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 
 from src.profiling.company_details import business_context
+from src.discovery.verifier import public_offerings
+from src.ranking.rank import business_order
 from src.storage.paths import DATA, SEMANTIC_SETTINGS
 
 MODES = ("baseline", "dense", "cross-encoder")
@@ -66,16 +68,20 @@ def setup_models():
         print(f"Ready: {spec['repo']} at {directory}")
 
 
-def _document(profile, track):
+def _document(profile, track, *, scope=None):
     if track == "business":
         offers = []
-        for item in sorted(profile.get("offerings", []), key=lambda x: (-x.get("weight", 0), x["name"]))[:8]:
-            name = item.get("title") or item["name"].rsplit("/", 1)[-1].replace("-", " ").replace("_", " ")
-            buyer = item.get("customer_type") or profile.get("customer_type") or ""
+        for item in sorted(public_offerings(profile, scoped=True, scope=scope),
+                           key=lambda offer: (-offer["weight"], offer["name"]))[:8]:
+            title = item.get("product_name") or item["title"]
+            buyer = item["customer_type"]
             markets = ", ".join(item.get("markets") or [])
-            offers.append(" ".join(value for value in (name, buyer, markets) if value))
+            quote = item["quote"][:200]
+            offers.append(" ".join(value for value in (title, buyer, markets, quote) if value))
         return ". ".join(filter(None, (
-            "Offerings " + "; ".join(offers), profile.get("industry"), business_context(profile),
+            "Offerings " + "; ".join(offers),
+            profile.get("industry") if scope is None else None,
+            business_context(profile) if scope is None else None,
         )))
     skills = profile.get("skills") or []
     roles = sorted((profile.get("roles") or {}).items(), key=lambda item: (-item[1], item[0]))
@@ -89,11 +95,11 @@ def _document(profile, track):
     ))
 
 
-def _query(profile, track):
+def _query(profile, track, *, scope=None):
     if track == "business":
-        offers = sorted(profile.get("offerings") or [], key=lambda item: (-item.get("weight", 0), item["name"]))
+        offers = sorted(public_offerings(profile, scoped=True, scope=scope), key=lambda item: (-item["weight"], item["name"]))
         offerings = ", ".join(
-            item.get("title") or item["name"].rsplit("/", 1)[-1].replace("-", " ").replace("_", " ")
+            item.get("product_name") or item["title"].replace("_", " ")
             for item in offers[:4]
         )
         customer = profile.get("customer_type")
@@ -103,6 +109,15 @@ def _query(profile, track):
     role_names = ", ".join(name for name, _ in roles[:4])
     skills = ", ".join(skill.replace("-", " ") for skill in (profile.get("skills") or [])[:12])
     return f"Employers hiring for {role_names or 'roles'} requiring {skills}."
+
+
+def _candidate_document(profile, row, track, scope):
+    if track == "business" and scope is not None:
+        return "Offerings " + "; ".join(
+            f'{pair["candidate_product"]} — {pair["candidate_quote"][:200]}'
+            for pair in row["features"]["verified_offerings"]
+        )
+    return _document(profile, track)
 
 
 def _relative_scores(values):
@@ -157,11 +172,11 @@ class _OnnxModel:
             yield from logits.reshape(-1)
 
 
-def _boost(row, signal, weight, field):
+def _boost(row, signal, weight, field, *, tiebreak_only=False):
     score = row["score"]
     signal = min(1.0, max(0.0, float(signal)))
     return {
-        **row, "score": round(score + (1 - score) * weight * signal, 4),
+        **row, "score": score if tiebreak_only else round(score + (1 - score) * weight * signal, 4),
         "features": {**row["features"], field: round(signal, 4)},
     }
 
@@ -206,32 +221,36 @@ class SemanticRanker:
             cached.update(fresh)
         return np.asarray([cached[key] for key in hashes])
 
-    def dense(self, con, query, profiles, scored, track):
+    def dense(self, con, query, profiles, scored, track, *, scope=None):
         """Add dense similarity before the business shortlist is selected."""
         eligible = [row for row in scored if row["qualifies"]]
         if not eligible:
             return []
-        texts = [_document(query, track), *(_document(profiles[row["name"]], track) for row in eligible)]
+        texts = [_document(query, track, scope=scope), *(
+            _candidate_document(profiles[row["name"]], row, track, scope) for row in eligible
+        )]
         vectors = self._vectors(con, texts)
         rows = [
-            _boost(row, similarity, self.config["dense_weight"], "dense_cosine")
+            _boost(row, similarity, self.config["dense_weight"], "dense_cosine", tiebreak_only=track == "business")
             for row, similarity in zip(eligible, vectors[1:] @ vectors[0], strict=True)
         ]
-        return sorted(rows, key=lambda row: (-row["score"], row["name"]))
+        return sorted(rows, key=business_order if track == "business" else lambda row: (-row["score"], row["name"]))
 
-    def cross(self, query, profiles, scored, track):
+    def cross(self, query, profiles, scored, track, *, scope=None):
         """Rerank the leading eligible candidates without promoting unscored tail rows."""
         if not self.reranker or not scored:
             return scored
         limit = self.config["cross_encoder_limit"]
         prefix = scored[:limit]
-        query_text = _query(query, track)
-        pairs = [(query_text, _document(profiles[row["name"]], track)) for row in prefix]
+        query_text = _query(query, track, scope=scope)
+        pairs = [(query_text, _candidate_document(profiles[row["name"]], row, track, scope)) for row in prefix]
         rows = [
-            _boost(row, relevance, self.config["cross_encoder_weight"], "cross_encoder")
+            _boost(row, relevance, self.config["cross_encoder_weight"], "cross_encoder", tiebreak_only=track == "business")
             for row, relevance in zip(prefix, _relative_scores(self.reranker.pair_scores(pairs)), strict=True)
         ]
-        # The nonnegative boost keeps the unscored tail below the evaluated window.
+        if track == "business":
+            return sorted(rows + scored[limit:], key=business_order)
+        # Keep unscored talent results after the evaluated window.
         return sorted(rows, key=lambda row: (-row["score"], row["name"])) + scored[limit:]
 
 

@@ -28,7 +28,7 @@ def _load_env():
 
 _load_env()
 DB_PATH = os.environ.get("PEERFINDER_DB") or DATABASE
-CONFIG_VERSION = "cfg-v5"
+CONFIG_VERSION = "cfg-v9"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS companies (
@@ -123,6 +123,10 @@ CREATE TABLE IF NOT EXISTS business_search_summary (
     shortlist_count INTEGER NOT NULL,
     target INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS business_verification (
+    run_id TEXT PRIMARY KEY REFERENCES runs(id),
+    decisions_json TEXT NOT NULL CHECK(json_valid(decisions_json))
+);
 CREATE TABLE IF NOT EXISTS results (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     run_id TEXT, input_company_id INTEGER,
@@ -197,11 +201,14 @@ def search_companies(con, q, limit=20):
 
 # ---------- cache ----------
 
-def cache_get(con, provider, query, params):
-    r = con.execute(
-        "SELECT response_json FROM cache WHERE provider=? AND query_hash=? AND params_hash=?",
-        (provider, h(query), h(params))).fetchone()
-    return json.loads(r["response_json"]) if r else None
+def cache_get(con, provider, query, params, *, max_age_seconds=None):
+    row = con.execute(
+        "SELECT response_json,created_at FROM cache WHERE provider=? AND query_hash=? AND params_hash=?",
+        (provider, h(query), h(params)),
+    ).fetchone()
+    if not row or (max_age_seconds is not None and row["created_at"] < time.time() - max_age_seconds):
+        return None
+    return json.loads(row["response_json"])
 
 
 def cache_put(con, provider, query, params, response):

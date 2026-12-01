@@ -27,9 +27,32 @@
         <p class="msg" id="msg"></p>
         <p class="banner" id="banner" hidden></p>
       </div>
+      <details id="business-verification" class="card verification" hidden>
+        <summary id="verification-summary">Business candidate verification</summary>
+        <div class="verification-filters">
+          <label for="verification-status">Decision</label>
+          <select id="verification-status">
+            <option value="excluded">Excluded</option>
+            <option value="scoped_only">Scoped substitutes</option>
+            <option value="rejected">Rejected</option>
+            <option value="unverified">Unverified</option>
+            <option value="verified">Verified</option>
+          </select>
+          <label for="verification-query">Filter by company</label>
+          <input id="verification-query" type="search" placeholder="Company name">
+        </div>
+        <p id="verification-count" aria-live="polite"></p>
+        <ul id="verification-rows"></ul>
+        <button type="button" id="verification-more" hidden>Show more</button>
+      </details>
       <div class="cols">
         <section class="card" aria-labelledby="business-heading">
           <div class="card-heading"><h3 id="business-heading">Business competitors</h3><span class="count" id="bcount" aria-live="polite">0 / 25</span></div>
+          <div class="business-scope" id="business-scope-control" hidden>
+            <label for="business-scope">Compare</label>
+            <select id="business-scope"><option value="">Company</option></select>
+          </div>
+          <p class="msg" id="target-evidence" hidden></p>
           <div class="list" id="biz"><p class="empty">Search for a company to see results.</p></div>
         </section>
         <section class="card" aria-labelledby="talent-heading">

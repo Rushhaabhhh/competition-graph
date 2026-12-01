@@ -16,7 +16,8 @@ class VerifiedOfferingsTest(TestCase):
                     "offerings": [{"name": "checking", "weight": 1.0,
                                    "customer_type": "B2C", "markets": [market], "industry": "Banking",
                                    "title": "Checking account", "quote": "Personal checking account",
-                                   "source_kind": "reviewed_public", "source_url": site + "/checking"}]}
+                                   "source_kind": "reviewed_public", "product_name": "Checking account",
+                                   "product_owner": name, "offering_role": "primary", "source_url": site + "/checking"}]}
         results = rank.rank_business(profile("Input", "B2B", "US"), [
             profile("Same market", "B2C", "US"), profile("Other market", "B2B", "GB"),
         ])

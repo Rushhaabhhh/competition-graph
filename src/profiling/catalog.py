@@ -261,8 +261,18 @@ def local_pool(con, input_name: str) -> list[dict]:
         (input_row["id"] if input_row else None,),
     ):
         profile = _decoded(row["profile"], {})
-        if not profile.get("offerings") and row["cached_business"]:
-            profile.update(_decoded(row["cached_business"], {}))
+        if row["cached_business"]:
+            cached = json.loads(row["cached_business"])
+            site = evidence.host(profile.get("website"))
+            if not site or evidence.same_site(site, evidence.host(cached.get("website"))):
+                existing = {offer["name"]: offer for offer in profile.get("offerings", [])}
+                for offer in verifier.public_offerings(cached):
+                    prior = existing.get(offer["name"], {})
+                    if not prior.get("source_url") or (
+                        not verifier.owned_product(profile, prior) and verifier.owned_product(cached, offer)
+                    ):
+                        existing[offer["name"]] = offer
+                profile = {**cached, **profile, "offerings": list(existing.values())}
         details = _decoded(row["details"], {})
         if details.get("identity_review") and profile.get("provider") == "profile_catalog" and not profile.get("offerings"):
             profile = {}
@@ -279,6 +289,11 @@ def local_pool(con, input_name: str) -> list[dict]:
                 elif item.get("source_url"):
                     offers[item["name"]] = {**item, **offers[item["name"]]}
             merged = {**profile, **existing, "offerings": list(offers.values())}
+            if profile.get("website_aliases") and any(
+                evidence.same_site(evidence.host(alias), evidence.host(existing.get("website")))
+                for alias in profile["website_aliases"]
+            ):
+                merged["website"] = profile["website"]
         else:
             merged = {"name": row["name"], "offerings": [], "skills": [], **profile}
         merged = company_details.merge_profile(merged, details)

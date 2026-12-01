@@ -18,7 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import src.storage.db as db
 import src.app.pipeline as pipeline
 import src.discovery.providers as providers
-from src.ranking import semantic
+from src.ranking import rank, semantic
 from src.storage import build
 from src.storage.paths import INDEX
 
@@ -86,13 +86,22 @@ class Handler(BaseHTTPRequestHandler):
             if not selected or selected["sno"] is None:
                 return self._json(404, {"error": "company is absent from the directory"})
             name = selected["name"]
+            scope = payload.get("scope")
+            if scope is not None:
+                if not isinstance(scope, dict):
+                    return self._json(400, {"error": "scope must include kind and id"})
+                query_profile, _ = rank.build_pool(con, name)
+                scope = next((item for item in pipeline.available_scopes(query_profile)
+                              if item["kind"] == scope.get("kind") and item["id"] == scope.get("id")), None)
+                if scope is None:
+                    return self._json(400, {"error": "scope is absent from the target's documented evidence"})
             run_id = uuid.uuid4().hex[:12]
             pipeline.start_run(con, name, run_id)
 
         def _worker():
             with closing(db.connect()) as con:
                 try:
-                    pipeline.run(con, name, run_id)
+                    pipeline.run(con, name, run_id, scope=scope)
                 except Exception as error:
                     LOGGER.error("Search %s failed (%s)", run_id, type(error).__name__)
                     with con:

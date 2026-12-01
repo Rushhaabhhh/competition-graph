@@ -23,10 +23,19 @@ def load(con, path=VERIFIED_OFFERINGS):
             if not domain or not offerings or any(
                 not item["quote"].strip()
                 or not evidence.same_site(domain, evidence.host(item["source_url"]))
+                or any(field in item and not evidence.same_site(domain, evidence.host(item[field]))
+                       for field in ("market_source_url", "workload_source_url"))
                 or item["customer_type"] not in CUSTOMERS
                 for item in offerings
             ):
                 raise ValueError(f"Invalid offering evidence for {name}")
+            aliases = profile.get("website_aliases", [])
+            if aliases and (
+                not isinstance(aliases, list)
+                or any(not evidence.host(alias) for alias in aliases)
+                or not evidence.same_site(domain, evidence.host(profile.get("identity_source_url")))
+            ):
+                raise ValueError(f"Invalid website alias evidence for {name}")
             if (source_id := profile.get("directory_id")) is not None:
                 company = con.execute("SELECT id,name FROM companies WHERE sno=?", (source_id,)).fetchone()
                 if not company or db.canonical(company["name"]) != db.canonical(name):
@@ -37,7 +46,10 @@ def load(con, path=VERIFIED_OFFERINGS):
                     (db.canonical(name, website), name),
                 ).fetchall()
                 if len(existing) > 1 or (
-                    existing and not evidence.same_site(domain, evidence.host(existing[0]["website"]))
+                    existing and not any(
+                        evidence.same_site(evidence.host(site), evidence.host(existing[0]["website"]))
+                        for site in [website, *aliases]
+                    )
                 ):
                     raise ValueError(f"External identity conflict for {name}")
                 company = existing[0] if existing else None
@@ -57,6 +69,18 @@ def load(con, path=VERIFIED_OFFERINGS):
                 ):
                     raise ValueError(f"Invalid direct competitor scope for {name}")
                 record["direct_competitor_scope"] = scope
+            if aliases:
+                record.update(website=website, website_aliases=aliases, identity_source_url=profile["identity_source_url"])
+                con.execute("UPDATE companies SET website=? WHERE id=? AND website IS NOT ?",
+                            (website, company_id, website))
+            if group := profile.get("corporate_group_id"):
+                record["corporate_group_id"] = group
+                if profile.get("corporate_parent"):
+                    record["corporate_parent"] = profile["corporate_parent"]
+                    record["corporate_group_source_url"] = profile["corporate_group_source_url"]
+            for field in ("portfolio_review", "disclosed_competitors", "product_alternative_leads"):
+                if field in profile:
+                    record[field] = profile[field]
             first = offerings[0]
             for key, fallback in (
                 ("name", name), ("website", website), ("sector", first["industry"]),

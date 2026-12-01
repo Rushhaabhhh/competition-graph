@@ -1,6 +1,6 @@
 """Spec item 7 acceptance checks. Run: python3 test_app.py
 
-Asserts: directory loads 500; a pilot search yields 25 unique per list;
+Asserts: directory loads 500; a pilot search yields source-backed business matches and 25 talent peers;
 rankings+explanations are reproducible; an unchanged rerun reuses cached
 source calls; gold pairs stay separate from generated results.
 """
@@ -32,8 +32,13 @@ def main():
     res = pipeline.results(con, rid)
     for track in ("business", "talent"):
         names = [r["name"] for r in res[track]]
-        assert len(names) == 25, f"{track}: expected 25, got {len(names)} (blocker: {res['blocker']})"
-        assert len(set(names)) == 25, f"{track}: names not unique"
+        if track == "business":
+            assert {"HubSpot", "Microsoft", "Oracle", "SAP"} <= set(names)
+            assert len(names) <= 25
+            assert all(r["features"]["verified_offerings"] for r in res[track])
+        else:
+            assert len(names) == 25, f"{track}: expected 25, got {len(names)} (blocker: {res['blocker']})"
+        assert len(set(names)) == len(names), f"{track}: names not unique"
         assert "Salesforce" not in names, f"{track}: input leaked into its own list"
         assert all(r["explanation"] for r in res[track]), f"{track}: missing explanation"
         assert all(
@@ -42,7 +47,7 @@ def main():
     assert res["ranking_version"].endswith("/cross-encoder")
     vectors = con.execute("SELECT COUNT(*) FROM embedding_cache").fetchone()[0]
     assert vectors > 0, "no embeddings cached"
-    print("✓ 25 unique entries per list, with explanations and both model scores")
+    print("✓ Unique source-backed matches with explanations and both model scores")
 
     # reproducibility: same scores/order on rerun
     rid2 = pipeline.run(con, "Salesforce")

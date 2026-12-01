@@ -1,11 +1,12 @@
 """Score verified business offerings and observed or curated hiring profiles.
 
-Business uses offering, buyer, market, and text similarity. Talent uses
+Business orders verified business-line coverage before buyer, market and text signals. Talent uses
 skill, role, and seniority overlap. Optional local models rerank each track.
 """
 import math
 import re
 from collections import Counter
+from itertools import chain
 
 import src.profiling.catalog as catalog
 import src.profiling.company_details as company_details
@@ -13,15 +14,12 @@ import src.storage.db as db
 import src.profiling.evidence as evidence
 import src.discovery.providers as providers
 from src.discovery import verifier
+from src.profiling import business_lines
 
 CONFIG = {
-    "business": {"offering": 0.40, "customer": 0.12, "market": 0.10, "bm25": 0.18, "cosine": 0.20},
     "talent": {"skills": 0.45, "roles": 0.20, "seniority": 0.15, "cosine": 0.20},
-    "min_offering_evidence": 0.15,   # weighted-overlap floor to qualify as substitutable
-    "min_talent_evidence": 0.10,
     "k1": 1.5, "b": 0.75,
     "target": 25,
-    "business_rerank_core_weight": 0.10,
 }
 _WORD = re.compile(r"[a-z0-9]+")
 
@@ -78,24 +76,6 @@ def _bm25(query_toks, doc_toks, idf, avgdl, k1, b):
     return s
 
 
-def _wtags(p):
-    """offering tag -> weight (max across entries)."""
-    out = {}
-    for o in p.get("offerings", []):
-        out[o["name"]] = max(out.get(o["name"], 0), float(o.get("weight", 0.5)))
-    return out
-
-
-def _weighted_overlap(a, b):
-    """Weighted Jaccard over offering tags."""
-    if not a or not b:
-        return 0.0
-    keys = set(a) | set(b)
-    inter = sum(min(a.get(k, 0), b.get(k, 0)) for k in keys)
-    union = sum(max(a.get(k, 0), b.get(k, 0)) for k in keys)
-    return inter / union if union else 0.0
-
-
 def _set_jaccard(a, b):
     a, b = set(x.lower() for x in a or []), set(x.lower() for x in b or [])
     if not a or not b:
@@ -132,7 +112,9 @@ def _extend_profile(local, remote):
             by_tag = {item["name"]: item for item in merged.get("offerings", [])}
             existing_verified = {item["name"] for item in verifier.public_offerings(merged)}
             for item in verified:
-                if item["name"] not in existing_verified:
+                if (item["name"] not in existing_verified
+                        or (verifier.owned_product(remote, item)
+                            and not verifier.owned_product(merged, by_tag[item["name"]]))):
                     by_tag[item["name"]] = {**by_tag.get(item["name"], {}), **item}
             merged["offerings"] = list(by_tag.values())
     if not local.get("skills") and remote.get("skills") and local.get("hiring_evidence") != "observed":
@@ -147,7 +129,8 @@ def _extend_profile(local, remote):
 
 
 def build_pool(con, input_name, allow_web=False, diagnostics=None, *, track="business", round_number=0,
-               known_pool=None, attempted=None, input_profile=None, business_leads=None, enrich_limit=12):
+               known_pool=None, attempted=None, input_profile=None, business_leads=None, enrich_limit=12,
+               scope=None, target_lookup=None, discovery_sources=None):
     """Reuse the shared local pool and extend it with candidates for one track."""
     key = db.canonical(input_name)
     if known_pool is None:
@@ -161,27 +144,44 @@ def build_pool(con, input_name, allow_web=False, diagnostics=None, *, track="bus
 
     def has_evidence(profile):
         if track == "business":
-            return bool(verifier.public_offerings(profile, scoped=True))
+            return bool(verifier.public_offerings(profile))
         return bool(profile.get("skills"))
 
     if allow_web:
         if attempted is None:
             attempted = set()
-        if not has_evidence(ip) and key not in attempted:
+        needs_target_lookup = (
+            verifier.profile_completeness(ip, scope=scope)["needs_enrichment"]
+            if track == "business" else not has_evidence(ip)
+        )
+        if needs_target_lookup and key not in attempted and not providers.budget_exhausted():
             attempted.add(key)
-            remote = providers.enrich_company(con, input_name, prefer_talent=track == "talent", diagnostics=diagnostics)
+            if track == "business":
+                remote = providers.enrich_company(
+                    con, input_name, diagnostics=diagnostics,
+                    portfolio=verifier.profile_completeness(ip, scope=scope),
+                )
+                if target_lookup is not None:
+                    target_lookup["status"] = remote.get("lookup_status", "unavailable" if remote.get("unavailable") else "retrieved")
+            else:
+                remote = providers.enrich_company(con, input_name, prefer_talent=True, diagnostics=diagnostics)
             ip = _extend_profile(ip, remote)
         if providers.budget_exhausted() or (track == "talent" and not has_evidence(ip)):
             return ip, unique_candidates(ip, local.values())
         def needs_enrichment(candidate_id):
-            return candidate_id != key and candidate_id not in attempted and not has_evidence(local.get(candidate_id, {}))
+            if candidate_id == key or candidate_id in attempted:
+                return False
+            profile = local.get(candidate_id, {})
+            if track == "business":
+                return not any(verifier.owned_product(profile, claim) for claim in verifier.public_offerings(profile))
+            return not has_evidence(profile)
 
         pending = business_leads if track == "business" else None
         if pending is None or not any(needs_enrichment(candidate_id) for candidate_id in pending):
             limit = providers.BUSINESS_POOL_TARGET if track == "business" else 120
             candidates = providers.discover_candidates(
                 con, ip, limit=limit, allow_web=True, diagnostics=diagnostics,
-                track=track, round_number=round_number,
+                track=track, round_number=round_number, scope=scope, provenance=discovery_sources,
             )
             if pending is not None:
                 for name in candidates:
@@ -227,65 +227,188 @@ def unique_candidates(ip, candidates):
 
 # ---------- business ranking ----------
 
-def rank_business(ip, profiles):
-    eligible = list(verifier.business_pool(ip, profiles))
+def _group_candidates(decisions, *, include_substitutes):
+    """Roll up branches that have a reviewed common owner."""
+    groups = {}
+    for decision in decisions:
+        matches = tuple(pair for pair in decision.matches if include_substitutes or pair.company_eligible)
+        if not matches:
+            continue
+        company = decision.candidate
+        owner = company.get("corporate_group_id")
+        key = ("owner", owner) if owner else ("company", company["name"])
+        groups.setdefault(key, []).append((company, matches))
+    for items in groups.values():
+        representative, _ = min(items, key=lambda item: (
+            -sum(match.query["weight"] for match in item[1]), item[0]["name"],
+        ))
+        yield representative, items
+
+
+def _scope_weights(offers):
+    """Count a reviewed workflow once within its business line."""
+    weights = {}
+    for offer in offers:
+        key = offer.get("workflow") or offer["name"]
+        weights[key] = max(weights.get(key, 0), offer["weight"])
+    return weights
+
+
+def _buyer_segments(pairs):
+    overlaps = []
+    for _, match in pairs:
+        left = set(match.query.get("buyer_segments") or [])
+        right = set(match.candidate.get("buyer_segments") or [])
+        if left and right:
+            overlaps.append(_set_jaccard(left, right))
+    return max(overlaps, default=None)
+
+
+def _scope_features(pairs):
+    markets = [match.market_overlap for _, match in pairs if match.market_overlap is not None]
+    return {
+        "shared_offerings": sorted({match.query["name"] for _, match in pairs}),
+        "market_status": "documented overlap" if markets else "unknown",
+        "market_overlap": round(max(markets), 3) if markets else None,
+        "customer_sim": max(match.buyer_compatibility for _, match in pairs),
+        "buyer_segment_overlap": _buyer_segments(pairs),
+        "verified_offerings": [dict(match.proof(), company=name) for name, match in pairs],
+        "buyer_evidence": ("shared buyer segment" if any(match.buyer_segments for _, match in pairs)
+                           else "compatible buyer types"),
+    }
+
+
+def _relationship(scopes, kind):
+    """Describe the verified competitive relationship at the requested scope."""
+    detailed = [line for line in scopes if any(
+        pair["substitutability"] == "documented_product_overlap" for pair in line["verified_offerings"]
+    )]
+    if not detailed:
+        cloud = any(line["id"] == "cloud-infrastructure" for line in scopes)
+        return "infrastructure_substitute" if cloud else "functional_substitute"
+    if kind == "company" and len(detailed) > 1:
+        return "multi_line_competitor"
+    return "feature_overlap" if kind == "feature" else "product_line_competitor"
+
+
+def _relationship_evidence(profile, names, lines):
+    names = {db.canonical(name) for name in names}
+    disclosures = [
+        lead["source_url"] for lead in profile.get("disclosed_competitors", [])
+        if db.canonical(lead["name"]) in names
+        and (not lead.get("business_lines") or set(lead["business_lines"]).intersection(lines))
+    ]
+    return {
+        "basis": "product_evidence_and_competitor_disclosure" if disclosures else "first_party_product_evidence",
+        "disclosure_urls": sorted(set(disclosures)),
+    }
+
+
+def business_order(row):
+    """Use text as a tie-breaker after documented business signals."""
+    detail = row["features"]
+    market = detail["market_overlap"]
+    return (
+        detail.get("relationship") in ("infrastructure_substitute", "functional_substitute"),
+        -row["score"], -len(detail.get("business_lines", [])),
+        -(detail.get("buyer_segment_overlap") or 0.0), -detail["customer_sim"],
+        market is None, -(market or 0.0),
+        -(detail.get("cross_encoder") or 0.0), -(detail.get("dense_cosine") or 0.0),
+        -(detail.get("bm25") or 0.0), -(detail.get("cosine") or 0.0), row["name"],
+    )
+
+
+def rank_business(ip, profiles, *, decisions=None, scope=None, include_substitutes=False):
+    if decisions is None:
+        decisions = verifier.decisions(ip, profiles, scope=scope)
+    kind = (scope or {}).get("kind", "company")
+    eligible = list(_group_candidates(decisions, include_substitutes=include_substitutes or kind != "company"))
     if not eligible:
         return []
-    corpus = [_doc(ip, business=True)] + [_doc(p, business=True) for p, _ in eligible]
-    idf, _, _ = _idf(corpus)
-    avgdl = sum(len(d) for d in corpus) / len(corpus)
+    groups = business_lines.grouped_offerings(ip, scope=scope)
+    line_weights = {line: _scope_weights(offers) for line, (_, offers) in groups.items()}
+    portfolio_weight = sum(max(weights.values()) for weights in line_weights.values())
     qdoc = _doc(ip, business=True)
+    corpus = [qdoc, *(_doc(company, business=True) for company, _ in eligible)]
+    idf, _, _ = _idf(corpus)
+    avgdl = sum(len(doc) for doc in corpus) / len(corpus)
     qvec = _tfidf_vec(qdoc, idf)
-    ia = _wtags(ip)
-    w = CONFIG["business"]
-    core = {item["name"]: ia[item["name"]] for item in ip.get("offerings", []) if item.get("role") == "core"}
-    core_weight = sum(core.values())
+    verified_offers = list(chain.from_iterable(offers for _, offers in groups.values()))
+    core = _scope_weights(offer for offer in verified_offers if offer.get("role") == "core")
     scored = []
-    for p, matches in eligible:
-        d = _doc(p, business=True)
-        off = _weighted_overlap(ia, _wtags(p))
-        best = max(matches, key=lambda match: (match.buyer_compatibility, match.market_overlap))
-        cust = best.buyer_compatibility
-        mkt = max(_set_jaccard(ip.get("geography"), p.get("geography")), best.market_overlap)
-        bm = _bm25(qdoc, d, idf, avgdl, CONFIG["k1"], CONFIG["b"])
-        cos = _cosine(qvec, _tfidf_vec(d, idf))
-        bm_n = bm / (bm + 3.0)  # squash to 0-1
-        score = (w["offering"] * off + w["customer"] * cust + w["market"] * mkt +
-                 w["bm25"] * bm_n + w["cosine"] * cos)
-        shared = sorted((match.query["name"] for match in matches), key=lambda t: (-(ia[t] + _wtags(p)[t]), t))
-        core_coverage = sum(core.get(tag, 0) for tag in shared) / core_weight if core_weight else 0.0
-        buyer_a, buyer_b = best.query["customer_type"], best.candidate["customer_type"]
-        expl = (f"Shares {len(shared)} offering(s): {', '.join(shared[:4]) or '—'}; "
-                f"{buyer_a or '?'}↔{buyer_b or '?'} customers; "
-                f"offering-overlap {off:.2f}, text-cosine {cos:.2f}.")
-        scored.append({"name": p["name"], "score": round(score, 4), "qualifies": True,
-                       "explanation": expl,
-                       "features": {"verified_offerings": [match.proof() for match in matches],
-                                    "offering_overlap": round(off, 3),
-                                    "customer_sim": cust, "market_overlap": round(mkt, 3),
-                                    "bm25": round(bm_n, 3), "cosine": round(cos, 3),
-                                    "shared_offerings": shared[:6],
-                                    "core_offering_coverage": round(core_coverage, 4)}})
-    # deterministic reranker: score desc, then name for tie stability
-    scored.sort(key=lambda x: (-x["score"], x["name"]))
-    return scored
+    for (company, items), doc in zip(eligible, corpus[1:], strict=True):
+        pairs = [(candidate["name"], match) for candidate, matches in items for match in matches]
+        per_line = {}
+        for name, match in pairs:
+            line, _ = business_lines.line_for(match.query)
+            per_line.setdefault(line, []).append((name, match))
+        scopes = []
+        for line, (label, _) in groups.items():
+            if line not in per_line:
+                continue
+            matched = _scope_weights(match.query for _, match in per_line[line])
+            total = line_weights[line]
+            coverage = sum(matched.values()) / sum(total.values())
+            scopes.append({"id": line, "label": label, "coverage": round(coverage, 4),
+                           **_scope_features(per_line[line])})
+        portfolio_coverage = sum(max(line_weights[scope["id"]].values()) * scope["coverage"]
+                                 for scope in scopes) / portfolio_weight
+        matched_core = {match.query.get("workflow") or match.query["name"] for _, match in pairs}
+        core_coverage = (sum(weight for key, weight in core.items() if key in matched_core) / sum(core.values())
+                         if core else 0.0)
+        bm = _bm25(qdoc, doc, idf, avgdl, CONFIG["k1"], CONFIG["b"])
+        score = round(portfolio_coverage, 4)
+        labels = [scope["label"] for scope in scopes]
+        scored.append({
+            "name": company["name"], "score": score, "qualifies": True,
+            "explanation": f"Documented overlap in {', '.join(labels)}. "
+                           f"{len({match.query['name'] for _, match in pairs})} shared offering workflow(s).",
+            "features": {
+                **_scope_features(pairs), "business_lines": scopes, "portfolio_coverage": score,
+                "target_scope": scope or {"kind": "company"},
+                "relationship": _relationship(scopes, kind),
+                "relationship_evidence": _relationship_evidence(
+                    ip, [candidate["name"] for candidate, _ in items], {line["id"] for line in scopes},
+                ),
+                "core_offering_coverage": round(core_coverage, 4), "base_score": score,
+                "bm25": round(bm / (bm + 3.0), 3),
+                "cosine": round(_cosine(qvec, _tfidf_vec(doc, idf)), 3),
+                "parent_company": company.get("corporate_parent"),
+                "verified_brands": sorted(candidate["name"] for candidate, _ in items),
+            },
+        })
+    return sorted(scored, key=business_order)
 
 
 def rerank_business(scored, limit):
-    """Rerank an eligible shortlist with a boost for matching core offerings."""
-    shortlist = [row for row in scored if row["qualifies"]][:limit]
-    weight = CONFIG["business_rerank_core_weight"]
-    reranked = []
-    for row in shortlist:
-        base_score = row["score"]
-        coverage = row["features"]["core_offering_coverage"]
-        reranked.append({
-            **row,
-            "score": round((1 - weight) * base_score + weight * coverage, 4),
-            "features": {**row["features"], "base_score": base_score},
-            "explanation": f'{row["explanation"]} Matched {coverage:.0%} of the input’s core offering weight.',
+    """Keep the strongest eligible companies before expensive semantic checks."""
+    return sorted((row for row in scored if row["qualifies"]), key=business_order)[:limit]
+
+
+def scope_results(profile, scored, target):
+    """Build separate views of verified candidates before any overall shortlist cap."""
+    scopes = []
+    for line, (label, _) in business_lines.grouped_offerings(profile).items():
+        rows = []
+        for row in scored:
+            match = next((item for item in row["features"]["business_lines"] if item["id"] == line), None)
+            if match is None:
+                continue
+            brands = sorted({claim["company"] for claim in match["verified_offerings"]})
+            features = {**match, "business_lines": [match], "portfolio_coverage": match["coverage"],
+                        "verified_brands": brands, "parent_company": row["features"]["parent_company"],
+                        "relationship": _relationship([match], "business_unit"),
+                        "relationship_evidence": _relationship_evidence(profile, brands, {line}),
+                        "target_scope": {"kind": "business_unit", "id": line}}
+            rows.append({**row, "name": brands[0], "score": match["coverage"], "features": features,
+                         "explanation": f"Documented overlap in {label} through "
+                                        f"{', '.join(match['shared_offerings'])}."})
+        ordered = sorted(rows, key=business_order)
+        scopes.append({
+            "id": line, "label": label, "count": len(ordered),
+            "results": [dict(row, rank=index) for index, row in enumerate(ordered[:target], 1)],
         })
-    return sorted(reranked, key=lambda row: (-row["score"], row["name"]))
+    return scopes
 
 
 # ---------- talent ranking ----------
@@ -346,17 +469,17 @@ def _dist(a, b):
     return min(1.0, sum(abs(a.get(k, 0) - b.get(k, 0)) for k in keys) / 2)
 
 
-def rank_tracks(con, profile, candidates, *, model=None):
+def rank_tracks(con, profile, candidates, *, model=None, business_decisions=None, scope=None):
     """Score both tracks using the same evidence gates for every ranking variant."""
-    business = rank_business(profile, candidates)
+    business = rank_business(profile, candidates, decisions=business_decisions, scope=scope)
     talent = rank_talent(profile, candidates)
     if model is not None:
         by_name = {row["name"]: row for row in candidates}
-        business = model.dense(con, profile, by_name, business, "business")
+        business = model.dense(con, profile, by_name, business, "business", scope=scope)
         talent = model.dense(con, profile, by_name, talent, "talent")
     business = rerank_business(business, providers.BUSINESS_POOL_TARGET)
     if model is not None:
-        business = model.cross(profile, by_name, business, "business")
+        business = model.cross(profile, by_name, business, "business", scope=scope)
         talent = model.cross(profile, by_name, talent, "talent")
     return business, talent
 
