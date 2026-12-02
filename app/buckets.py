@@ -82,6 +82,7 @@ def share(db, target, report, ttl):
                 for row in [*report["results"], *report.get("qualified_reserve", [])]
                 if row["status"] in {"verified", "unverified", "doubtful"}
                 and row.get("sources")
+                and not row.get("fallback")
                 and not row.get("borrowed_from")
                 and (
                     not bucket.startswith("workflow:")
@@ -206,7 +207,7 @@ def candidates(db, target, inventory, classify, *, origins=None):
     )
 
 
-def prepared(db, target, policy):
+def prepared(db, target, policy, online=False, limit=25):
     """Read a versioned warm result without global cache-generation invalidation."""
     row = db.execute(
         "SELECT payload FROM prepared_result WHERE company_id=? AND policy=? AND target_hash=? AND expires>?",
@@ -214,7 +215,10 @@ def prepared(db, target, policy):
     ).fetchone()
     if row:
         report = json.loads(row[0])
-        if len(report["results"]) < 25:
+        if (
+            online
+            and report.get("evidence_ranked_count", len(report["results"])) < limit
+        ):
             return None
         return {
             **report,

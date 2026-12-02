@@ -17,6 +17,7 @@ from . import (
     categories,
     comparison,
     domains,
+    leads,
     ranking,
     retrieval,
     verification,
@@ -61,6 +62,7 @@ _IMPLEMENTATION_VERSION = fingerprint(
                 comparison,
                 categories,
                 domains,
+                leads,
                 ranking,
                 retrieval,
                 verification,
@@ -71,6 +73,7 @@ _IMPLEMENTATION_VERSION = fingerprint(
         ranking.COMPARISON,
         domains.CONFIG,
         categories.CONFIG,
+        retrieval.INDEXED_COMPARISONS,
     ]
 )
 
@@ -161,7 +164,7 @@ class Engine(Search):
             [self.version, key, self.online, modes, generation, bucket_generation]
         )
 
-    def search(self, key, *, fresh=False):
+    def search(self, key, *, fresh=False, use_prepared=True):
         """Return ranked direct matches and explicitly provisional alternatives."""
         started = time.monotonic()
         target = self.inventory.cards.get(key)
@@ -169,8 +172,14 @@ class Engine(Search):
             raise ValueError("Choose a company from the input directory.")
         saved = (
             None
-            if fresh
-            else buckets.prepared(self.cache.connection, target, self.version)
+            if fresh or not use_prepared
+            else buckets.prepared(
+                self.cache.connection,
+                target,
+                self.version,
+                self.online,
+                RANKING["limit"],
+            )
         )
         if saved:
             return saved
@@ -210,8 +219,7 @@ class Engine(Search):
         if proposals:
             self._reindex()
         self.comparison_evidence = {}
-        if pages:
-            retrieval.attach_comparisons(self, target, pages, remote)
+        if pages and retrieval.attach_comparisons(self, target, pages, remote):
             self._reindex()
         bucket_seeds = {
             row["id"]: row
@@ -320,6 +328,10 @@ class Engine(Search):
                 card = self.inventory.cards[candidate_id]
                 verdicts[candidate_id] = self._verdict(target, card, None)
             verdict = verdicts[candidate_id]
+            if verification.rejected(
+                target, self.inventory.cards[candidate_id], verdict
+            ):
+                return sieve.REJECTED
             return (
                 verdict["status"]
                 if verdict["status"] != sieve.DIRECT or candidate_id in accepted
@@ -332,11 +344,14 @@ class Engine(Search):
             pages,
             self.inventory,
             excluded,
-            rows,
+            [],
             CONFIG["pool_size"],
             classify,
         )
-        rows.extend({**row, "matches": []} for row in provisional)
+        existing = {row["id"] for row in rows}
+        rows.extend(
+            {**row, "matches": []} for row in provisional if row["id"] not in existing
+        )
         review_queue = []
         reserve = []
         results, shortlist_count = ranking.rank(
@@ -367,11 +382,25 @@ class Engine(Search):
                             sorted(previous | {row["id"]}),
                             self.card_ttl,
                         )
+        evidence_count = len(results)
+        fallback = leads.complete(
+            target,
+            results,
+            pool,
+            provisional,
+            self.inventory,
+            classify,
+            RANKING["limit"],
+            self.comparison_evidence,
+            pages,
+        )
+        results.extend(fallback)
+        displayed = {row["id"] for row in results}
         report = {
             "target": target["name"],
             "profile": comparison.profile(target),
             "segment_rankings": ranking.segment_rankings(
-                [*results, *reserve], RANKING["limit"]
+                [*results[:evidence_count], *reserve], RANKING["limit"]
             ),
             "scoring_version": ranking.COMPARISON["version"],
             "diagnostics": {
@@ -390,22 +419,28 @@ class Engine(Search):
                 ),
                 "fresh_requested": fresh,
             },
-            "unverified_candidates": review_queue,
-            "direct_count": sum(row["relationship"] == "direct" for row in results),
-            "adjacent_count": sum(row["relationship"] == "adjacent" for row in results),
+            "unverified_candidates": [
+                row for row in review_queue if row["id"] not in displayed
+            ],
+            "direct_count": sum(row.get("relationship") == "direct" for row in results),
+            "adjacent_count": sum(
+                row.get("relationship") == "adjacent" for row in results
+            ),
             "unclassified_count": sum(
-                row["relationship"] == "unclassified" for row in results
+                row.get("relationship") == "unclassified" for row in results
             ),
             "specialist_count": sum(
-                row["relationship"] == "specialist" for row in results
+                row.get("relationship") == "specialist" for row in results
             ),
             "ecosystem_count": sum(
-                row["relationship"] == "ecosystem" for row in results
+                row.get("relationship") == "ecosystem" for row in results
             ),
             "judge": judge_mode,
             "candidate_count": len(pool),
             "shortlist_count": shortlist_count,
             "results": results,
+            "evidence_ranked_count": evidence_count,
+            "fallback_count": len(fallback),
             "withheld": dict(reasons),
             "unresolved": unresolved,
             "calls": dict(self.calls),
@@ -413,6 +448,9 @@ class Engine(Search):
             "cache_hit": False,
             "verified_count": sum(row["status"] == "verified" for row in results),
             "comparison_pages": len({page["url"] for page in pages}),
+            "indexed_comparison_pages": len(
+                {page["url"] for page in pages if page.get("indexed")}
+            ),
             "provisional_count": sum(row["status"] != "verified" for row in results),
             "elapsed_seconds": round(time.monotonic() - started, 3),
             "audit": {

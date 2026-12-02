@@ -1,0 +1,629 @@
+[
+  {
+    "targets": [
+      "Autodesk"
+    ],
+    "scope": "2D and 3D CAD",
+    "url": "https://help.bricsys.com/en-us/document/bricscad/getting-started-with-bricscad/bricscad-and-autocad-feature-comparison",
+    "companies": [
+      "Bricsys"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Autodesk"
+    ],
+    "scope": "DWG drafting and migration from AutoCAD",
+    "url": "https://www.draftsight.com/support/frequently-asked-questions?OiU9Cu84=98rTLTOKPlrS&term_id=30",
+    "companies": [
+      "Dassault Systèmes"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "BrowserStack"
+    ],
+    "scope": "Hosted cross-browser and real-device testing",
+    "url": "https://saucelabs.com/resources/blog/browserstack-alternatives-in-2026-comparing-8-cross-browser-testing-platforms",
+    "companies": [
+      "Sauce Labs",
+      "TestMu AI",
+      "TestingBot",
+      "Perforce Software",
+      "SmartBear",
+      "HeadSpin",
+      "TestGrid"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {
+      "Perfecto (Perforce)": "Perforce Software",
+      "Perfecto": "Perforce Software",
+      "BitBar": "SmartBear",
+      "LambdaTest": "TestMu AI"
+    },
+    "excluded_names": [
+      "Selenium",
+      "Selenium Grid",
+      "Appium",
+      "Playwright"
+    ]
+  },
+  {
+    "targets": [
+      "BrowserStack"
+    ],
+    "scope": "Hosted browser and mobile test infrastructure",
+    "url": "https://katalon.com/resources-center/blog/browserstack-alternatives",
+    "companies": [
+      "Sauce Labs",
+      "TestMu AI",
+      "TestingBot",
+      "Kobiton",
+      "Amazon Web Services"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {
+      "AWS Device Farm": "Amazon Web Services",
+      "Firebase Test Lab": "Google",
+      "Katalon True Platform": "Katalon"
+    }
+  },
+  {
+    "targets": [
+      "Icertis"
+    ],
+    "scope": "Enterprise contract lifecycle management",
+    "url": "https://www.gartner.com/reviews/market/contract-life-cycle-management",
+    "companies": [
+      "Agiloft",
+      "Ironclad",
+      "Sirion",
+      "DocuSign",
+      "Conga",
+      "CobbleStone Software"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {
+      "CobbleStone Contract Insight": "CobbleStone Software"
+    }
+  },
+  {
+    "targets": [
+      "Icertis"
+    ],
+    "scope": "Contract authoring, approvals and renewal",
+    "url": "https://www.formabledocs.com/blog/posts/icertis-alternatives",
+    "companies": [
+      "Ironclad",
+      "Agiloft",
+      "Sirion",
+      "Conga",
+      "Coupa",
+      "DocuSign"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "HighRadius"
+    ],
+    "scope": "Order-to-cash and accounts receivable automation",
+    "url": "https://www.emagia.com/blog/highradius-alternatives/",
+    "companies": [
+      "Emagia",
+      "Billtrust",
+      "Versapay",
+      "BlackLine",
+      "Esker",
+      "Serrala",
+      "SAP",
+      "Oracle"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "HighRadius"
+    ],
+    "scope": "Cash application and receivables automation",
+    "url": "https://reconciles.ai/blog/highradius-alternatives/",
+    "companies": [
+      "Billtrust",
+      "Versapay",
+      "Esker",
+      "Sidetrade",
+      "Quadient",
+      "Tesorio",
+      "BlackLine"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Druva"
+    ],
+    "scope": "Backup and data protection",
+    "url": "https://www.gartner.com/reviews/product/druva-data-security-cloud/alternatives",
+    "companies": [
+      "Veeam",
+      "Commvault",
+      "Rubrik",
+      "Cohesity",
+      "Microsoft",
+      "Arcserve",
+      "Amazon Web Services"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Whatfix"
+    ],
+    "scope": "Enterprise digital adoption and in-app guidance",
+    "url": "https://go.pendo.io/rs/185-LQW-370/images/Everest_Group_Digital_Adoption_Platforms_DAP_PEAK_Matrix_Assessment_2024_Focus_on_Pendo.pdf?version=0#page=2",
+    "companies": [
+      "WalkMe",
+      "Pendo",
+      "Userlane",
+      "Apty",
+      "Lemon Learning",
+      "Newired",
+      "Usetiful",
+      "Oracle"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Whatfix"
+    ],
+    "scope": "Digital adoption and onboarding",
+    "url": "https://whatfix.com/walkme-alternatives-competitors/",
+    "companies": [
+      "WalkMe",
+      "Pendo"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Kissflow"
+    ],
+    "scope": "Enterprise low-code application development",
+    "url": "https://www.gartner.com/reviews/market/ai-augmented-low-code-application-platforms",
+    "companies": [
+      "OutSystems",
+      "Appian",
+      "Mendix",
+      "Microsoft",
+      "Zoho"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Capillary Technologies"
+    ],
+    "scope": "Loyalty program software",
+    "url": "https://www.gartner.com/reviews/market/loyalty-program-vendors",
+    "companies": [
+      "Salesforce",
+      "Voucherify",
+      "Loyalty Juggernaut",
+      "Annex Cloud"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Teradata"
+    ],
+    "scope": "Enterprise data warehousing and analytics",
+    "url": "https://www.sec.gov/Archives/edgar/data/816761/000162828026012671/tdc-20251231.htm",
+    "companies": [
+      "Snowflake",
+      "Databricks",
+      "Google",
+      "Amazon Web Services",
+      "Microsoft"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Informatica"
+    ],
+    "scope": "Data integration and pipelines",
+    "url": "https://www.gartner.com/reviews/market/data-integration-tools",
+    "companies": [
+      "Amazon Web Services",
+      "Safe Software",
+      "Fivetran",
+      "Matillion",
+      "IBM",
+      "Qlik"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Proofpoint"
+    ],
+    "scope": "Enterprise email security",
+    "url": "https://www.gartner.com/reviews/market/email-security",
+    "companies": [
+      "Mimecast",
+      "Check Point Software",
+      "Abnormal AI",
+      "Microsoft",
+      "Cisco Systems"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Rapid7"
+    ],
+    "scope": "Vulnerability management",
+    "url": "https://www.rapid7.com/solutions/vulnerability-management/",
+    "companies": [
+      "Tenable",
+      "Qualys"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Aon"
+    ],
+    "scope": "Insurance brokerage and risk advisory",
+    "url": "https://www.sec.gov/Archives/edgar/data/315293/000162828026008116/aon-20251231.htm",
+    "companies": [
+      "Marsh McLennan",
+      "Willis Towers Watson",
+      "Arthur J. Gallagher",
+      "Lockton"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Lam Research",
+      "Applied Materials"
+    ],
+    "scope": "Semiconductor deposition and etch equipment",
+    "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm",
+    "companies": [
+      "Lam Research",
+      "Applied Materials",
+      "ASM International",
+      "Tokyo Electron",
+      "Wonik IPS",
+      "Hitachi"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Seagate Technology"
+    ],
+    "scope": "Hard disk drives",
+    "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/wdc-20260703.htm",
+    "companies": [
+      "Western Digital",
+      "Toshiba"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "GlobalFoundries"
+    ],
+    "scope": "Third-party semiconductor foundry services",
+    "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000060/intc014890-arsa.pdf#page=44",
+    "companies": [
+      "Intel",
+      "TSMC",
+      "Samsung Electronics",
+      "UMC",
+      "SMIC"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "HCA Healthcare"
+    ],
+    "scope": "US hospital operators",
+    "url": "https://www.beckershospitalreview.com/finance/how-hca-tenet-chs-and-uhs-stacked-up-in-2024/",
+    "companies": [
+      "Tenet Healthcare",
+      "Universal Health Services",
+      "Community Health Systems"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "CVS Health",
+      "UnitedHealth Group"
+    ],
+    "scope": "US Medicare health plans",
+    "url": "https://www.sec.gov/Archives/edgar/data/1179929/000117992926000018/a2025annualreport.pdf#page=25",
+    "companies": [
+      "CVS Health",
+      "UnitedHealth Group",
+      "Humana",
+      "Centene"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "NatWest Group",
+      "Barclays",
+      "HSBC"
+    ],
+    "scope": "UK personal current accounts",
+    "url": "https://assets.publishing.service.gov.uk/media/6909d5b07a88fd270a95fd2c/Basic_Bank_Account_Report_2024.pdf#page=17",
+    "companies": [
+      "NatWest Group",
+      "Barclays",
+      "HSBC",
+      "Lloyds Banking Group",
+      "Santander",
+      "Nationwide Building Society"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Cyient",
+      "L&T Technology Services"
+    ],
+    "scope": "Contract engineering and R&D services",
+    "url": "https://www.hfsresearch.com/research/hfs-horizons-the-best-of-engineering-research-and-development-service-providers-2025/",
+    "companies": [
+      "Cyient",
+      "L&T Technology Services",
+      "Tata Elxsi",
+      "Quest Global",
+      "Akkodis",
+      "Alten",
+      "HCLTech",
+      "Capgemini",
+      "Tech Mahindra",
+      "Wipro",
+      "Cognizant",
+      "Infosys"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "BNP Paribas",
+      "Societe Generale"
+    ],
+    "scope": "Global custody in France",
+    "url": "https://ec.europa.eu/competition/mergers/cases1/202351/M_10978_9795535_1043_3.pdf#page=15",
+    "companies": [
+      "BNP Paribas",
+      "Societe Generale",
+      "CACEIS"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "BNP Paribas",
+      "Societe Generale"
+    ],
+    "scope": "Custody and fund administration in France",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32017M8359",
+    "companies": [
+      "BNP Paribas",
+      "Societe Generale",
+      "CACEIS",
+      "Crédit Mutuel"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "Synopsys"
+    ],
+    "scope": "Electronic design automation",
+    "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000016/cdns-20251231.htm",
+    "companies": [
+      "Cadence Design Systems",
+      "Siemens"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "GlobalFoundries"
+    ],
+    "scope": "Contract semiconductor fabrication",
+    "url": "https://www.sec.gov/Archives/edgar/data/1709048/000170904825000024/gfs-20241231.htm",
+    "companies": [
+      "TSMC",
+      "Samsung Electronics",
+      "Intel",
+      "UMC",
+      "SMIC"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {
+      "Taiwan Semiconductor Manufacturing Company": "TSMC",
+      "Taiwan Semiconductor Manufacturing": "TSMC",
+      "United Microelectronics Corporation": "UMC"
+    }
+  },
+  {
+    "targets": [
+      "Intuit"
+    ],
+    "scope": "Income tax preparation software",
+    "url": "https://www.sec.gov/Archives/edgar/data/12659/000001265926000026/hrb-20260630.htm",
+    "companies": [
+      "H&R Block"
+    ],
+    "collected_on": "2026-12-02"
+  },
+  {
+    "targets": [
+      "MongoDB"
+    ],
+    "scope": "Managed document and key-value database services",
+    "url": "https://www.mongodb.com/resources/compare/mongodb-dynamodb",
+    "companies": [
+      "Amazon"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {
+      "Amazon DynamoDB": "Amazon",
+      "AWS DynamoDB": "Amazon"
+    }
+  },
+  {
+    "targets": [
+      "MongoDB"
+    ],
+    "scope": "Managed document database services",
+    "url": "https://www.mongodb.com/resources/compare/mongodb-vs-cosmos-db",
+    "companies": [
+      "Microsoft"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {
+      "Azure Cosmos DB": "Microsoft",
+      "Azure Cosmos DB API for MongoDB": "Microsoft",
+      "Azure DocumentDB": "Microsoft",
+      "SQL Server": "Microsoft"
+    }
+  },
+  {
+    "targets": [
+      "Rapid7"
+    ],
+    "scope": "Exposure assessment and vulnerability management",
+    "url": "https://www.gartner.com/reviews/product/insightvm/alternatives",
+    "companies": [
+      "Tenable",
+      "Qualys",
+      "CrowdStrike",
+      "Microsoft",
+      "Arctic Wolf",
+      "Zoho",
+      "WithSecure",
+      "ServiceNow"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {
+      "ManageEngine": "Zoho"
+    }
+  },
+  {
+    "targets": [
+      "Autodesk"
+    ],
+    "scope": "CAD, building and engineering software",
+    "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm",
+    "companies": [
+      "Adobe",
+      "Bentley Systems",
+      "Dassault Systèmes",
+      "Hexagon",
+      "Nemetschek Group",
+      "Oracle",
+      "Procore Technologies",
+      "PTC",
+      "3D Systems",
+      "Siemens",
+      "Trimble"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {
+      "SolidWorks": "Dassault Systèmes",
+      "Intergraph": "Hexagon",
+      "Siemens PLM": "Siemens"
+    }
+  },
+  {
+    "targets": [
+      "Airbnb"
+    ],
+    "scope": "Online travel agencies and accommodation booking",
+    "url": "https://www.sec.gov/Archives/edgar/data/1559720/000155972025000010/abnb-20241231.htm",
+    "companies": [
+      "Booking Holdings",
+      "Expedia Group",
+      "Trip.com Group"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {
+      "Vrbo": "Expedia Group",
+      "Booking.com": "Booking Holdings"
+    }
+  },
+  {
+    "targets": [
+      "Airbnb"
+    ],
+    "scope": "Short-term accommodation booking",
+    "url": "https://www.sec.gov/Archives/edgar/data/1324424/000132442426000008/expe-20251231.htm",
+    "companies": [
+      "Booking Holdings",
+      "Expedia Group"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {}
+  },
+  {
+    "targets": [
+      "Ola Electric"
+    ],
+    "scope": "Electric two-wheeler manufacturers in India",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2026/1780048215478.pdf#page=200",
+    "companies": [
+      "TVS Motor Company",
+      "Bajaj Auto",
+      "Ather Energy",
+      "Hero MotoCorp"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {
+      "Chetak": "Bajaj Auto",
+      "VIDA": "Hero MotoCorp"
+    }
+  },
+  {
+    "targets": [
+      "Rolls-Royce"
+    ],
+    "scope": "Commercial widebody aircraft engines",
+    "url": "https://www.geaerospace.com/commercial/widebody",
+    "companies": [
+      "GE Aerospace"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {}
+  },
+  {
+    "targets": [
+      "Air India"
+    ],
+    "scope": "Domestic passenger aviation in India",
+    "url": "https://www.cci.gov.in/images/antitrustorder/en/order1770207377.pdf#page=11",
+    "companies": [
+      "IndiGo",
+      "Akasa Air",
+      "SpiceJet"
+    ],
+    "collected_on": "2026-12-02",
+    "aliases": {}
+  }
+]

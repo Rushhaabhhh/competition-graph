@@ -124,12 +124,20 @@ def run(online=True):
                     # Without focal product evidence the strict comparator cannot return
                     # a relationship. Reuse an exact current-policy empty result offline;
                     # newly available target facts change its fingerprint and force work.
-                    if not online and not comparison.offerings(target):
+                    if (
+                        not online
+                        and not comparison.offerings(target)
+                        and not target.get("context")
+                    ):
                         saved = engine.cache.connection.execute(
                             "SELECT payload FROM prepared_result WHERE company_id=? AND policy=? AND target_hash=? AND expires>strftime('%s','now')",
                             (row["id"], engine.version, fingerprint(target)),
                         ).fetchone()
-                    report = json.loads(saved[0]) if saved else engine.search(row["id"])
+                    report = (
+                        json.loads(saved[0])
+                        if saved
+                        else engine.search(row["id"], use_prepared=False)
+                    )
                     buckets.save_prepared(
                         engine.cache.connection,
                         engine.inventory.cards[row["id"]],
@@ -226,6 +234,11 @@ def publish(selected, failures=()):
     completed = {row["id"] for row in companies}
     limit = RANKING["limit"]
     result_slots = sum(len(report["results"]) for report in reports)
+    evidence_counts = [
+        report.get("evidence_ranked_count", len(report["results"]))
+        for report in reports
+    ]
+    fallback_counts = [report.get("fallback_count", 0) for report in reports]
     with closing(connect()) as db:
         bucket_count, entries, candidates = db.execute(
             "SELECT COUNT(DISTINCT bucket), COUNT(*), COUNT(DISTINCT candidate_id) FROM evaluated_bucket WHERE expires>strftime('%s','now')"
@@ -243,6 +256,32 @@ def publish(selected, failures=()):
             ),
             "any_results": sum(bool(r["results"]) for r in reports),
             "full_25": sum(len(r["results"]) == RANKING["limit"] for r in reports),
+            "with_at_least_3_results": sum(len(r["results"]) >= 3 for r in reports),
+            "with_at_least_10_results": sum(len(r["results"]) >= 10 for r in reports),
+            "with_evidence_ranked_results": sum(count > 0 for count in evidence_counts),
+            "with_at_least_3_evidence_ranked_results": sum(
+                count >= 3 for count in evidence_counts
+            ),
+            "full_25_evidence_ranked": sum(count == limit for count in evidence_counts),
+            "evidence_ranked_slots": sum(evidence_counts),
+            "fallback_slots": sum(fallback_counts),
+            "with_only_fallback": sum(
+                bool(leads) and not evidence
+                for evidence, leads in zip(
+                    evidence_counts, fallback_counts, strict=True
+                )
+            ),
+            "with_comparison_sources": sum(r["comparison_pages"] > 0 for r in reports),
+            "with_indexed_comparison_sources": sum(
+                r.get("indexed_comparison_pages", 0) > 0 for r in reports
+            ),
+            "with_indexed_comparison_leads_returned": sum(
+                any(
+                    "indexed_comparison" in row.get("lead_channels", [])
+                    for row in r["results"]
+                )
+                for r in reports
+            ),
             "full_25_verified": sum(
                 r["verified_count"] == RANKING["limit"] for r in reports
             ),

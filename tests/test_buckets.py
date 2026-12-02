@@ -72,6 +72,18 @@ class BucketTests(unittest.TestCase):
             buckets.prepared(self.db, {**self.target, "context": "new"}, "current")
         )
 
+    def test_short_prepared_result_serves_offline_and_can_retry_online(self):
+        report = {
+            "results": [{"id": "vendor"}],
+            "calls": {},
+            "evidence_ranked_count": 0,
+        }
+        buckets.save_prepared(self.db, self.target, "current", report, 60)
+        self.assertTrue(buckets.prepared(self.db, self.target, "current")["prepared"])
+        self.assertIsNone(
+            buckets.prepared(self.db, self.target, "current", online=True)
+        )
+
     def test_banking_bucket_and_no_recursive_propagation(self):
         bank = {**self.target, "name": "HDFC Bank", "industries": ["Banking"]}
         self.assertIn("offering:banking", buckets.keys(bank))

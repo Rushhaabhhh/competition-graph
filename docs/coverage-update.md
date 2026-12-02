@@ -1,5 +1,25 @@
 # Coverage update
 
+## Unverified lead completion
+
+The two-pass offline rebuild completed all 100 priority searches. The first section of each result uses the existing product verifier and ranking. The second fills available slots with leads ordered by product, workflow or profile overlap and scoped public research. A lead keeps its source when one is available. Known rejections and duplicate entities are excluded from the displayed list.
+
+| Priority cohort measure | Before | After |
+| --- | ---: | ---: |
+| Companies with at least one displayed result | 52 | 100 |
+| Companies with at least three displayed results | 46 | 100 |
+| Companies with at least 10 displayed results | 41 | 84 |
+| Companies with 25 displayed results | 37 | 48 |
+| Companies with 25 evidence-ranked product matches | 37 | 37 |
+| Displayed slots | 1,003 | 1,816 |
+| Slots with verified direct product matches | 58 | 58 |
+
+The final export contains 1,003 evidence-ranked results and 813 unverified leads. Forty-eight companies rely entirely on unverified leads. Independent review is needed to measure their precision. Indexed research contributed displayed leads to 27 priority searches. See [priority coverage](../data/dataset/coverage.json) and the [per-company export](../data/dataset/companies.json).
+
+Aon returned Marsh McLennan, Willis Towers Watson, Arthur J. Gallagher and Lockton from its filing. MongoDB returned 12 product matches followed by 13 unverified leads and matched 18 of the 22 supplied reference groups, up from 11. The offline audit checked ordering, duplicates, category gates and rejected IDs across all 100 priority reports and the five benchmark searches. The live provider probes returned HTTP 402 for Firecrawl and HTTP 503 for Gemini. [Aon annual filing](https://www.sec.gov/Archives/edgar/data/315293/000162828026008116/aon-20251231.htm) · [Five-company benchmark](../data/dataset/evaluation.json)
+
+The all-directory audit ran the normal search for each of the 1,500 inputs. It found results for 346 of the 500 directory companies and 468 of the 1,000 supplemental inputs. Of those cohorts, 102 and 112 respectively reached 25 displayed results. The supplemental inputs' results were all unverified leads. The narrower priority-bucket-only test remained at 21 of 1,400 companies with results, including 13 with 25. [Full-directory coverage](../data/dataset/directory-coverage.json)
+
 ## Product evidence and portfolio ranking rebuild
 
 The offline rebuild processed all 100 priority inputs with the same selection and bucket-reuse procedure. It completed without batch failures or provider calls.

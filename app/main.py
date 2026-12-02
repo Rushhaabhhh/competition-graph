@@ -33,12 +33,18 @@ def coverage(db):
     with closing(Engine(db)) as engine:
         for key, source in inputs:
             report = engine.search(key)
-            count = report["verified_count"]
+            count = len(report["results"])
             cohort = totals[source]
             cohort["inputs"] += 1
             cohort["at_least_one"] += count > 0
+            cohort["at_least_three"] += count >= 3
             cohort["full_25"] += count == 25
+            cohort["with_evidence_ranked_results"] += (
+                report.get("evidence_ranked_count", count) > 0
+            )
             cohort["slots"] += count
+            cohort["verified_slots"] += report["verified_count"]
+            cohort["fallback_slots"] += report.get("fallback_count", 0)
             cohort["provisional_slots"] += report["provisional_count"]
     return dict(totals)
 

@@ -185,6 +185,9 @@ def extract(page, target_name, *, offering_terms=(), target_aliases=()):
         label = re.split(
             r"\s+\((?:formerly|previously)\b", label, maxsplit=1, flags=re.IGNORECASE
         )[0]
+        label = re.sub(
+            r"\s*opens in a new tab(?: or window)?$", "", label, flags=re.IGNORECASE
+        )
         key = identity(label)
         if (
             len(key) < 3

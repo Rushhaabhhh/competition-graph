@@ -47,13 +47,29 @@ function render() {
     }
   }
   const rows = current.results;
-  if (!rows.length) add(results, "p", "No product-level competitor relationships have enough evidence for this company. Discovery leads remain available for review below.");
+  if (!rows.length) add(results, "p", "We found no candidates with enough overlap in the available company data. Try again later as new sources are added.");
   const labels = {
     functionality: "Product/service functionality", workflow: "Customer workflow",
     buyer: "Customer segments", substitution: "Competitive substitution",
     compatibility: "API, deployment and migration compatibility"
   };
+  let leadSection = null;
   for (const row of rows) {
+    if (row.fallback) {
+      if (!leadSection) {
+        leadSection = add(results, "section", "");
+        add(leadSection, "h2", "Unverified leads");
+      }
+      const item = add(leadSection, "article", "");
+      add(item, "h3", row.position + ". " + row.name);
+      add(item, "p", row.reason);
+      if (row.sources.length) {
+        const details = add(item, "details", "");
+        add(details, "summary", "Sources");
+        for (const proof of row.sources) source(details, proof);
+      }
+      continue;
+    }
     const item = add(results, "article", "");
     add(item, "h2", row.position + ". " + row.name);
     add(item, "p", scopeLabels[row.ranking_scope] + " · ranking score " + score(row.ranking_score));
@@ -125,14 +141,16 @@ document.querySelector("form").addEventListener("submit", async event => {
   event.preventDefault();
   current = null;
   results.replaceChildren();
-  const id = ids.get(input.value);
+  const name = input.value.trim();
+  const id = ids.get(name) ?? [...ids].find(([label]) => label.toLowerCase() === name.toLowerCase())?.[1];
   if (!id) { statusLine.textContent = "Select a company from the directory."; return; }
   button.disabled = true;
   statusLine.textContent = "Finding candidates and comparing documented offerings…";
   try {
     const fresh = new URLSearchParams(window.location.search).get("fresh") === "1";
     current = await get("/api/search?id=" + encodeURIComponent(id) + (fresh ? "&fresh=1" : ""));
-    statusLine.textContent = current.target + " · " + current.results.length + " ranked · " + current.verified_count + " with direct product matches · " + current.unclassified_count + " overall unclassified · " + current.unverified_candidates.length + " leads" + (current.cache_hit ? " · cached" : "");
+    const evidenceCount = current.evidence_ranked_count ?? current.results.length;
+    statusLine.textContent = current.target + " · " + evidenceCount + " product matches · " + current.verified_count + " with direct product evidence" + (current.fallback_count ? " · " + current.fallback_count + " unverified leads" : "") + (current.cache_hit ? " · cached" : "");
     render();
     if (current.errors.length) add(results, "p", "Provider issues: " + current.errors.join(", "));
   } catch (error) { statusLine.textContent = error.message; }

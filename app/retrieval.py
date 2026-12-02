@@ -1,12 +1,55 @@
 """Collect scoped discovery channels with one bounded, cached request plan."""
 
+import json
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
+from urllib.error import HTTPError
 
 from spine import discovery
 from spine.search_cache import fingerprint
 
 from . import alternatives, categories
+from .store import ROOT
+
+INDEXED_COMPARISONS = json.loads((ROOT / "catalog/discovery.json").read_text())
+
+
+def indexed_pages(target):
+    """Read dated candidate names from inspected public market and comparison sources."""
+    return [
+        {
+            "title": row["scope"],
+            "url": row["url"],
+            "markdown": "",
+            "catalog_entries": [
+                name for name in row["companies"] if name != target["name"]
+            ],
+            "collected_on": row["collected_on"],
+            "topic": row["scope"],
+            "indexed": True,
+            "aliases": row.get("aliases", {}),
+            "excluded_names": row.get("excluded_names", []),
+        }
+        for row in INDEXED_COMPARISONS
+        if target["name"] in row["targets"]
+    ]
+
+
+def indexed_identity(pages):
+    """Return company aliases and non-company entries documented by these sources."""
+    aliases = {
+        alternatives.identity(label): name
+        for page in pages
+        if page.get("indexed")
+        for label, name in page.get("aliases", {}).items()
+    }
+    excluded = {
+        alternatives.identity(label)
+        for page in pages
+        if page.get("indexed")
+        for label in page.get("excluded_names", [])
+    }
+    return aliases, excluded
 
 
 def catalog_candidates(target, cards):
@@ -71,7 +114,18 @@ def collect(engine, target, config):
         "buyers": labels["buyer"],
         "market": labels["market"],
     }
-    jobs, pages, proposals = [], [], []
+    jobs, pages, proposals = [], indexed_pages(target), []
+    routes = ("web", "llm")
+    paused = {
+        route: engine.cache.get("provider_pause", engine.providers.version(route))
+        for route in routes
+        if engine.online and engine.providers.enabled(route)
+    }
+    for route, failure in paused.items():
+        if failure:
+            engine.errors.add(
+                f"{route}: temporarily paused after HTTP {failure['code']}"
+            )
     with ThreadPoolExecutor(max_workers=config["workers"]) as workers:
         for query in alternatives.queries(target, config["comparison_query_limit"]):
             workflow = next(
@@ -88,7 +142,7 @@ def collect(engine, target, config):
                 pages.extend(
                     {**page, "workflow": workflow, "query": query} for page in cached
                 )
-            elif engine.online and engine.providers.enabled("web"):
+            elif "web" in paused and not paused["web"]:
                 engine.calls["comparison"] += 1
                 job = workers.submit(
                     alternatives.web_pages,
@@ -103,7 +157,7 @@ def collect(engine, target, config):
             cached = engine.cache.get("leads", key)
             if cached is not None:
                 proposals.extend(cached)
-            elif engine.online and engine.providers.enabled(route):
+            elif route in paused and not paused[route]:
                 engine.calls[route] += 1
                 jobs.append(
                     (
@@ -139,17 +193,42 @@ def collect(engine, target, config):
                 IndexError,
             ) as error:
                 engine._failure(route, error)
+                if isinstance(error, HTTPError) and error.code in {
+                    401,
+                    402,
+                    403,
+                    429,
+                    503,
+                }:
+                    provider = "web" if route == "comparison" else route
+                    engine.cache.put(
+                        "provider_pause",
+                        engine.providers.version(provider),
+                        {"code": error.code},
+                        config["provider_cooldown_seconds"],
+                    )
     return remote, pages, proposals
 
 
 def attach_comparisons(engine, target, pages, remote):
-    """Resolve comparison names to known companies before candidate verification."""
+    """Resolve scoped comparison names and report whether the inventory changed."""
     aliases = {}
     engine.comparison_evidence = {}
     for key, card in engine.inventory.cards.items():
         for label in [card["name"], *(claim["product"] for claim in card["claims"])]:
             aliases.setdefault(alternatives.identity(label), set()).add(key)
     known = set()
+    updated = False
+    canonical, noncompanies = indexed_identity(pages)
+    scoped_names = sorted(
+        {
+            name
+            for page in pages
+            if page.get("indexed")
+            for name in page["catalog_entries"]
+        },
+        key=lambda name: (-len(name), name.casefold()),
+    )
     terms = set(
         discovery.tokens(
             " ".join(
@@ -164,20 +243,35 @@ def attach_comparisons(engine, target, pages, remote):
             target_aliases=[claim["product"] for claim in target["claims"]],
             offering_terms=terms,
         ):
-            options = alternatives.owner_candidates(
-                lead["name"], engine.inventory.cards
-            ) or aliases.get(alternatives.identity(lead["name"]), set())
+            name = lead["name"]
+            key = alternatives.identity(name)
+            if key in noncompanies:
+                continue
+            name = canonical.get(key, name)
+            if not page.get("indexed"):
+                name = next(
+                    (
+                        vendor
+                        for vendor in scoped_names
+                        if name.casefold().startswith(vendor.casefold() + " ")
+                    ),
+                    name,
+                )
+            alias = alternatives.identity(name)
+            options = aliases.get(alias) or alternatives.owner_candidates(
+                name, engine.inventory.cards
+            )
             if len(options) > 1:
                 continue
             if options:
                 key = next(iter(options))
             else:
-                key = "discovered:" + alternatives.identity(lead["name"])
+                key = "discovered:" + alias
                 card = engine.inventory.cards.get(
                     key,
                     {
                         "company_id": key,
-                        "name": lead["name"],
+                        "name": name,
                         "domain": None,
                         "group_id": None,
                         "identity_status": "inferred",
@@ -194,27 +288,35 @@ def attach_comparisons(engine, target, pages, remote):
                 )
                 snippets = card.get("lead_sources", [])
                 source = {"url": lead["source_url"], "quote": lead["quote"]}
+                if page.get("topic"):
+                    source.update(scope=page["topic"], observed_on=page["collected_on"])
                 if source not in snippets:
                     snippets = [*snippets, source]
                     card = {
                         **card,
-                        "context": " ".join(item["quote"] for item in snippets),
+                        "context": " ".join(
+                            item.get("scope", item["quote"]) for item in snippets
+                        ),
                         "lead_sources": snippets,
                     }
-                engine.cache.put(
-                    "lead_card",
-                    key,
-                    {"rules_key": engine.rules_key, "card": card},
-                    engine.card_ttl,
-                )
-                engine.inventory.cards[key] = card
-                aliases.setdefault(alternatives.identity(lead["name"]), set()).add(key)
-            signal = key, page.get("workflow"), lead["source_url"]
+                    engine.cache.put(
+                        "lead_card",
+                        key,
+                        {"rules_key": engine.rules_key, "card": card},
+                        engine.card_ttl,
+                    )
+                    engine.inventory.cards[key] = card
+                    updated = True
+                aliases.setdefault(alias, set()).add(key)
+            route = "indexed_comparison" if page.get("indexed") else "comparison"
+            signal = key, page.get("workflow"), lead["source_url"], route
             evidence = {
                 "url": lead["source_url"],
                 "quote": lead["quote"],
-                "kind": "comparison",
+                "kind": route,
             }
+            if page.get("topic"):
+                evidence.update(scope=page["topic"], observed_on=page["collected_on"])
             sources = engine.comparison_evidence.setdefault(key, [])
             if evidence not in sources:
                 sources.append(evidence)
@@ -225,8 +327,8 @@ def attach_comparisons(engine, target, pages, remote):
                 {
                     "key": key,
                     "workflow": page.get("workflow"),
-                    "source": "comparison",
+                    "source": route,
                     "source_url": lead["source_url"],
                 }
             )
-    return remote
+    return updated
