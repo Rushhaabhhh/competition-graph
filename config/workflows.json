@@ -1,0 +1,148 @@
+{
+  "operational-document-database": {
+    "pattern": "managed (?:NoSQL |operational )?document database|document database (?:as a service|in the cloud)",
+    "name_pattern": "database|db|atlas|capella|firestore|cloudant",
+    "action": "operate",
+    "object": "document database",
+    "output": "managed application data store",
+    "entity_role": "database_vendor",
+    "delivery_mode": "managed"
+  },
+  "self-managed-document-databases": {
+    "pattern": "self.managed (?:NoSQL |operational )?document database|document database (?:on premises|on-premises)|you operate.{0,90}yourself.{0,90}(?:on premises|in any cloud)|tools for.{0,120}self-managed environments",
+    "name_pattern": "database|db|server|enterprise",
+    "action": "operate",
+    "object": "document database",
+    "output": "self-managed application data store",
+    "entity_role": "database_vendor",
+    "delivery_mode": "self_managed",
+    "support_pattern": "document model|document-based NoSQL|NoSQL database that stores JSON"
+  },
+  "spot-virtual-machine-compute": {
+    "pattern": "spot(?: market)? (?:virtual machines?|vms?|infrastructure)|(?:virtual machines?|vms?).{0,50}spot market",
+    "name_pattern": "spot|virtual machines?",
+    "action": "run",
+    "object": "interruptible virtual machine workloads",
+    "output": "preemptible compute capacity",
+    "entity_role": "infrastructure_provider",
+    "delivery_mode": "cloud_infrastructure",
+    "market_scope": "country"
+  },
+  "brand-template-design": {
+    "pattern": "(?:create|make|design|produce).{0,80}(?:branded assets|on-brand content|brand templates)",
+    "name_pattern": "templates?|design|express|buzz|studio|canva",
+    "action": "create",
+    "object": "branded digital content",
+    "output": "assets from reusable brand templates",
+    "entity_role": "product_vendor",
+    "delivery_mode": "software"
+  },
+  "sales-pipeline-crm": {
+    "pattern": "(?:manage|track|automate).{0,80}(?:sales pipelines?|sales opportunities|leads and deals)",
+    "name_pattern": "crm|sales|pipeline",
+    "action": "manage",
+    "object": "sales opportunities",
+    "output": "sales pipeline",
+    "entity_role": "product_vendor",
+    "delivery_mode": "software"
+  },
+  "us-personal-checking": {
+    "pattern": "(?:open|apply for|offers?|provides?).{0,80}(?:personal checking account|checking account)",
+    "name_pattern": "checking",
+    "action": "manage",
+    "object": "personal deposits",
+    "output": "personal checking account",
+    "entity_role": "bank",
+    "market_scope": "country"
+  },
+  "e-signature": {
+    "pattern": "(?:sign|send|request).{0,80}(?:electronic signatures?|e-signatures?|documents electronically)",
+    "name_pattern": "signature|sign",
+    "action": "sign",
+    "object": "electronic documents",
+    "output": "electronically signed document",
+    "entity_role": "product_vendor",
+    "delivery_mode": "software"
+  },
+  "endpoint-security": {
+    "pattern": "endpoint detection and response|detect.{0,70}respond.{0,70}endpoint",
+    "name_pattern": "endpoint|falcon|defender|xdr",
+    "action": "detect and respond",
+    "object": "endpoint threats",
+    "output": "investigated endpoint alerts",
+    "entity_role": "product_vendor",
+    "delivery_mode": "software"
+  },
+  "video-meetings": {
+    "pattern": "(?:host|join|schedule|run|hold).{0,55}(?:online|video|virtual) meetings",
+    "name_pattern": "meeting|meet|teams|webex|zoom|conference",
+    "lead_pattern": "video conferencing|video meetings",
+    "action": "host",
+    "object": "online video meeting",
+    "output": "live remote meeting",
+    "entity_role": "product_vendor",
+    "delivery_mode": "software"
+  },
+  "team-channel-messaging": {
+    "pattern": "(?:chat|communicat|messag|discuss).{0,85}(?:team|work|project) channels",
+    "name_pattern": "messag|chat|slack|teams|channel",
+    "lead_pattern": "team messaging|workplace chat",
+    "action": "send",
+    "object": "persistent team messages",
+    "output": "shared conversation channel",
+    "entity_role": "product_vendor",
+    "delivery_mode": "software"
+  },
+  "identity-access-management": {
+    "pattern": "(?:single sign.on|identity and access management).{0,85}(?:workforce|employees|enterprise|business)",
+    "name_pattern": "identity|entra|okta|pingone|access",
+    "lead_pattern": "identity and access management|workforce identity",
+    "action": "manage",
+    "object": "workforce identity",
+    "output": "authorized application access",
+    "entity_role": "product_vendor",
+    "delivery_mode": "software"
+  },
+  "erp-financial-close": {
+    "pattern": "(?:automate|manage|accelerate|streamline).{0,70}(?:financial close|close the books)",
+    "name_pattern": "finance|financial|erp",
+    "lead_pattern": "financial close|financial management software",
+    "action": "close",
+    "object": "enterprise accounting period",
+    "output": "closed company ledger",
+    "entity_role": "product_vendor",
+    "delivery_mode": "software"
+  },
+  "agile-issue-tracking": {
+    "pattern": "(?:track|manage|plan).{0,75}(?:software issues|bugs and user stories|agile sprints)",
+    "name_pattern": "issue|jira|boards|tracker|agile",
+    "lead_pattern": "agile issue tracking|software issue tracking",
+    "action": "track",
+    "object": "software development issues",
+    "output": "prioritized engineering backlog",
+    "entity_role": "product_vendor",
+    "delivery_mode": "software"
+  },
+  "bike-taxi-booking": {
+    "pattern": "(?:book|request).{0,50}(?:bike taxi|motorcycle taxi|two.wheeler taxi)",
+    "name_pattern": "bike|taxi|ride|moto",
+    "lead_pattern": "bike taxi|motorcycle taxi",
+    "action": "book",
+    "object": "passenger motorcycle ride",
+    "output": "local ride booking",
+    "entity_role": "marketplace",
+    "delivery_mode": "marketplace",
+    "market_scope": "city"
+  },
+  "cab-booking": {
+    "pattern": "(?:book|request).{0,60}(?:cab|(?:car|local) taxi)\\b",
+    "name_pattern": "cab|taxi|ride|uber",
+    "lead_pattern": "cab booking|book a cab",
+    "action": "book",
+    "object": "passenger car ride",
+    "output": "local ride booking",
+    "entity_role": "marketplace",
+    "delivery_mode": "marketplace",
+    "market_scope": "city"
+  }
+}

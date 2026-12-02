@@ -1,0 +1,14 @@
+{
+  "pool_size": 150,
+  "rrf_constant": 60,
+  "per_offering_floor": 5,
+  "min_plausible": 4,
+  "min_corroborated": 2,
+  "min_offering_alternatives": 2,
+  "max_web_queries": 3,
+  "max_llm_calls": 1,
+  "max_pages": 8,
+  "network_seconds": 25,
+  "fresh_card_days": 30,
+  "negative_hours": 24
+}

@@ -1,0 +1,14 @@
+target,candidate,workflow,expected
+MongoDB,Couchbase,self-managed-document-databases,direct
+MongoDB,IBM,operational-document-database,direct
+MongoDB,Oracle,operational-document-database,direct
+Microsoft,Amazon Web Services,cloud-iaas,direct
+Microsoft,Ping Identity,identity-access-management,direct
+Microsoft,Slack,team-channel-messaging,direct
+Microsoft,Cisco Webex,video-meetings,direct
+Microsoft,Atlassian,agile-issue-tracking,direct
+Microsoft,SAP,erp-financial-close,direct
+Adobe,Canva,brand-template-design,direct
+Adobe,Design Jobs Board,brand-template-design,excluded
+Microsoft,Rackspace Technology,cloud-iaas,excluded
+Salesforce,Slack,,excluded

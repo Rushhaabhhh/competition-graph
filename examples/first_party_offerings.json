@@ -1,0 +1,139 @@
+[
+  {
+    "name": "Percona",
+    "website": "https://www.percona.com/",
+    "offerings": [
+      {
+        "name": "self-managed-document-databases",
+        "workflow": "self-managed-document-databases",
+        "product_name": "Percona Server for MongoDB",
+        "product_owner": "Percona",
+        "offering_role": "primary",
+        "customer_type": "B2B",
+        "source_url": "https://www.percona.com/mongodb/software/",
+        "quote": "A source-available, drop-in MongoDB server that extends Community Edition with production-ready capabilities",
+        "observed_date": "2026-12-02",
+        "active_status": "active",
+        "workload_source_url": "https://www.percona.com/mongodb-enterprise-alternative/",
+        "entity_role": "database_vendor",
+        "delivery_mode": "self_managed",
+        "buyer_segments": [
+          "application-platform-teams"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "RavenDB",
+    "website": "https://ravendb.net/",
+    "offerings": [
+      {
+        "name": "self-managed-document-databases",
+        "workflow": "self-managed-document-databases",
+        "product_name": "RavenDB self-hosted",
+        "product_owner": "RavenDB",
+        "offering_role": "primary",
+        "customer_type": "B2B",
+        "source_url": "https://ravendb.net/faq",
+        "quote": "It is primarily a document database designed to handle data using flexible JSON documents.",
+        "observed_date": "2026-12-02",
+        "active_status": "active",
+        "workload_source_url": "https://ravendb.net/download",
+        "entity_role": "database_vendor",
+        "delivery_mode": "self_managed",
+        "buyer_segments": [
+          "application-platform-teams"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Progress",
+    "website": "https://www.progress.com/",
+    "offerings": [
+      {
+        "name": "self-managed-document-databases",
+        "workflow": "self-managed-document-databases",
+        "product_name": "MarkLogic Server self-managed",
+        "product_owner": "Progress",
+        "offering_role": "primary",
+        "customer_type": "B2B",
+        "source_url": "https://docs.progress.com/bundle/marklogic-server-understand-concepts-12/page/topics/overview.html",
+        "quote": "It uses XML and JSON documents as its data model, and stores the documents within a transactional repository.",
+        "observed_date": "2026-12-02",
+        "active_status": "active",
+        "workload_source_url": "https://www.progress.com/marklogic/pricing",
+        "entity_role": "database_vendor",
+        "delivery_mode": "self_managed",
+        "buyer_segments": [
+          "application-platform-teams"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Microsoft",
+    "website": "https://www.microsoft.com/",
+    "offerings": [
+      {
+        "name": "spot-virtual-machine-compute",
+        "workflow": "spot-virtual-machine-compute",
+        "product_name": "Azure Spot Virtual Machines",
+        "product_owner": "Microsoft",
+        "offering_role": "primary",
+        "customer_type": "B2B",
+        "source_url": "https://azure.microsoft.com/en-us/products/virtual-machines/spot/",
+        "quote": "Buy unused Azure compute capacity at deep discounts to run interruptible workloads.",
+        "observed_date": "2026-12-02",
+        "active_status": "active",
+        "market_source_url": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/use-spot",
+        "market_quote": "Azure Spot Virtual Machine can be deployed to any region, except Microsoft Azure operated by 21Vianet.",
+        "entity_role": "infrastructure_provider",
+        "delivery_mode": "cloud_infrastructure",
+        "markets": [
+          "US"
+        ],
+        "market_scope": "country",
+        "buyer_segments": [
+          "infrastructure-platform-teams"
+        ],
+        "workloads": [
+          "interruptible-vm-compute"
+        ]
+      }
+    ],
+    "directory_id": 1
+  },
+  {
+    "name": "Rackspace Technology",
+    "website": "https://www.rackspace.com/",
+    "offerings": [
+      {
+        "name": "spot-virtual-machine-compute",
+        "workflow": "spot-virtual-machine-compute",
+        "product_name": "Rackspace Spot Virtual Machines",
+        "product_owner": "Rackspace Technology",
+        "offering_role": "primary",
+        "customer_type": "B2B",
+        "source_url": "https://spot.rackspace.com/docs/en/virtual-machines",
+        "quote": "Deploy virtual machines at spot market prices, no complex setup required.",
+        "observed_date": "2026-12-02",
+        "active_status": "active",
+        "market_source_url": "https://spot.rackspace.com/docs/en/data-center-locations",
+        "market_quote": "United States - West (San Jose, CA)",
+        "entity_role": "infrastructure_provider",
+        "delivery_mode": "cloud_infrastructure",
+        "markets": [
+          "US"
+        ],
+        "market_scope": "country",
+        "buyer_segments": [
+          "infrastructure-platform-teams"
+        ],
+        "workloads": [
+          "interruptible-vm-compute"
+        ]
+      }
+    ]
+  }
+]
