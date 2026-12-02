@@ -1,0 +1,16 @@
+{
+  "shortlist": 50,
+  "limit": 25,
+  "provider_timeout": 12,
+  "comparison_timeout": 20,
+  "comparison_page_limit": 6,
+  "comparison_query_limit": 7,
+  "judge_batch": 5,
+  "judge_seconds": 18,
+  "judge_pair_budget": 150,
+  "result_seconds": 900,
+  "workers": 4,
+  "evidence_seconds": 18,
+  "pool_size": 150,
+  "error_result_seconds": 45
+}

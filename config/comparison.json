@@ -1,0 +1,41 @@
+{
+  "version": "documented-market-competition-v6",
+  "product_weights": {
+    "functionality": 0.35,
+    "workflow": 0.25,
+    "buyer": 0.15,
+    "substitution": 0.15,
+    "compatibility": 0.1
+  },
+  "minimum_assessed_weight": 0.35,
+  "portfolio_thresholds": {
+    "provisional": 0.3,
+    "tentative": 0.6,
+    "overall": 0.8
+  },
+  "confidence_weights": {
+    "reliability": 0.25,
+    "specificity": 0.25,
+    "corroboration": 0.15,
+    "recency": 0.15,
+    "coverage": 0.2
+  },
+  "reviewed_catalog_reliability": 0.75,
+  "captured_source_reliability": 0.85,
+  "corroboration_publishers": 2,
+  "recency_half_life_days": 365,
+  "direct_critical_min": 0.7,
+  "direct_functionality_min": 0.7,
+  "direct_substitution_min": 0.6,
+  "buyer_min": 0.5,
+  "workflow_min": 0.5,
+  "company_direct_overlap_min": 0.6,
+  "ecosystem_segments_min": 2,
+  "service_substitution": 0.8,
+  "compatible_api_substitution": 0.75,
+  "migration_substitution": 0.7,
+  "scoped_task_substitution": 0.7,
+  "scoped_task_evidence_weight": 0.5,
+  "scoped_task_minimum_overlap": 0.5,
+  "related_service_workflow": 0.4
+}

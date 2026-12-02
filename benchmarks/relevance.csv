@@ -1,0 +1,38 @@
+target,candidate,aliases,grade,source_url,review_basis
+Adobe,Canva,,2,https://www.canva.com/templates/,Design templates overlap with Express
+Adobe,Figma,,2,https://help.figma.com/hc/en-us/articles/31271566667543-Guide-to-Figma-Buzz,Branded assets overlap with Express
+Adobe,Apple,,2,https://www.apple.com/final-cut-pro/,Video editing overlaps with Premiere
+Adobe,DocuSign,Docusign,2,https://www.docusign.com/products/electronic-signature,Electronic signatures overlap with Acrobat Sign
+Adobe,Google,Google Cloud|Google Workspace,2,https://marketingplatform.google.com/about/analytics/,Customer analytics overlaps with Customer Journey Analytics
+Adobe,Salesforce,,2,https://help.salesforce.com/s/articleView?id=mktg.mc_jb_journey_builder.htm,Campaign automation overlaps with Marketo
+Adobe,Design Jobs Board,,0,https://www.designjobsboard.com/pricing/,Job vacancy publication differs from creative production
+MongoDB,Couchbase,,2,https://www.mongodb.com/resources/compare/couchbase-vs-mongodb,Explicit database comparison
+MongoDB,Amazon Web Services,Amazon DocumentDB|AWS,2,https://www.mongodb.com/resources/compare/documentdb-vs-mongodb,Managed document database comparison
+MongoDB,Microsoft,Azure Cosmos DB|Azure DocumentDB,2,https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/introduction,Managed document database
+MongoDB,Google Cloud,Google Firestore|Firestore,2,https://cloud.google.com/firestore/docs/overview,Managed document database
+MongoDB,Percona,,2,https://www.percona.com/mongodb/software/,Self managed compatible database
+MongoDB,RavenDB,,2,https://ravendb.net/faq,Document database
+MongoDB,Design Jobs Board,,0,https://www.designjobsboard.com/pricing/,Job listings differ from operational databases
+Salesforce,HubSpot,,2,https://blog.hubspot.com/sales/best-enterprise-crm-software,CRM platform comparison
+Salesforce,Microsoft,Microsoft Dynamics 365|Dynamics 365,2,https://blog.hubspot.com/sales/best-enterprise-crm-software,CRM platform comparison
+Salesforce,Oracle,,2,https://blog.hubspot.com/sales/best-enterprise-crm-software,CRM platform comparison
+Salesforce,Zoho,Zoho CRM,2,https://www.zoho.com/crm/compare/salesforce.html,Explicit CRM comparison
+Salesforce,SAP,,2,https://blog.hubspot.com/sales/best-enterprise-crm-software,CRM platform comparison
+Salesforce,Slack,,0,https://www.salesforce.com/news/stories/salesforce-completes-acquisition-of-slack/,Common owner exclusion
+Microsoft,Oracle,,2,https://www.oracle.com/cloud/,Cloud infrastructure overlaps with Azure
+Microsoft,Amazon Web Services,AWS,2,https://aws.amazon.com/ec2/,Cloud compute overlaps with Azure VMs
+Microsoft,Google Cloud,Google|Google Workspace,2,https://cloud.google.com/compute,Cloud compute overlaps with Azure VMs
+Microsoft,SAP,,2,https://blog.hubspot.com/sales/best-enterprise-crm-software,CRM provider comparison includes Dynamics and SAP
+Microsoft,Adobe,,2,https://www.adobe.com/express/,Express design capabilities overlap with Microsoft Designer
+Microsoft,Salesforce,,2,https://blog.hubspot.com/sales/best-enterprise-crm-software,CRM provider comparison includes Dynamics and Salesforce
+Microsoft,Design Jobs Board,,0,https://www.designjobsboard.com/pricing/,Job publication has no established product overlap
+Tata Consultancy Services,Accenture,,2,https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm,Global IT services provider comparison class
+Tata Consultancy Services,Infosys,,2,https://www.infosys.com/services/application-development-maintenance.html,Application development and maintenance services
+Tata Consultancy Services,Wipro,,2,https://www.wipro.com/applications/,Enterprise application services
+Tata Consultancy Services,Capgemini,,2,https://www.capgemini.com/solutions/ai-powered-adm-services/,Application development and maintenance services
+Tata Consultancy Services,Cognizant,,2,https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm,IT services peer group explicitly disclosed
+Tata Consultancy Services,HCLTech,HCL Tech|HCL Technologies,2,https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm,Global IT services provider comparison class
+Tata Consultancy Services,IBM,IBM Consulting,2,https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm,Global consulting and services provider
+Tata Consultancy Services,DXC Technology,,2,https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm,Global IT services provider comparison class
+Tata Consultancy Services,Blue Dart,,0,https://www.bluedart.com/about-us,Parcel logistics differs from application services
+Tata Consultancy Services,SPAL Automotive India,,0,https://www.spalautomotive.com/,Automotive components differ from application services

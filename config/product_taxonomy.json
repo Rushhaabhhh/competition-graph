@@ -1,0 +1,651 @@
+{
+  "version": "product-taxonomy-v2",
+  "categories": {
+    "product": {
+      "name": "Products and services",
+      "parent": null
+    },
+    "data": {
+      "name": "Data platforms",
+      "parent": "product"
+    },
+    "creative": {
+      "name": "Creative and document tools",
+      "parent": "product"
+    },
+    "business": {
+      "name": "Business applications",
+      "parent": "product"
+    },
+    "infrastructure": {
+      "name": "Infrastructure and security",
+      "parent": "product"
+    },
+    "services": {
+      "name": "Professional services",
+      "parent": "product"
+    },
+    "consumer": {
+      "name": "Consumer services",
+      "parent": "product"
+    },
+    "manufacturing": {
+      "name": "Manufacturing",
+      "parent": "product"
+    },
+    "data/document-database": {
+      "name": "Operational document databases",
+      "parent": "data",
+      "domain": "databases",
+      "customer_problem": "operate_application_document_data",
+      "core_facets": [
+        "data_model",
+        "query_features",
+        "transactions",
+        "indexing",
+        "distribution"
+      ]
+    },
+    "data/vector-search": {
+      "name": "Vector similarity search",
+      "parent": "data",
+      "domain": "generic",
+      "customer_problem": "retrieve_semantically_similar_records",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "data/warehouse": {
+      "name": "Analytical data warehouses",
+      "parent": "data",
+      "domain": "databases",
+      "customer_problem": "analyze_warehouse_data",
+      "core_facets": [
+        "data_model",
+        "query_features",
+        "indexing"
+      ]
+    },
+    "creative/template-design": {
+      "name": "Branded template design",
+      "parent": "creative",
+      "domain": "creative",
+      "customer_problem": "create_branded_assets",
+      "core_facets": [
+        "tools",
+        "formats",
+        "workflow"
+      ]
+    },
+    "creative/vector-illustration": {
+      "name": "Vector illustration",
+      "parent": "creative",
+      "domain": "creative",
+      "customer_problem": "create_vector_artwork",
+      "core_facets": [
+        "tools",
+        "formats",
+        "workflow"
+      ]
+    },
+    "creative/photo-editing": {
+      "name": "Photo editing",
+      "parent": "creative",
+      "domain": "creative",
+      "customer_problem": "edit_raster_images",
+      "core_facets": [
+        "tools",
+        "formats",
+        "workflow"
+      ]
+    },
+    "creative/video-editing": {
+      "name": "Video editing",
+      "parent": "creative",
+      "domain": "creative",
+      "customer_problem": "edit_video_productions",
+      "core_facets": [
+        "tools",
+        "formats",
+        "workflow"
+      ]
+    },
+    "creative/prototyping": {
+      "name": "Interface prototyping",
+      "parent": "creative",
+      "domain": "creative",
+      "customer_problem": "prototype_user_interfaces",
+      "core_facets": [
+        "tools",
+        "formats",
+        "workflow"
+      ]
+    },
+    "creative/pdf-editing": {
+      "name": "PDF editing",
+      "parent": "creative",
+      "domain": "creative",
+      "customer_problem": "edit_pdf_documents",
+      "core_facets": [
+        "tools",
+        "formats",
+        "workflow"
+      ]
+    },
+    "creative/electronic-signatures": {
+      "name": "Electronic signatures",
+      "parent": "creative",
+      "domain": "creative",
+      "customer_problem": "sign_agreements",
+      "core_facets": [
+        "tools",
+        "formats",
+        "workflow"
+      ]
+    },
+    "creative/3d-content": {
+      "name": "3D content creation",
+      "parent": "creative",
+      "domain": "creative",
+      "customer_problem": "create_3d_assets",
+      "core_facets": [
+        "tools",
+        "formats",
+        "workflow"
+      ]
+    },
+    "business/productivity": {
+      "name": "Business productivity suites",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "create_and_collaborate_on_office_documents",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/crm": {
+      "name": "Sales CRM",
+      "parent": "business",
+      "domain": "crm",
+      "customer_problem": "manage_sales_pipeline",
+      "core_facets": [
+        "customer_lifecycle",
+        "automation",
+        "analytics",
+        "integrations"
+      ]
+    },
+    "business/marketing-automation": {
+      "name": "Marketing automation",
+      "parent": "business",
+      "domain": "crm",
+      "customer_problem": "automate_marketing_campaigns",
+      "core_facets": [
+        "automation",
+        "customer_lifecycle"
+      ]
+    },
+    "business/journeys": {
+      "name": "Customer journey orchestration",
+      "parent": "business",
+      "domain": "crm",
+      "customer_problem": "orchestrate_customer_engagement",
+      "core_facets": [
+        "automation",
+        "customer_lifecycle"
+      ]
+    },
+    "business/behavioral-analytics": {
+      "name": "Behavioral analytics",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "analyze_customer_behavior",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/content-management": {
+      "name": "Web content management",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "manage_web_content",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/meetings": {
+      "name": "Video meetings",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "conduct_video_meetings",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/messaging": {
+      "name": "Team messaging",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "communicate_in_team_channels",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/financial-close": {
+      "name": "Financial close and ERP",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "close_financial_accounts",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/issue-tracking": {
+      "name": "Agile issue tracking",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "track_software_delivery_work",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/it-service-management": {
+      "name": "IT service management",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "restore_it_services_and_fulfill_requests",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/hcm": {
+      "name": "Human capital management",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "manage_employment_lifecycle",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "infrastructure/cloud-compute": {
+      "name": "Cloud virtual machine compute",
+      "parent": "infrastructure",
+      "domain": "cloud",
+      "customer_problem": "run_virtual_machine_workloads",
+      "core_facets": [
+        "compute",
+        "storage",
+        "networking",
+        "availability"
+      ]
+    },
+    "infrastructure/gpu-compute": {
+      "name": "Hosted GPU compute",
+      "parent": "infrastructure",
+      "domain": "cloud",
+      "customer_problem": "run_accelerated_compute_workloads",
+      "core_facets": [
+        "compute"
+      ]
+    },
+    "infrastructure/endpoint": {
+      "name": "Endpoint security",
+      "parent": "infrastructure",
+      "domain": "generic",
+      "customer_problem": "protect_endpoint_devices",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "infrastructure/identity": {
+      "name": "Identity and access management",
+      "parent": "infrastructure",
+      "domain": "generic",
+      "customer_problem": "manage_identity_and_access",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "infrastructure/operating-system": {
+      "name": "Desktop operating systems",
+      "parent": "infrastructure",
+      "domain": "generic",
+      "customer_problem": "operate_desktop_computers",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "infrastructure/broadband": {
+      "name": "Business broadband",
+      "parent": "infrastructure",
+      "domain": "generic",
+      "customer_problem": "connect_business_networks",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "services/application-lifecycle": {
+      "name": "Application lifecycle services",
+      "parent": "services",
+      "domain": "it_services",
+      "customer_problem": "deliver_business_application_services",
+      "core_facets": [
+        "lifecycle",
+        "service_scope"
+      ]
+    },
+    "services/consulting": {
+      "name": "Consulting services",
+      "parent": "services",
+      "domain": "it_services",
+      "customer_problem": "deliver_consulting_services",
+      "core_facets": [
+        "lifecycle",
+        "service_scope"
+      ]
+    },
+    "services/infrastructure": {
+      "name": "Infrastructure services",
+      "parent": "services",
+      "domain": "it_services",
+      "customer_problem": "deliver_infrastructure_services",
+      "core_facets": [
+        "lifecycle",
+        "service_scope"
+      ]
+    },
+    "services/cloud": {
+      "name": "Cloud services",
+      "parent": "services",
+      "domain": "it_services",
+      "customer_problem": "deliver_cloud_services",
+      "core_facets": [
+        "lifecycle",
+        "service_scope"
+      ]
+    },
+    "services/outsourcing": {
+      "name": "Outsourcing services",
+      "parent": "services",
+      "domain": "it_services",
+      "customer_problem": "deliver_outsourcing_services",
+      "core_facets": [
+        "lifecycle",
+        "service_scope"
+      ]
+    },
+    "services/data-ai": {
+      "name": "Data ai services",
+      "parent": "services",
+      "domain": "it_services",
+      "customer_problem": "deliver_data_ai_services",
+      "core_facets": [
+        "lifecycle",
+        "service_scope"
+      ]
+    },
+    "services/engineering": {
+      "name": "Engineering services",
+      "parent": "services",
+      "domain": "it_services",
+      "customer_problem": "deliver_engineering_services",
+      "core_facets": [
+        "lifecycle",
+        "service_scope"
+      ]
+    },
+    "services/security": {
+      "name": "Security services",
+      "parent": "services",
+      "domain": "it_services",
+      "customer_problem": "deliver_security_services",
+      "core_facets": [
+        "lifecycle",
+        "service_scope"
+      ]
+    },
+    "services/business-operations": {
+      "name": "Business operations services",
+      "parent": "services",
+      "domain": "it_services",
+      "customer_problem": "deliver_business_operations_services",
+      "core_facets": [
+        "lifecycle",
+        "service_scope"
+      ]
+    },
+    "services/platforms": {
+      "name": "Platforms services",
+      "parent": "services",
+      "domain": "it_services",
+      "customer_problem": "deliver_platforms_services",
+      "core_facets": [
+        "lifecycle",
+        "service_scope"
+      ]
+    },
+    "consumer/bank-accounts": {
+      "name": "Retail bank accounts",
+      "parent": "consumer",
+      "domain": "financial",
+      "customer_problem": "manage_personal_deposits",
+      "core_facets": [
+        "service_scope"
+      ]
+    },
+    "consumer/cab-booking": {
+      "name": "Cab booking",
+      "parent": "consumer",
+      "domain": "generic",
+      "customer_problem": "book_car_transport",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "consumer/bike-booking": {
+      "name": "Bike taxi booking",
+      "parent": "consumer",
+      "domain": "generic",
+      "customer_problem": "book_two_wheeler_transport",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "consumer/freight": {
+      "name": "Freight logistics",
+      "parent": "consumer",
+      "domain": "generic",
+      "customer_problem": "ship_goods",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "consumer/gaming": {
+      "name": "Console gaming",
+      "parent": "consumer",
+      "domain": "generic",
+      "customer_problem": "play_console_games",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "manufacturing/textile-processing": {
+      "name": "Textile processing",
+      "parent": "manufacturing",
+      "domain": "generic",
+      "customer_problem": "process_textile_material",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/payment-processing": {
+      "name": "Online merchant payment processing",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "accept_merchant_payments",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "services/operations-consulting": {
+      "name": "Operations performance consulting",
+      "parent": "services",
+      "domain": "generic",
+      "customer_problem": "improve_business_operations",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "infrastructure/ai-accelerators": {
+      "name": "Data center AI accelerators",
+      "parent": "infrastructure",
+      "domain": "generic",
+      "customer_problem": "accelerate_data_center_ai",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/subscription-billing": {
+      "name": "Subscription billing",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "bill_recurring_subscriptions",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/test-automation": {
+      "name": "Software test automation",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "automate_software_testing",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "infrastructure/zero-trust-access": {
+      "name": "Zero trust network access",
+      "parent": "infrastructure",
+      "domain": "generic",
+      "customer_problem": "control_private_application_access",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "infrastructure/content-delivery": {
+      "name": "Content delivery networks",
+      "parent": "infrastructure",
+      "domain": "generic",
+      "customer_problem": "deliver_content_at_network_edge",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "infrastructure/web-firewall": {
+      "name": "Web application firewalls",
+      "parent": "infrastructure",
+      "domain": "generic",
+      "customer_problem": "protect_web_applications",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/commerce-platform": {
+      "name": "Digital commerce platforms",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "operate_digital_storefront",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "consumer/laptops": {
+      "name": "Laptop computers",
+      "parent": "consumer",
+      "domain": "generic",
+      "customer_problem": "use_portable_general_purpose_computer",
+      "core_facets": [
+        "capabilities"
+      ]
+    },
+    "business/ai-assistant": {
+      "name": "General-purpose AI assistants",
+      "parent": "business",
+      "domain": "generic",
+      "customer_problem": "assist_with_knowledge_work",
+      "core_facets": [
+        "capabilities"
+      ]
+    }
+  },
+  "workflow_categories": {
+    "operational-document-database": "data/document-database",
+    "self-managed-document-databases": "data/document-database",
+    "vector-similarity-search": "data/vector-search",
+    "data-warehouse": "data/warehouse",
+    "brand-template-design": "creative/template-design",
+    "vector-illustration": "creative/vector-illustration",
+    "photo-editing": "creative/photo-editing",
+    "video-editing": "creative/video-editing",
+    "interface-prototyping": "creative/prototyping",
+    "pdf-editing": "creative/pdf-editing",
+    "electronic-signatures": "creative/electronic-signatures",
+    "e-signature": "creative/electronic-signatures",
+    "3d-content-modeling": "creative/3d-content",
+    "business-productivity-suite": "business/productivity",
+    "sales-pipeline-crm": "business/crm",
+    "marketing-automation": "business/marketing-automation",
+    "customer-journey-orchestration": "business/journeys",
+    "behavioral-analytics": "business/behavioral-analytics",
+    "web-content-management": "business/content-management",
+    "video-meetings": "business/meetings",
+    "team-channel-messaging": "business/messaging",
+    "erp-financial-close": "business/financial-close",
+    "agile-issue-tracking": "business/issue-tracking",
+    "it-service-management": "business/it-service-management",
+    "hcm": "business/hcm",
+    "cloud-iaas": "infrastructure/cloud-compute",
+    "spot-virtual-machine-compute": "infrastructure/cloud-compute",
+    "hosted-gpu-compute": "infrastructure/gpu-compute",
+    "endpoint-security": "infrastructure/endpoint",
+    "identity-access-management": "infrastructure/identity",
+    "desktop-operating-system": "infrastructure/operating-system",
+    "business-broadband": "infrastructure/broadband",
+    "1.0.0-pilot/it_services_delivery": "services/application-lifecycle",
+    "it-services/development": "services/application-lifecycle",
+    "it-services/management": "services/application-lifecycle",
+    "it-services/maintenance": "services/application-lifecycle",
+    "it-services/modernization": "services/application-lifecycle",
+    "it-services/integration": "services/application-lifecycle",
+    "it-services/operations": "services/application-lifecycle",
+    "it-services/consulting": "services/consulting",
+    "it-services/infrastructure": "services/infrastructure",
+    "it-services/cloud": "services/cloud",
+    "it-services/outsourcing": "services/outsourcing",
+    "it-services/data-ai": "services/data-ai",
+    "it-services/engineering": "services/engineering",
+    "it-services/security": "services/security",
+    "it-services/business-operations": "services/business-operations",
+    "it-services/platforms": "services/platforms",
+    "us-personal-checking": "consumer/bank-accounts",
+    "in-personal-savings": "consumer/bank-accounts",
+    "cab-booking": "consumer/cab-booking",
+    "bike-taxi-booking": "consumer/bike-booking",
+    "1.0.0-pilot/mobility_freight": "consumer/freight",
+    "console-gaming": "consumer/gaming",
+    "payments": "business/payment-processing",
+    "operations-performance-consulting": "services/operations-consulting",
+    "data-center-ai-accelerators": "infrastructure/ai-accelerators",
+    "subscription-billing": "business/subscription-billing",
+    "software-test-automation": "business/test-automation",
+    "zero-trust-network-access": "infrastructure/zero-trust-access",
+    "content-delivery-network": "infrastructure/content-delivery",
+    "web-application-firewall": "infrastructure/web-firewall",
+    "raster-photo-editing": "creative/photo-editing",
+    "digital-commerce-platform": "business/commerce-platform",
+    "portable-computers": "consumer/laptops",
+    "general-ai-assistant": "business/ai-assistant"
+  },
+  "cross_category_relationships": [],
+  "notes": "A common parent never grants comparison permission. Cross-category substitution needs an explicit permitted relationship plus product-scoped evidence on both sides."
+}

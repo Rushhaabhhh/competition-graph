@@ -1,0 +1,15 @@
+{
+  "third_party_claims": {
+    "buyer_segments": ["customer_disclosure", "analyst", "regulator"],
+    "countries": ["regulator", "company_filing"],
+    "cities": ["regulator", "company_filing"],
+    "market_position": ["analyst", "regulator", "company_filing"],
+    "customer_adoption": ["customer_disclosure", "analyst", "company_filing"]
+  },
+  "third_party_publishers": {
+    "analyst": ["gartner.com", "forrester.com", "idc.com"],
+    "regulator": ["fca.org.uk", "rbi.org.in", "sec.gov"],
+    "company_filing": ["sec.gov"],
+    "customer_disclosure": []
+  }
+}

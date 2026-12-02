@@ -1,0 +1,449 @@
+{
+  "service_stages": {
+    "consulting": {
+      "label": "IT strategy and consulting",
+      "pattern": "(?:IT|technology|digital|business) (?:strategy|consulting)|advisory and consulting"
+    },
+    "development": {
+      "label": "Custom application development",
+      "pattern": "(?:application|software|app) development|(?:build|develop|create).{0,35}(?:applications|software)"
+    },
+    "modernization": {
+      "label": "Application modernization",
+      "pattern": "application moderni[sz]ation|legacy moderni[sz]ation|application transformation"
+    },
+    "maintenance": {
+      "label": "Application maintenance",
+      "pattern": "application (?:development and )?maintenance|maintenance and support"
+    },
+    "management": {
+      "label": "Application management",
+      "pattern": "application (?:development and )?management|application managed services"
+    },
+    "infrastructure": {
+      "label": "Managed infrastructure",
+      "pattern": "(?:managed|IT) infrastructure|infrastructure management"
+    },
+    "cloud": {
+      "label": "Cloud transformation",
+      "pattern": "cloud (?:transformation|migration|consulting)|cloud services"
+    },
+    "integration": {
+      "label": "Systems integration",
+      "pattern": "(?:systems?|application) integration|integration of applications"
+    },
+    "outsourcing": {
+      "label": "IT outsourcing",
+      "pattern": "IT outsourcing|technology outsourcing"
+    },
+    "operations": {
+      "label": "Technology operations and support",
+      "pattern": "technology operations|IT operations|technical support|application support|monitoring"
+    },
+    "data-ai": {
+      "label": "Data and AI services",
+      "pattern": "AI, data|data and (?:AI|analytics)|artificial intelligence"
+    },
+    "engineering": {
+      "label": "Engineering services",
+      "pattern": "engineering services"
+    },
+    "security": {
+      "label": "Cybersecurity services",
+      "pattern": "cyber ?security"
+    },
+    "business-operations": {
+      "label": "Business operations",
+      "pattern": "business operations"
+    },
+    "platforms": {
+      "label": "Products and platforms",
+      "pattern": "products.{0,5}platforms"
+    }
+  },
+  "service_related": [
+    [
+      "development",
+      "maintenance"
+    ],
+    [
+      "development",
+      "management"
+    ],
+    [
+      "development",
+      "modernization"
+    ],
+    [
+      "management",
+      "maintenance"
+    ],
+    [
+      "management",
+      "operations"
+    ],
+    [
+      "infrastructure",
+      "operations"
+    ],
+    [
+      "cloud",
+      "infrastructure"
+    ],
+    [
+      "cloud",
+      "modernization"
+    ],
+    [
+      "development",
+      "integration"
+    ]
+  ],
+  "domains": {
+    "it_services": {
+      "label": "IT services",
+      "critical": {
+        "lifecycle": 0.4,
+        "service_scope": 0.3,
+        "delivery": 0.15,
+        "technology": 0.15
+      }
+    },
+    "databases": {
+      "label": "Database platforms",
+      "critical": {
+        "data_model": 0.2,
+        "query_features": 0.2,
+        "transactions": 0.15,
+        "indexing": 0.1,
+        "distribution": 0.15,
+        "deployment": 0.1,
+        "security": 0.1
+      }
+    },
+    "creative": {
+      "label": "Creative software",
+      "critical": {
+        "tools": 0.45,
+        "formats": 0.2,
+        "workflow": 0.2,
+        "deployment": 0.15
+      }
+    },
+    "cloud": {
+      "label": "Cloud infrastructure",
+      "critical": {
+        "compute": 0.25,
+        "storage": 0.2,
+        "networking": 0.2,
+        "availability": 0.15,
+        "deployment": 0.2
+      }
+    },
+    "crm": {
+      "label": "CRM and customer engagement",
+      "critical": {
+        "customer_lifecycle": 0.3,
+        "automation": 0.3,
+        "analytics": 0.2,
+        "integrations": 0.2
+      }
+    },
+    "hardware": {
+      "label": "Hardware",
+      "critical": {
+        "specifications": 0.4,
+        "compatibility": 0.3,
+        "performance": 0.3
+      }
+    },
+    "financial": {
+      "label": "Financial services",
+      "critical": {
+        "service_scope": 0.35,
+        "customer_segment": 0.25,
+        "regulatory_scope": 0.25,
+        "markets": 0.15
+      }
+    },
+    "generic": {
+      "label": "Product or service",
+      "critical": {
+        "capabilities": 0.5,
+        "use_cases": 0.3,
+        "delivery": 0.2
+      }
+    }
+  },
+  "domain_patterns": {
+    "databases": "database|data warehouse|document store|dbms",
+    "it_services": "application (?:development|management|maintenance|modernization)|(?:custom|enterprise|SAP) application|managed (?:IT|infrastructure)|IT services|IT consulting",
+    "creative": "photo editing|image editing|video editing|vector illustration|graphic design|prototyping|3d animation|audio production|PDF edit|edit PDFs|electronic signature|document sign",
+    "cloud": "cloud infrastructure|cloud iaas|virtual machines|cloud compute|spot compute",
+    "crm": "CRM|customer relationship|marketing automation|customer engagement",
+    "hardware": "semiconductor|microprocessor|chipset|hardware",
+    "financial": "banking|checking account|payment processing|insurance"
+  },
+  "category_labels": {
+    "database/managed": "Managed document databases",
+    "database/self-managed": "Self-managed document databases",
+    "operational-document-database": "Managed operational document databases",
+    "self-managed-document-databases": "Self-managed document databases",
+    "spot-virtual-machine-compute": "Interruptible cloud compute",
+    "brand-template-design": "Branded content design",
+    "sales-pipeline-crm": "Sales CRM",
+    "it-service-management": "IT service management",
+    "e-signature": "Electronic signatures",
+    "endpoint-security": "Endpoint security",
+    "video-meetings": "Video meetings",
+    "team-channel-messaging": "Team messaging",
+    "identity-access-management": "Identity and access management"
+  },
+  "substitution_tasks": {
+    "creative/pdf-editing": {
+      "edit_pdf_content": "\\bedit (?:a |the )?(?:existing )?(?:PDFs?|PDF content|text)|\\bedit (?:the )?(?:content|text).{0,40}\\bPDF|\\bPDF editor\\b.{0,65}\\bedit text|\\bedit text command\\b"
+    },
+    "creative/vector-illustration": {
+      "author_vector_artwork": "\\bvector (?:illustration|graphics|design|points|paths)\\b"
+    },
+    "creative/video-editing": {
+      "edit_and_finish_video": "\\bvideo editing\\b|\\bediting, color correction\\b|\\bvideo editors\\b|\\baudio post production\\b"
+    },
+    "creative/electronic-signatures": {
+      "sign_documents_electronically": "\\be-signature solution\\b|\\bsign,? and track documents\\b|\\bsend.{0,15}\\bsign documents\\b"
+    },
+    "business/meetings": {
+      "host_online_meetings": "\\b(?:online meetings|video meetings|video conferencing|web conferencing)\\b"
+    },
+    "creative/template-design": {
+      "design_from_templates": "\\b(?:brand|design|pre.?made|customizable) templates?\\b|\\bthousands of templates\\b|\\btemplate locking\\b"
+    },
+    "creative/photo-editing": {
+      "edit_raster_images": "\\bphoto edit(?:ing|or)\\b|\\bimage edit(?:ing|or)\\b|\\b(?:layering, masking|layer masks?|raster mask)\\b"
+    },
+    "creative/3d-content": {
+      "build_3d_models": "\\b3d model(?:ing|ling)\\b|\\bmodeling, texturing\\b"
+    },
+    "business/commerce-platform": {
+      "sell_via_storefront": "\\b(?:storefront|online store)\\b"
+    },
+    "consumer/laptops": {
+      "portable_computing": "\\blaptops?\\b|\\bnotebook computers?\\b"
+    },
+    "consumer/gaming": {
+      "console_gaming": "\\b(?:video game console|gaming console|console games|playstation 5)\\b"
+    }
+  },
+  "tool_patterns": {
+    "photo_editing": "photo edit(?:ing|or)|image edit(?:ing|or)|edit(?:ing)? (?:your )?(?:photos|images)|transform photos|digital imaging",
+    "vector_drawing": "vector (?:graphics|illustration|design|paths|editing|points|imagery)|graphic design",
+    "video_editing": "video editing|edit video|color correction|audio post production",
+    "prototyping": "prototyp(?:e|es|ing)",
+    "pdf_editing": "PDF (?:edit|documents)|edit PDFs|edit.{0,35}PDF|PDF Editor",
+    "electronic_signing": "electronic signatures?|e-signatures?|eSignature",
+    "template_design": "templates|on-brand (?:static )?assets",
+    "raster_layers": "\\blayers?\\b|\\blayering\\b",
+    "raster_masks": "\\bmasking\\b|\\blayer masks?\\b|\\braster mask\\b|\\bcompound layer masks\\b",
+    "geometry_modeling": "\\b3D model(?:ing|ling)\\b|\\bmodeling, texturing\\b",
+    "color_grading": "color (?:grading|correction)",
+    "pdf_ocr": "\\bOCR\\b|optical character recognition",
+    "pdf_redaction": "\\bredact(?:ion|ing)?\\b",
+    "pdf_forms": "\\b(?:create|fill|complete) (?:interactive |PDF )?forms\\b|\\bform fields\\b",
+    "audio_post": "\\baudio post production\\b"
+  },
+  "facet_subsumption": {
+    "transactions": {
+      "multi_document_acid": [
+        "single_collection_transactions"
+      ]
+    }
+  },
+  "capability_patterns": {
+    "template_design": "templates?",
+    "video_meetings": "video (?:meetings|conferencing)|online meetings|web conferencing",
+    "team_messaging": "group (?:chat|messaging)|messaging for teams|use channels|team chat",
+    "content_management": "create, manage, and deliver (?:digital )?content|content management",
+    "behavioral_analytics": "behavioral.{0,35}(?:data|analytics)|customer journey.{0,50}(?:ROI|analytics)|(?:analy[sz]e|track|analysis of|understand).{0,24}user(?:s[\u2019']|s)? behavior",
+    "marketing_automation": "marketing automation|automate.{0,25}marketing",
+    "customer_journeys": "customer journeys?|omnichannel campaigns",
+    "word_processing": "word process(?:ing|or)|\\bWord\\b|\\bDocs\\b|\\bZoho Writer\\b",
+    "spreadsheets": "spreadsheets?|\\bExcel\\b|\\bSheets\\b|\\bZoho Sheet\\b",
+    "presentations": "presentations?|\\bPowerPoint\\b|\\bSlides\\b|\\bZoho Show\\b",
+    "business_email": "(?:business|professional) email",
+    "file_storage": "cloud (?:file )?storage",
+    "lead_management": "lead (?:management|to order)|leads, contacts",
+    "opportunity_management": "opportunit(?:y|ies)",
+    "sales_forecasting": "forecast(?:ing| management)?",
+    "virtual_machines": "virtual machines|\\bVMs\\b",
+    "vector_similarity_search": "vector (?:similarity )?search|nearest.neighbou?r|embedding.{0,30}search",
+    "employee_records": "\\b(?:human capital management|HCM (?:software|platform|suite)|human resources? information system|HRIS|(?:manage|update) employees|core HR|HR management software)\\b|\\bemployee (?:records?|data|information|database)\\b|\\bHRIS\\b|standardize HR processes|HR management.{0,50}time and attendance|Employees can update their own information|update contract and role information",
+    "accept_online_payments": "\\b(?:payment gateway|accept online payments|online payment processing|merchant acquiring)\\b",
+    "operations_advisory": "(?:operations|supply chain).{0,35}(?:consulting|advisory|strategy)|(?:consulting|strategy).{0,30}operations",
+    "ai_acceleration": "AI accelerator|Tensor Core GPU|Instinct.{0,25}GPU",
+    "recurring_billing": "subscription billing|recurring billing|billing.{0,35}(?:SaaS|subscriptions)",
+    "browser_test_automation": "browser automation|automated browser test",
+    "private_network_access": "zero trust network access|secure access for employees|private access",
+    "edge_content_delivery": "content delivery network|\\bCDN\\b",
+    "web_traffic_filtering": "web application firewalls?|\\bWAF\\b",
+    "endpoint_protection": "endpoint (?:security|protection|detection and response)|\\bEDR\\b",
+    "it_incident_resolution": "\\bincident management\\b|\\b(?:manage|resolve|log).{0,45}\\bincidents?\\b|\\bincident & major incident\\b|\\b(?:request/incident|incident, problem, change) management\\b|\\bincident, problem, change\\b",
+    "it_service_requests": "\\bservice requests?\\b|\\brequest fulfillment\\b|\\brequest & service catalog\\b",
+    "digital_storefront": "storefront|online store",
+    "store_checkout": "\\bcheckout\\b",
+    "order_management": "order management|manage orders",
+    "inventory_management": "\\binventory\\b",
+    "portable_computing": "\\blaptops?\\b|\\bnotebook computers?\\b",
+    "console_gaming": "\\b(?:console|xbox series|playstation 5|ps5)\\b",
+    "writing_assistance": "\\b(?:writing|write|draft)\\b",
+    "information_assistance": "\\b(?:research|answers?|summari[sz]\\w*)\\b",
+    "financial_close": "\\b(?:financial|accounting|period|year-end) close\\b|\\bclose activities\\b|\\bclose checklists\\b",
+    "general_ledger": "\\bgeneral ledger\\b|\\bledger (?:year|periods)\\b",
+    "funnel_analytics": "\\bfunnel (?:analysis|analytics)\\b|\\b(?:conversion )?funnels\\b|\\bfallout visualization\\b"
+  },
+  "workflow_domains": {
+    "brand-template-design": "creative",
+    "vector-illustration": "creative",
+    "photo-editing": "creative",
+    "video-editing": "creative",
+    "interface-prototyping": "creative",
+    "pdf-editing": "creative",
+    "electronic-signatures": "creative",
+    "3d-content-modeling": "creative",
+    "sales-pipeline-crm": "crm",
+    "marketing-automation": "crm",
+    "customer-journey-orchestration": "crm",
+    "cloud-iaas": "cloud",
+    "spot-virtual-machine-compute": "cloud"
+  },
+  "category_capabilities": {
+    "business/productivity": [
+      "word_processing",
+      "spreadsheets",
+      "presentations",
+      "business_email",
+      "file_storage",
+      "video_meetings"
+    ],
+    "business/meetings": [
+      "video_meetings"
+    ],
+    "business/messaging": [
+      "team_messaging"
+    ],
+    "business/content-management": [
+      "content_management"
+    ],
+    "business/behavioral-analytics": [
+      "behavioral_analytics",
+      "customer_journeys",
+      "funnel_analytics"
+    ],
+    "business/marketing-automation": [
+      "marketing_automation",
+      "customer_journeys"
+    ],
+    "business/journeys": [
+      "customer_journeys",
+      "marketing_automation"
+    ],
+    "infrastructure/cloud-compute": [
+      "virtual_machines"
+    ],
+    "data/vector-search": [
+      "vector_similarity_search"
+    ],
+    "business/hcm": [
+      "employee_records"
+    ],
+    "business/payment-processing": [
+      "accept_online_payments"
+    ],
+    "services/operations-consulting": [
+      "operations_advisory"
+    ],
+    "infrastructure/ai-accelerators": [
+      "ai_acceleration"
+    ],
+    "business/subscription-billing": [
+      "recurring_billing"
+    ],
+    "business/test-automation": [
+      "browser_test_automation"
+    ],
+    "infrastructure/zero-trust-access": [
+      "private_network_access"
+    ],
+    "infrastructure/content-delivery": [
+      "edge_content_delivery"
+    ],
+    "infrastructure/web-firewall": [
+      "web_traffic_filtering"
+    ],
+    "infrastructure/endpoint": [
+      "endpoint_protection"
+    ],
+    "business/it-service-management": [
+      "it_incident_resolution",
+      "it_service_requests"
+    ],
+    "business/commerce-platform": [
+      "digital_storefront",
+      "store_checkout",
+      "order_management",
+      "inventory_management"
+    ],
+    "consumer/laptops": [
+      "portable_computing"
+    ],
+    "consumer/gaming": [
+      "console_gaming"
+    ],
+    "business/ai-assistant": [
+      "writing_assistance",
+      "information_assistance"
+    ],
+    "business/financial-close": [
+      "financial_close",
+      "general_ledger"
+    ]
+  },
+  "category_facets": {
+    "consumer/bank-accounts": {
+      "service_scope": {
+        "checking_account": "\\bchecking\\b|SafeBalance Banking|Clear Access Banking|Spending Account",
+        "savings_account": "\\bsavings? (?:bank )?(?:deposit )?account\\b|\\bsaving bank account\\b"
+      }
+    },
+    "infrastructure/cloud-compute": {
+      "compute": {
+        "virtual_machines": "virtual (?:machines?|servers?)|cloud (?:servers?|vps)|\\bVPS\\b|EC2 instances?"
+      }
+    },
+    "infrastructure/gpu-compute": {
+      "compute": {
+        "hosted_gpu_instances": "(?:gpu[s]?.{0,45}(?:cloud|host|server|instance|droplet|machine|ecs)|(?:cloud|host|server|instance|droplet|machine|ecs).{0,45}gpu[s]?)"
+      }
+    },
+    "data/warehouse": {
+      "query_features": {
+        "analytical_warehouse_queries": "\\bdata warehous(?:e|es|ing)\\b"
+      }
+    },
+    "business/crm": {
+      "customer_lifecycle": {
+        "leads": "\\blead (?:management|tracking)\\b|\\bleads\\b",
+        "opportunities": "\\bopportunit(?:y|ies)\\b|\\b(?:sales|deal) pipelines?\\b|(?:leads?|deals?|sales) (?:through |across )?(?:your |the )?pipeline|(?:grow|manage|visualize) (?:your |the )?(?:lead |deal |sales )?pipeline|your pipeline and lead statuses|(?:disparate|multiple) pipelines and sales teams"
+      }
+    },
+    "business/marketing-automation": {
+      "automation": {
+        "automated_campaigns": "\\bmarketing automation\\b|\\bautomated (?:marketing )?campaigns\\b"
+      }
+    },
+    "business/journeys": {
+      "automation": {
+        "journey_automation": "personalized customer engagement across all channels|orchestrate.{0,50}customer|automation engine.{0,100}powering journeys|omnichannel campaigns"
+      }
+    }
+  }
+}

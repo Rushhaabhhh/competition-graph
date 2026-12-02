@@ -1,0 +1,13 @@
+{
+  "banking": "\\bbank(?:s|ing)?\\b|commercial banking|investment banking",
+  "semiconductors": "semiconductors?|chipsets?|chip design|graphics processing|gpu computing",
+  "technology-services": "it services|it consulting|technology services|consultancy services|application development|engineering services",
+  "insurance": "insurance|insurtech|reinsurance",
+  "clinical-care": "hospitals?|clinical care|healthcare provider|health care provider",
+  "pharmacy-services": "pharmac(?:y|ies)|drugstores?",
+  "customer-software": "customer relationship management|customer engagement|customer experience software",
+  "payments-billing": "subscription billing|revenue management|payment processing|billing software",
+  "enterprise-applications": "enterprise resource planning|human capital management|workforce management",
+  "security-software": "cybersecurity|cyber security|endpoint security|network security",
+  "communications-networks": "telecommunications|telecom|networking equipment"
+}
