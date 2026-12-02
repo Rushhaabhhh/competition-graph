@@ -33,7 +33,7 @@ The offline rebuild processed all 100 priority inputs with the same selection an
 | Other inputs with any results from priority buckets | 20 | 21 |
 | Other inputs with 25 results from priority buckets | 13 | 13 |
 
-A shared task earns partial substitution credit. The direct-product classification now also requires enough overlap across observed core capabilities. The drop in direct markings records that stricter rule. It does not measure a change in independently reviewed precision. Forty-four priority inputs have no documented offerings. The structural audit checked 1,003 ranked rows and 1,211 product pairs for duplicate candidates, rank order, category-gate compliance and source product IDs. See the [cohort export](../data/dataset/coverage.json) and the [submitted-list benchmark](evaluation.md#submitted-competitor-lists).
+A shared task earns partial substitution credit. The direct-product classification now also requires enough overlap across observed core capabilities. The drop in direct markings records that stricter rule. It does not measure a change in independently reviewed precision. Forty-four priority inputs have no documented offerings. The structural audit checked 1,003 ranked rows and 1,211 product pairs for duplicate candidates, rank order, category-gate compliance and source product IDs. See the [cohort export](../data/dataset/coverage.json) and the [submitted-list benchmark](history/evaluation-runs.md#submitted-competitor-lists).
 
 ## Portfolio-weighted rebuild
 

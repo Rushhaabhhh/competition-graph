@@ -9,9 +9,9 @@ from datetime import UTC, datetime
 from spine import sieve
 from spine.search_cache import fingerprint
 
-from . import alternatives, buckets, comparison, ranking
-from .engine import RANKING, Engine
-from .store import CONFIG, ROOT, connect
+from .. import alternatives, buckets, comparison, ranking
+from ..engine import RANKING, Engine
+from ..store import CONFIG, ROOT, connect
 
 DATASET = ROOT / "data/dataset"
 CHECKPOINTS = ROOT / "data/interim/top100"

@@ -11,9 +11,10 @@ flowchart TD
     Research[Cited product facts, ownership and portfolio references] --> SQL
     SQL --> Target[Selected company and sourced offerings]
     Target --> Warm{Current prepared result?}
-    Warm -->|yes| UI[One ranked company shortlist]
+    Warm -->|yes| UI[Numbered company shortlist]
     Warm -->|no| Retrieval[Scoped candidate retrieval]
     Cache[SQLite pages, proposals and reusable buckets] --> Retrieval
+    Published[Indexed comparisons and company disclosures] --> Retrieval
     Retrieval --> Local[Local retrieval and cached leads]
     Retrieval --> External[Gemini proposals and Firecrawl searches]
     Local --> Pool[Canonical candidate pool]
@@ -21,7 +22,7 @@ flowchart TD
     Pool --> Evidence[Bounded first-party evidence completion]
     Evidence --> Sieve[Identity, family and hard product-category gate]
     Sieve --> Reject[Reject affirmative incompatibilities]
-    Sieve --> Review[Unknown leads outside ranked results]
+    Sieve --> Leads[Eligible unverified leads]
     Sieve --> Judge[Cached or bounded cited evidence judge]
     Judge --> Reject
     Judge --> Group[Corporate identity consolidation]
@@ -30,20 +31,36 @@ flowchart TD
     Products --> Segments[Best match per focal offering + internal segment aggregation]
     Segments --> Overall[Company relationship, strength, coverage and uncertainty]
     Overall --> Rank[Rank by evidence-supported score, up to 25]
-    Rank --> UI
+    Leads --> Fill[Fill open slots by lead overlap]
+    Rank --> Fill
+    Fill --> UI
     Rank -->|Up to 50 admitted candidates| Cache
     Rank --> Evaluation[Sourced development evaluation]
 ```
 
+## Component responsibilities
+
+| Component | Inputs | Outputs and responsibility |
+| --- | --- | --- |
+| [`store.py`](../direct_search/store.py), [`portfolio.py`](../direct_search/portfolio.py), [`research.py`](../direct_search/research.py) | Upstream snapshot, cited product and ownership catalogs | Materialized company cards with stable IDs, product observations and cited portfolio weights |
+| [`engine.py`](../direct_search/engine.py) | Selected company ID, provider mode and cache state | Runs the search stages and assembles the response with counts, evidence and diagnostics |
+| [`retrieval.py`](../direct_search/retrieval.py), [`alternatives.py`](../direct_search/alternatives.py) | Products, workflow labels, descriptions, stored searches and provider responses | Fused candidate pool and canonical or provisional company IDs |
+| [`verification.py`](../direct_search/verification.py), [`categories.py`](../direct_search/categories.py) | Company identities, exact product claims and cached or live review decisions | Admitted pairs, partial evidence, unknowns and rejections |
+| [`domains.py`](../direct_search/domains.py), [`comparison.py`](../direct_search/comparison.py) | Compatible product pairs, cited attributes and portfolio reference | Functional overlap, substitutability, evidence coverage and company relationship |
+| [`ranking.py`](../direct_search/ranking.py), [`leads.py`](../direct_search/leads.py) | Product comparisons and remaining candidates | Evidence-ranked results, qualified reserve and ordered unverified leads |
+| [`buckets.py`](../direct_search/buckets.py) | Evidence-ranked candidates and prepared results | Origin-linked bucket reuse and policy-scoped prepared results |
+| [`interfaces/`](../direct_search/interfaces/), [`web/`](../web/) | CLI arguments, HTTP requests and search reports | Local commands, JSON endpoints and the browser result page |
+| [`operations/`](../direct_search/operations/) | Serving database, snapshots, reference pairs and review worksheets | Priority prep, published coverage, benchmark reports and independent review |
+
 ## 1. Data and provenance
 
-`app/store.py` transactionally projects the sibling Data-Spine DuckDB snapshot into `data/dataset/companies.sqlite`. The selectable directory is restricted to the 500 + 1,000 inputs; the candidate universe is not restricted to these companies. Database builds fingerprint their source inputs and skip unchanged materialization.
+`direct_search/store.py` transactionally projects the sibling Data-Spine DuckDB snapshot into `data/dataset/companies.sqlite`. The selectable directory is restricted to the 500 + 1,000 inputs; the candidate universe is not restricted to these companies. Database builds fingerprint their source inputs and skip unchanged materialization.
 
 Three evidence inputs supplement the normalized inventory:
 
 - `catalog/offerings.tsv` and `catalog/imported-offerings.json` record named products, workflows, first-party URLs, excerpts and optional observed attributes. The imported catalog supplements the richer facts in `catalog/research.json`.
-- `catalog/brands.tsv`: cited parent/brand relationships for consolidation.
-- `catalog/research.json`: product variants, capability facets, per-attribute citations, limitations, corporate ownership and independently sourced focal portfolio references. `app/research.py` joins by explicit aliases **and** publisher domain. Third-party citations are eligible by claim and publisher under `config/source_policy.json`. Approved, dated excerpts must identify the exact product. Product identity, functionality and technical compatibility retain first-party proof requirements. Regulatory filings, opted-in customer publishers and listed analyst firms can support the specified buyer, geography, adoption or market-position fields.
+- `catalog/brands.tsv` supplies cited parent and brand relationships for consolidation.
+- `catalog/research.json` records product variants, capability facets, per-attribute citations, limitations, corporate ownership and independently sourced focal portfolio references. `direct_search/research.py` joins by explicit aliases **and** publisher domain. Third-party citations are eligible by claim and publisher under `config/source_policy.json`. Approved, dated excerpts must identify the exact product. Product identity, functionality and technical compatibility retain first-party proof requirements. Regulatory filings, opted-in customer publishers and listed analyst firms can support the specified buyer, geography, adoption or market-position fields.
 
 Every observed fact carries its source URL, excerpt and optional observation date. The assistant-inspected catalog is not an independent SME audit. Raw descriptions, generic B2B defaults and HQ country do not establish product capabilities, actual buyers or operating markets. Missing evidence remains missing.
 
@@ -51,19 +68,20 @@ For Google, the corporate result is Google, with Alphabet recorded as parent and
 
 ## 2. Retrieval and evidence completion
 
-`app/retrieval.py` builds scoped requests from the focal company's documented products, workflows, industry, buyers and markets. Existing captures and offering buckets supply reusable leads. Gemini proposes names/URLs; Firecrawl searches comparison pages. Neither provider's proposed name constitutes a verified relationship.
+1. **Build queries.** The engine uses documented products and workflows, with company text, buyer, and market context available to discovery. Company and product queries look for alternatives at the relevant scope.
+2. **Collect candidates.** The inventory contributes lexical results, normalized categories and workflow matches. Cached providers, offering buckets, linked company hints and indexed comparison pages contribute additional names. In online mode, Gemini can propose companies and URLs, and Firecrawl can search comparison pages. A bounded request plan uses SQLite before calling providers and temporarily backs off after selected HTTP failures.
+3. **Resolve and fuse.** Candidate names resolve to a known identity where the evidence permits it. Public comparisons can create stable provisional IDs. Data-Spine fuses candidate lists using reciprocal ranks and preserves each discovery route and its source. Candidates from internal and external inventories proceed to the same verifier.
+4. **Complete evidence where available.** Bounded first-party collection can fill an identity or product-evidence gap. A proposal remains a lead until it is supported. Provider failures are recorded in diagnostics and cached results can still contribute evidence.
 
-Local retrieval combines lexical relevance, workflow matches, comparison links and cached observations through the existing retrieval fusion. Source origin does not earn a ranking bonus. Names resolve to canonical identities or stable provisional lead IDs. Bounded first-party crawling attempts to obtain actual product evidence; provider errors and robots restrictions remain visible failures, not positive evidence.
-
-Provider and page responses retain their cache lifetimes. Negative pair decisions are reusable under the exact current evidence and policy. Reusing a bucket retrieves candidates; it never copies another target's competitive classification.
+A borrowed bucket entry carries candidate identity and provenance. The engine reassesses the selected company and candidate together before assigning a verdict.
 
 ## 3. Verification and feature extraction
 
-`app/verification.py` retains the existing identity/liveness/family sieve and cited Gemini review. Self/family matches, registered-inactive entities and affirmative pair incompatibilities are excluded. An accepted product cannot override a rejection on another product. Conversely, one rejected product does not erase a separately supported match. The judge requires supporting excerpts from both sides; timeouts do not manufacture approval.
+`direct_search/verification.py` retains the existing identity/liveness/family sieve and cited Gemini review. Self/family matches, registered-inactive entities and affirmative pair incompatibilities are excluded. An accepted product cannot override a rejection on another product. Conversely, one rejected product does not erase a separately supported match. The judge requires supporting excerpts from both sides; timeouts do not manufacture approval.
 
 The comparison layer first applies a **hard product-category gate**, then domain-specific checks. `config/product_taxonomy.json` declares registered leaf IDs, parent IDs, the fundamental customer problem, critical core facets and an explicit cross-category permission list. Workflow aliases map to those leaf IDs; domain labels alone do not permit comparison. A shared parent is not permission. Unknown categories, parent-only IDs and category/workflow/problem conflicts fail closed.
 
-`app/categories.py` supplies the same gate to pre-judge verification and final product scoring. It requires:
+`direct_search/categories.py` supplies the same category gate to pre-judge verification and final scoring. `direct_search/comparison.py` applies market and core-evidence checks as part of product compatibility. A compatible product pair satisfies the following checks.
 
 1. The same normalized product category, or an explicitly permitted, product-scoped cross-category relationship.
 2. The same fundamental customer problem implied by that validated category; contradictory explicit problem labels are blocked.
@@ -78,7 +96,7 @@ Each product has a stable `product_id` derived from publisher and normalized pro
 
 Feature extraction is scoped by category. For example, literal word-processing and office-storage features are only eligible in the productivity category; they cannot become vector-search capabilities. Both warehouse imports and runtime cached-card merges apply these rules.
 
-After this gate, the comparison layer applies domain-specific checks instead of treating shared categories as equivalent products. `config/domains.json` defines reusable feature adapters; `app/domains.py` applies them to **cited product text and explicit observations**. A workflow may select the adapter, but the workflow label cannot manufacture capability values.
+After this gate, the comparison layer applies domain-specific checks instead of treating shared categories as equivalent products. `config/domains.json` defines reusable feature adapters; `direct_search/domains.py` applies them to **cited product text and explicit observations**. A workflow may select the adapter, but the workflow label cannot manufacture capability values.
 
 | Domain | Critical comparison facets |
 | --- | --- |
@@ -99,7 +117,7 @@ Database comparison preserves product/API variants. Generic Cosmos DB is not the
 
 ## 4. Product comparison and relationship
 
-`app/comparison.py` selects active, source-backed offerings and removes duplicate observations. Only pairs passing category/problem/core compatibility use this fixed-weight rubric in `config/comparison.json`:
+`direct_search/comparison.py` selects active, source-backed offerings and removes duplicate observations. Only pairs passing category/problem/core compatibility use this fixed-weight rubric in `config/comparison.json`:
 
 | Dimension | Weight | Evidence |
 | --- | ---: | --- |
@@ -126,7 +144,7 @@ Critical capabilities evidenced = Σ(weight of facets measured on both products)
 
 A perfect match on just 45% of the critical rubric means 45/100 supported functional overlap, not 100/100 product equivalence. The internal conditional average remains a scoring detail, never the public “product match” headline. Product `score` is now the supported fixed-rubric contribution; `supported_score` is its compatibility alias. Neither is presented as a fully validated equivalence score. The UI explicitly labels category match as classification only.
 
-A sourced partial capability overlap is **adjacent**. Explicit shared buyers/budget with no close substitution may be **indirect**, which is not included in the ranked list. Missing product evidence is **unknown**, retained as a review lead. Affirmatively incompatible pairs are **not competitors** and are not disguised as unknown review leads. Rejected entries cannot return through lexical scoring.
+A sourced partial capability overlap is **adjacent**. Explicit shared buyers/budget with no close substitution may be **indirect**, which is not included in the ranked list. Missing product evidence leaves the relationship **unknown**. A non-rejected candidate with enough separate overlap can appear as an unverified lead. Affirmative incompatibilities exclude the corresponding product pair. Company-level rejections also exclude fallback admission.
 
 ## 5. Portfolio and company comparison
 
@@ -160,47 +178,25 @@ Every candidate in a search uses the same score denominator. A sufficiently rese
 
 A same-task relationship receives partial substitution credit and must match enough of the focal capabilities documented for that task to qualify as direct. Domain tools remain scoped to their product categories. For services with unknown buyers, substitution additionally requires independently admitted evidence or a shared specific service scope.
 
-The order is descending ranking score, observed strength and evidence coverage. Identical numerical measures share a display rank, with company ID giving a stable order. Product and company relationships are explanatory. Evidence confidence uses source support and remains separate from the measured scoring denominator.
+The order is descending ranking score, competitive strength and evidence coverage, with company ID breaking ties. The API retains tied `rank` values and sequential `position` values. The browser numbers each displayed entry by position. Product and company relationships are explanatory. Evidence confidence uses source support and remains separate from the measured scoring denominator.
+
+### Unverified leads
+
+If the ranked list has fewer than 25 entries, `direct_search/leads.py` can fill the open positions. It combines scoped comparison references, shared categories or workflows, profile-text overlap weighted by term rarity, and supplemental signals such as shared industry. For a text-only lead, overlap must meet a relevance threshold. When scoped public research exists, text-only leads must also align with a researched topic. The pipeline removes duplicate identities, inactive companies, known rejections and incompatible known categories. A fallback result carries an explanation and available sources. It has no product judgment or product-match score.
+
+The response counts evidence-ranked product matches, verified direct-product matches and appended fallback leads separately. A 25-result response can contain both product matches and leads. For example, the latest MongoDB report contained 12 product matches and 13 leads. See the [coverage history](coverage-update.md).
 
 ## 7. Storage, reuse and invalidation
 
-Use **`data/dataset/`**:
+The serving database holds company cards, source responses, product verdicts, prepared results and reusable candidates. See the [data reference](data.md) for the table keys and report paths.
 
-| Artifact | Contents |
-| --- | --- |
-| `companies.sqlite` | Serving company cards and persistent SQLite caches |
-| `inputs.json` | The 1,500 selectable input profiles and available cited facts |
-| `companies.json` | Selected top-100 reports and review leads |
-| `sources.json` | Public-directory name projections, URLs and provenance |
-| `coverage.json` | Current-policy result and qualification counts |
-| `similar-companies.json` | Bucket-retrieval measurements for other inputs |
-| `evaluation.json` | Five-company sourced development comparison |
+`evaluated_bucket` can store evidence-ranked candidates and the admitted reserve through position 50. Category entries require a product pair that passed the gate. Market entries require documented shared geography. Workflow, offering and industry entries provide broader retrieval routes. Bucket-only matches and fallback leads are excluded from bucket publication. Each new target receives its own verdict and score.
 
-The old `data/companies.sqlite` path is a compatibility symlink. Internal checkpoints and historical reports live in `data/interim/`; they are not a second authoritative dataset.
+Depending on the cache, version keys incorporate source files, configuration, evidence and date. The server loads implementation versions at startup, so restart after changes. The API `matches` field contains evidence only from product pairs admitted by the current comparator.
 
-SQLite `search_cache` stores `(kind, key, payload, expiry)` entries for provider/page/product comparisons and results. Product-comparison keys include exact profiles, admitted pair evidence, sources, date, code and domain/rubric configuration. `prepared_result` additionally records policy and target hash. `evaluated_bucket` stores origin-linked candidates and source evidence. Changing category taxonomy, category gates, capability rules or evidence invalidates verdicts, comparisons and prepared results without deleting the original provider captures. The original raw/cached evidence is re-normalized before reuse; legacy API `matches` cannot expose a pair excluded from the new product comparison.
+## 8. Response, preparation and evaluation
 
-Implementation versions are frozen when the Python process imports its modules. An old running server cannot stamp newly edited source hashes onto results computed by old code. Restart the server after code changes. Confirmed product workflows enter the confirmed bucket cache; adjacent relationships can still be reused as leads and must be requalified for every new target.
-
-## 8. UI, evaluation and limits
-
-```bash
-make build
-make test
-make benchmark                 # offline by default
-make precompute MODE=--offline
-make web MODE=--offline PORT=8000
-```
-
-The vanilla HTML/CSS/JavaScript app has one company field, one search button and one overall list. Product-level evidence is expandable under its company result. There are no offering filters or alternative ranking views. DOM text nodes prevent data-driven HTML insertion; source links accept HTTP(S), and secrets remain server-side.
-
-Top-100 preparation is serial, checkpointed and cache-first. Its two passes allow reuse of newly populated buckets. Selection is a directory-order/observed-headcount prominence heuristic, not competitive scoring. Offline rebuilding does not consume provider calls.
-
-Add `--fresh` to the benchmark or `?fresh=1` to the browser URL to bypass prepared results and pair scores. The source, discovery and reviewed evidence caches still supply inputs. The API includes scoring, taxonomy and implementation fingerprints with calculation and evidence timestamps.
-
-The five-target benchmark reports reference recall, pooled nDCG, judged precision, judged coverage and known-negative leakage. It is a **development fixture**, not held-out SME evaluation. The reviewed examples influenced both data and design. Separate classification regressions test service stages, API limits, ownership, missing evidence, rejection isolation, all unrelated taxonomy leaf pairs, product-scoped attributes and sparse-evidence score semantics.
-
-Remaining limits: many inputs lack capability, buyer, operating-market and complete portfolio evidence; crawling and provider quotas constrain collection; the feature dictionaries are incomplete; substitution proxies and scoring weights need reviewed judgments. This implementation fixes false equivalence and misleading coverage semantics. It does not establish perfect top-25 precision or independently expert-reviewed competitors for all 1,500 inputs.
-
-
-After ranking, `evaluated_bucket` stores the evidence-ranked matches and the admitted reserve through rank 50. Normalized category entries require a category-gate-passing product pair. A market entry further requires both product claims to document the shared country. Workflow, offering and industry entries provide broader leads. Multi-origin support breaks ties within a bucket type. Each new search merges these leads into the candidate pool before verification and reranking. The new target gets its own score and verdict. Both bucket-only results and unverified fallback leads are excluded from publication into the bucket index. Indexed public research retains its original market scope, source URL and date in a separate discovery cache path.
+- **Browser.** The local server returns the selected profile, ordered results, evidence and diagnostics. The page builds text nodes from the report and renders HTTP(S) citations as links. Users can expand product evidence without changing the order.
+- **Priority preparation.** The batch uses the same engine as the browser. Two serial passes save checkpoints and let earlier companies benefit from evidence shared by later ones. The selection uses directory prominence and observed headcount. See the [operations guide](operations.md#prepare-and-inspect-a-run).
+- **Evaluation.** Full-directory coverage counts how many inputs return results. The development fixture measures reference recall and ordering on selected companies. Independent review measures quality against separately collected judgments. See the [evaluation guide](evaluation.md).
+- **Limits.** Thin profiles, incomplete portfolio coverage and provider outages can leave short results. The quality of additional leads depends on the available sources. Product evidence and independent judgments remain separate.

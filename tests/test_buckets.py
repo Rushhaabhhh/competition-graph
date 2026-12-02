@@ -2,7 +2,7 @@ import sqlite3
 import unittest
 from types import SimpleNamespace
 
-from app import buckets
+from direct_search import buckets
 
 
 class BucketTests(unittest.TestCase):

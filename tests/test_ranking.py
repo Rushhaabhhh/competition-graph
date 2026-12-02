@@ -3,8 +3,8 @@
 import unittest
 from copy import deepcopy
 
-from app.engine import RANKING
-from app.ranking import TextIndex, jaccard, rank, rank_order
+from direct_search.engine import RANKING
+from direct_search.ranking import TextIndex, jaccard, rank, rank_order
 
 
 def card(name, workflows):

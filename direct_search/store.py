@@ -20,13 +20,25 @@ OFFERINGS = ROOT / "catalog/offerings.tsv"
 BRANDS = ROOT / "catalog/brands.tsv"
 
 
-def connect():
+def connect() -> sqlite3.Connection:
+    """Open the serving database with foreign key enforcement."""
     db = sqlite3.connect(DB, timeout=30)
     db.execute("PRAGMA foreign_keys=ON")
     return db
 
 
-def build():
+def companies(db: sqlite3.Connection) -> list[dict[str, str]]:
+    """Return selectable inputs in the order used by the web directory."""
+    return [
+        {"id": k, "name": n}
+        for k, n in db.execute(
+            "SELECT id,name FROM company WHERE source IN ('raw','directory') ORDER BY name COLLATE NOCASE,id"
+        )
+    ]
+
+
+def build() -> str:
+    """Materialize a changed upstream snapshot and return its identifier."""
     DB.parent.mkdir(parents=True, exist_ok=True)
     snapshot = (SPINE / "data/current").resolve()
     rules = json.loads((SPINE / "config/workflows.json").read_text())

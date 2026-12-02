@@ -4,19 +4,20 @@ import unittest
 from copy import deepcopy
 from unittest.mock import patch
 
-from app import portfolio, research
-from app.comparison import (
+from test_ranking import card, result
+
+from direct_search import portfolio, research
+from direct_search.comparison import (
     aggregate_offerings,
     compare,
     offerings,
     product_pair,
     score_bounds,
 )
-from app.engine import RANKING
-from app.ranking import COMPARISON, rank
-from app.research import check_observation
-from app.store import BRANDS, OFFERINGS
-from test_ranking import card, result
+from direct_search.engine import RANKING
+from direct_search.ranking import COMPARISON, rank
+from direct_search.research import check_observation
+from direct_search.store import BRANDS, OFFERINGS
 
 
 class CatalogRegressionTests(unittest.TestCase):
@@ -219,7 +220,7 @@ class ComparisonTests(unittest.TestCase):
         target = card("target", [])
         review = []
         with patch(
-            "app.ranking.TextIndex",
+            "direct_search.ranking.TextIndex",
             side_effect=AssertionError("No lexical fallback without products"),
         ):
             rows, _ = rank(
@@ -312,7 +313,7 @@ class ComparisonTests(unittest.TestCase):
         self.assertLess(pair["critical_capability_coverage"], 0.7)
 
     def test_explicit_lifecycle_scope_is_not_broadened_by_parent_catalog_quote(self):
-        from app.domains import describe
+        from direct_search.domains import describe
 
         claim = {
             **self.target["claims"][0],
@@ -353,7 +354,7 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(review, [])
 
     def test_legacy_taxonomy_ids_are_not_business_labels(self):
-        from app.domains import label
+        from direct_search.domains import label
 
         self.assertNotIn("pilot", label("1.0.0-pilot/it_services_delivery"))
 
@@ -375,7 +376,7 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(pair["relationship"], "not_competitor")
 
     def test_research_ownership_unifies_google_units_but_not_unrelated_names(self):
-        from app import research
+        from direct_search import research
 
         workspace = card("Google Workspace", [])
         workspace["domain"] = "workspace.google.com"
@@ -388,7 +389,7 @@ class ComparisonTests(unittest.TestCase):
         self.assertNotIn("canonical_company", unrelated)
 
     def test_ui_has_one_overall_list_without_comparison_filters(self):
-        from app.store import ROOT
+        from direct_search.store import ROOT
 
         html = (ROOT / "web/index.html").read_text()
         script = (ROOT / "web/app.js").read_text()

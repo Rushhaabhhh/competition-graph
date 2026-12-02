@@ -1,8 +1,9 @@
 import unittest
 from types import SimpleNamespace
 
-from app.alternatives import extract, fallback_rows, queries
 from spine import sieve
+
+from direct_search.alternatives import extract, fallback_rows, queries
 
 
 def card(company_id, name, claims=()):

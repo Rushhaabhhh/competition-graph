@@ -2,8 +2,8 @@
 
 import unittest
 
-from app.evaluation import assess, matched
-from app.review import measure
+from direct_search.operations.evaluation import assess, matched
+from direct_search.operations.review import measure
 
 
 class EvaluationTests(unittest.TestCase):

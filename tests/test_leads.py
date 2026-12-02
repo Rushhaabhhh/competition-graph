@@ -1,8 +1,9 @@
 import unittest
 from types import SimpleNamespace
 
-from app import leads
 from spine import sieve
+
+from direct_search import leads
 
 
 def card(key, context="", **extra):

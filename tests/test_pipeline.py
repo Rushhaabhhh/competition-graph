@@ -4,8 +4,8 @@ from collections import Counter
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 
-from app import verification
-from app.engine import Engine
+from direct_search import verification
+from direct_search.engine import Engine
 
 
 class JudgeTests(unittest.TestCase):
@@ -94,7 +94,7 @@ class JudgeTests(unittest.TestCase):
         self.assertEqual(self.engine.errors, {"judge: TimeoutError"})
         self.engine.cache.put.assert_not_called()
 
-    @patch.dict("app.engine.CONFIG", {"judge_batch": 2})
+    @patch.dict("direct_search.engine.CONFIG", {"judge_batch": 2})
     def test_rate_limit_preserves_earlier_rejection_and_confirmation(self):
         def reply(messages, timeout):
             batch = json.loads(messages[1]["content"])
@@ -183,7 +183,7 @@ class JudgeTests(unittest.TestCase):
         )
         self.assertFalse(excluded)
 
-    @patch.dict("app.engine.CONFIG", {"judge_pair_budget": 0})
+    @patch.dict("direct_search.engine.CONFIG", {"judge_pair_budget": 0})
     def test_pair_budget_uses_evidence_without_calling_gemini(self):
         results = self.engine.judge(
             [({"company_id": "vendor"}, {"matches": [self.match()]})], Counter()

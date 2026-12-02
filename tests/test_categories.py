@@ -4,8 +4,8 @@ import unittest
 from copy import deepcopy
 from unittest.mock import patch
 
-from app import categories, comparison, domains
-from app.ranking import COMPARISON
+from direct_search import categories, comparison, domains
+from direct_search.ranking import COMPARISON
 
 
 def claim(name, workflow, quote, **extra):
@@ -114,7 +114,7 @@ class CategoryTests(unittest.TestCase):
             "Word processing and cloud storage",
         )
         with patch(
-            "app.comparison.domains.compare",
+            "direct_search.comparison.domains.compare",
             side_effect=AssertionError("Category gate must run first"),
         ):
             pair = self.pair(database, suite)
@@ -411,7 +411,7 @@ class CategoryTests(unittest.TestCase):
         self.assertIsNone(pair["category_match"])
 
     def test_ui_labels_separate_category_overlap_and_substitution(self):
-        from app.store import ROOT
+        from direct_search.store import ROOT
 
         script = (ROOT / "web/app.js").read_text()
         for label in [
@@ -425,7 +425,7 @@ class CategoryTests(unittest.TestCase):
     def test_verifier_gate_runs_before_judge_or_catalog_acceptance(self):
         from types import SimpleNamespace
 
-        from app import verification
+        from direct_search import verification
 
         left = claim(
             "Database",
@@ -460,7 +460,7 @@ class CategoryTests(unittest.TestCase):
     def test_verifier_requires_exact_product_identity_even_on_shared_source_page(self):
         from types import SimpleNamespace
 
-        from app import verification
+        from direct_search import verification
 
         wrong = claim(
             "Different product",

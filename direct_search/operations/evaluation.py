@@ -4,8 +4,8 @@ import csv
 import json
 import math
 
-from .alternatives import identity
-from .store import ROOT
+from ..alternatives import identity
+from ..store import ROOT
 
 _OWNERSHIP = json.loads((ROOT / "catalog/research.json").read_text())["companies"]
 

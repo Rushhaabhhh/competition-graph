@@ -1,31 +1,38 @@
 SPINE ?= ../../Data-Spine
 PYTHON ?= $(SPINE)/.venv/bin/python
+RUFF ?= ruff
+NODE ?= node
 export PYTHONPATH := $(abspath $(SPINE))
 export SPINE_HOME := $(abspath $(SPINE))
 PORT ?= 8000
 MODE ?=
+CLI = $(PYTHON) -m direct_search
 
-.PHONY: build web test eval coverage benchmark precompute review-pool review-benchmark
+.PHONY: build web test check eval coverage benchmark precompute review-pool review-benchmark
 build:
-	$(PYTHON) -m app.main build
+	$(CLI) build
 web: build
-	$(PYTHON) -m app.main serve --port $(PORT) $(MODE)
+	$(CLI) serve --port $(PORT) $(MODE)
 test:
 	$(PYTHON) -m unittest discover -s tests -v
+check: test
+	$(RUFF) check app direct_search tests
+	$(RUFF) format --check app direct_search tests
+	$(NODE) --check web/app.js
 eval: build
-	$(PYTHON) -m app.main evaluate
+	$(CLI) evaluate
 
 coverage: build
-	$(PYTHON) -m app.main coverage
+	$(CLI) coverage
 
 benchmark: build
-	$(PYTHON) -m app.main benchmark --output data/dataset/evaluation.json $(MODE)
+	$(CLI) benchmark --output data/dataset/evaluation.json $(MODE)
 
 precompute: build
-	$(PYTHON) -m app.main precompute $(MODE)
+	$(CLI) precompute $(MODE)
 
 review-pool:
-	$(PYTHON) -m app.main review-pool $(MODE)
+	$(CLI) review-pool $(MODE)
 
 review-benchmark:
-	$(PYTHON) -m app.main review-benchmark $(MODE)
+	$(CLI) review-benchmark $(MODE)

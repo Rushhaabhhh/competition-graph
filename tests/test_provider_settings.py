@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from app.engine import provider_settings
+from direct_search.engine import provider_settings
 
 
 class ProviderSettingsTests(unittest.TestCase):

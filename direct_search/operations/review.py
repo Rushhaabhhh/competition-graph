@@ -7,8 +7,8 @@ from collections import defaultdict
 from itertools import zip_longest
 from statistics import mean
 
+from ..store import ROOT
 from .evaluation import reference
-from .store import ROOT
 
 COMPANY_ID = ("target_id", "candidate_id")
 PRODUCT_ID = (*COMPANY_ID, "target_product_id", "candidate_product_id", "workflow")
