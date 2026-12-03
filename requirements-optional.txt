@@ -1,0 +1,5 @@
+# Optional semantic layer: sentence embeddings + cross-encoder (ONNX). The core needs none of these.
+onnxruntime>=1.17
+tokenizers>=0.15
+numpy>=1.24
+# Optional Claude provider (Python 3.10+): anthropic

@@ -1,0 +1,171 @@
+{
+  "version": "compete-v1",
+  "result_limit": 25,
+  "fill_with_unverified": true,
+
+  "index": {
+    "max_df_ratio": 0.25,
+    "bigram_weight": 1.5,
+    "field_weights": {"offerings": 3.0, "specialties": 2.0, "about": 1.0, "slogan": 1.0, "description": 1.0, "industries": 0.75},
+    "vector_terms": 120,
+    "posting_terms": 40,
+    "kmeans_min_docs": 20,
+    "kmeans_sample": 50000,
+    "shared_domain_min": 5,
+    "kmeans_max_k": 400,
+    "kmeans_iterations": 12,
+    "kmeans_level2_min": 24,
+    "split_gain": 0.15,
+    "centroid_terms": 200,
+    "seed": 13
+  },
+
+  "discovery": {
+    "pool_target": 200,
+    "per_line_min": 12,
+    "line_strong_min": 3,
+    "line_merge_overlap": 0.5,
+    "line_merge_similarity": 0.95,
+    "strong_min": 40,
+    "rrf_k": 30,
+    "channel_weights": {
+      "lines": 1.3,
+      "dense": 1.1,
+      "vector": 1.0,
+      "terms": 0.9,
+      "industry": 0.35,
+      "similar": 0.8,
+      "learned": 0.9,
+      "nomination": 0.8,
+      "llm": 1.0,
+      "web": 1.0
+    },
+    "channel_limits": {"vector": 150, "terms": 120, "industry": 60, "learned": 80},
+    "llm_competitor_count": 40,
+    "web_queries": 12,
+    "web_workers": 3,
+    "llm_workers": 6,
+    "pages_to_read_llm": 12,
+    "pages_per_call": 4,
+    "web_results_per_query": 5,
+    "website_lookups": 6,
+    "website_lookup_min_sources": 2,
+    "web_pages_to_read": 6,
+    "always_use_llm": true,
+    "always_use_web": true,
+    "fuzzy_name_threshold": 0.88
+  },
+
+  "verify": {
+    "shortlist": 120,
+    "evidence_fetch_limit": 25,
+    "judge_limit": 25,
+    "workers": 6,
+    "judge_batch": 5,
+    "pair_match": 0.12,
+    "content_direct": 0.22,
+    "content_partial": 0.12,
+    "content_reject": 0.02,
+    "min_shared_words": 2,
+    "company_cosine_low": 0.03,
+    "role_confidence": 2.0
+  },
+
+  "roles": {
+    "compatible": {
+      "vendor": ["vendor", "marketplace", "services"],
+      "services": ["services", "vendor"],
+      "marketplace": ["marketplace", "vendor"],
+      "job_board": ["job_board", "staffing"],
+      "staffing": ["staffing", "job_board"],
+      "publisher": ["publisher", "review_directory"],
+      "review_directory": ["review_directory", "publisher"],
+      "education": ["education"],
+      "investor": ["investor"],
+      "association": ["association"],
+      "unknown": []
+    },
+    "partial": [["vendor", "services"], ["services", "vendor"], ["marketplace", "vendor"], ["vendor", "marketplace"]]
+  },
+
+  "score": {
+    "bias": -9.0,
+    "weights": {
+      "depth": 1.0,
+      "breadth": 3.0,
+      "share": 1.0,
+      "reverse": 0.3,
+      "prominence": 4.0,
+      "dense": 0.6,
+      "rerank": 0.2,
+      "exclusivity": 2.0,
+      "importance": 3.0,
+      "core_share": 3.0,
+      "nominations": 1.0,
+      "proposal": 0.6,
+      "judge": 1.5,
+      "industry": 0.3,
+      "geo": 0.3,
+      "role": 0.4,
+      "evidence": 0.3
+    }
+  },
+
+  "semantic": {
+    "enabled": true,
+    "per_line": 15,
+    "dense_cover": 0.45,
+    "dense_veto": 0.35,
+    "lexical_override": 0.35,
+    "dense_offset": 0.25,
+    "dense_scale": 0.6,
+    "rerank": true
+  },
+
+  "importance": {
+    "enabled": true,
+    "top": 40,
+    "seconds": 90
+  },
+
+  "rank": {
+    "diversity_decay": 0.8,
+    "per_line": 1,
+    "line_min_score": 5
+  },
+
+  "budgets": {
+    "llm_calls": 80,
+    "web_searches": 20,
+    "page_fetches": 40,
+    "seconds": 150
+  },
+
+  "ttl_days": {
+    "result": 7,
+    "llm": 90,
+    "search": 30,
+    "page": 30,
+    "verdict": 60
+  },
+
+  "providers": {
+    "llm_order": ["gemini", "anthropic", "gateway"],
+    "search_order": ["firecrawl", "brave"],
+    "anthropic_model": "claude-opus-5-5",
+    "gemini_model": "gemini-2.5-flash",
+    "gemini_fallback_models": ["gemini-flash-lite-latest", "gemini-2.5-flash"],
+    "llm_timeout": 25,
+    "llm_retries": 1,
+    "gemini_strong_model": "gemini-2.5-flash",
+    "strong_purposes": ["propose", "importance"],
+    "gateway_url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+    "timeout": 30,
+    "retries": 3,
+    "breaker_failures": 3,
+    "breaker_cooldown": 300,
+    "user_agent": "compete-research-bot/1.0 (+competitor discovery)",
+    "per_domain_delay": 1.0,
+    "max_page_bytes": 1500000
+  }
+}

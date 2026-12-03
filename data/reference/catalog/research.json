@@ -1,0 +1,2924 @@
+{
+  "schema_version": 1,
+  "method": "Source inspection by the assistant; not independent SME review",
+  "companies": [
+    {
+      "name": "Tata Consultancy Services",
+      "domain": "tcs.com",
+      "aliases": [],
+      "offerings": [
+        {
+          "product": "Custom Application Development Services",
+          "workflow": "1.0.0-pilot/it_services_delivery",
+          "source_url": "https://www.tcs.com/who-we-are/newsroom/analyst-reports/tcs-recognized-leader-custom-application-development-services-everest-group",
+          "quote": "custom application development across all technologies and platforms",
+          "comparison_domain": "it_services",
+          "observed_on": "2026-12-02",
+          "aliases": [
+            "Custom Application Development Services"
+          ],
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+              "quote": "largest businesses",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        },
+        {
+          "product": "Application management",
+          "workflow": "it-services/management",
+          "source_url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+          "quote": "application development and management",
+          "comparison_domain": "it_services",
+          "observed_on": "2026-12-02",
+          "aliases": [],
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+              "quote": "largest businesses",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "it-services/management"
+          ],
+          "facets": {
+            "lifecycle": [
+              "management"
+            ]
+          }
+        },
+        {
+          "product": "Cloud services",
+          "workflow": "it-services/cloud",
+          "source_url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+          "quote": "cloud services",
+          "comparison_domain": "it_services",
+          "observed_on": "2026-12-02",
+          "aliases": [],
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+              "quote": "largest businesses",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "it-services/cloud"
+          ]
+        },
+        {
+          "product": "Data and AI services",
+          "workflow": "it-services/data-ai",
+          "source_url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+          "quote": "AI, data",
+          "comparison_domain": "it_services",
+          "observed_on": "2026-12-02",
+          "aliases": [],
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+              "quote": "largest businesses",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "it-services/data-ai"
+          ]
+        },
+        {
+          "product": "Engineering services",
+          "workflow": "it-services/engineering",
+          "source_url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+          "quote": "engineering services",
+          "comparison_domain": "it_services",
+          "observed_on": "2026-12-02",
+          "aliases": [],
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+              "quote": "largest businesses",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "it-services/engineering"
+          ]
+        },
+        {
+          "product": "Cybersecurity services",
+          "workflow": "it-services/security",
+          "source_url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+          "quote": "cyber security",
+          "comparison_domain": "it_services",
+          "observed_on": "2026-12-02",
+          "aliases": [],
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+              "quote": "largest businesses",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "it-services/security"
+          ]
+        },
+        {
+          "product": "Business operations",
+          "workflow": "it-services/business-operations",
+          "source_url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+          "quote": "cognitive business operations",
+          "comparison_domain": "it_services",
+          "observed_on": "2026-12-02",
+          "aliases": [],
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+              "quote": "largest businesses",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "it-services/business-operations"
+          ]
+        },
+        {
+          "product": "TCS Cloud Migration Services",
+          "workflow": "it-services/cloud",
+          "source_url": "https://www.tcs.com/what-we-do/services/cloud/google/solution/cloud-migration-services-digital-transformation-modernization-journey",
+          "quote": "TCS’ end-to-end cloud migration services and solutions",
+          "observed_on": "2026-12-02",
+          "facets": {
+            "lifecycle": [
+              "cloud"
+            ],
+            "service_scope": [
+              "cloud_workload_migration"
+            ]
+          }
+        },
+        {
+          "product": "TCS Finance and Accounting Services",
+          "workflow": "it-services/business-operations",
+          "source_url": "https://www.tcs.com/what-we-do/products-platforms/tcs-bancs/solution/transform-finance-accounting-operations",
+          "quote": "a suite of end-to-end finance and accounting (F&A) services",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.lifecycle",
+              "value": [
+                "business-operations"
+              ],
+              "url": "https://www.tcs.com/what-we-do/products-platforms/tcs-bancs/solution/transform-finance-accounting-operations",
+              "quote": "a suite of end-to-end finance and accounting (F&A) services",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.service_scope",
+              "value": [
+                "finance_accounting_operations"
+              ],
+              "url": "https://www.tcs.com/what-we-do/products-platforms/tcs-bancs/solution/transform-finance-accounting-operations",
+              "quote": "a suite of end-to-end finance and accounting (F&A) services",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "it-services/business-operations"
+          ]
+        }
+      ],
+      "portfolio": {
+        "source_url": "https://www.tcs.com/investor-relations/management-commentary/tcs-strategy",
+        "quote": "application development and management",
+        "observed_on": "2026-12-02",
+        "scope": "Published service portfolio reference; no claim of exhaustive SKU coverage",
+        "segments": [
+          {
+            "id": "it-services/development",
+            "name": "Custom application development",
+            "weight": 1
+          },
+          {
+            "id": "it-services/management",
+            "name": "Application management",
+            "weight": 1
+          },
+          {
+            "id": "it-services/consulting",
+            "name": "IT strategy and consulting",
+            "weight": 1
+          },
+          {
+            "id": "it-services/cloud",
+            "name": "Cloud services",
+            "weight": 1
+          },
+          {
+            "id": "it-services/data-ai",
+            "name": "Data and AI services",
+            "weight": 1
+          },
+          {
+            "id": "it-services/engineering",
+            "name": "Engineering services",
+            "weight": 1
+          },
+          {
+            "id": "it-services/security",
+            "name": "Cybersecurity services",
+            "weight": 1
+          },
+          {
+            "id": "it-services/business-operations",
+            "name": "Business operations",
+            "weight": 1
+          },
+          {
+            "id": "it-services/platforms",
+            "name": "Products and platforms",
+            "weight": 1
+          }
+        ],
+        "weight_basis": "Equal weights across the published service reference; no revenue allocation inferred"
+      }
+    },
+    {
+      "name": "Persistent Systems",
+      "domain": "persistent.com",
+      "aliases": [],
+      "offerings": [
+        {
+          "product": "Application Development and Management Services",
+          "workflow": "it-services/development",
+          "source_url": "https://www.persistent.com/services/application-development-and-management/",
+          "quote": "Application Development and Management",
+          "comparison_domain": "it_services",
+          "observed_on": "2026-12-02",
+          "aliases": [
+            "Application Development and Management Services"
+          ],
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.persistent.com/services/application-development-and-management/",
+              "quote": "Organizations",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "it-services/development"
+          ],
+          "facets": {
+            "lifecycle": [
+              "development"
+            ],
+            "service_scope": [
+              "business_applications"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Capgemini",
+      "domain": "capgemini.com",
+      "aliases": [],
+      "offerings": [
+        {
+          "product": "Application Development and Maintenance Services",
+          "workflow": "it-services/development",
+          "source_url": "https://www.capgemini.com/solutions/ai-powered-adm-services/",
+          "quote": "Application Development and Maintenance",
+          "comparison_domain": "it_services",
+          "observed_on": "2026-12-02",
+          "aliases": [
+            "Application Development and Maintenance Services"
+          ],
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.capgemini.com/solutions/ai-powered-adm-services/",
+              "quote": "organizations",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "it-services/development"
+          ],
+          "facets": {
+            "lifecycle": [
+              "development"
+            ],
+            "service_scope": [
+              "business_applications"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cognizant",
+      "domain": "cognizant.com",
+      "aliases": [],
+      "offerings": [
+        {
+          "product": "AI-Led Software Engineering",
+          "workflow": "it-services/development",
+          "source_url": "https://www.cognizant.com/us/en/services/application-services",
+          "quote": "development for both new greenfield and evolving brownfield applications",
+          "comparison_domain": "it_services",
+          "observed_on": "2026-12-02",
+          "aliases": [
+            "AI-Led Software Engineering"
+          ],
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.cognizant.com/us/en/services/application-services",
+              "quote": "enterprises",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "it-services/development"
+          ],
+          "facets": {
+            "lifecycle": [
+              "development"
+            ],
+            "service_scope": [
+              "business_applications"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "HCLTech",
+      "domain": "hcltech.com",
+      "aliases": [],
+      "offerings": [
+        {
+          "product": "Application Development Services",
+          "workflow": "it-services/development",
+          "source_url": "https://www.hcltech.com/en-us/application-development-services",
+          "quote": "Application Development",
+          "comparison_domain": "it_services",
+          "observed_on": "2026-12-02",
+          "aliases": [
+            "Application Development Services"
+          ],
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.hcltech.com/en-us/application-development-services",
+              "quote": "enterprise",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "it-services/development"
+          ],
+          "facets": {
+            "lifecycle": [
+              "development"
+            ],
+            "service_scope": [
+              "business_applications"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "MongoDB",
+      "domain": "mongodb.com",
+      "aliases": [],
+      "offerings": [
+        {
+          "product": "MongoDB Atlas",
+          "workflow": "operational-document-database",
+          "source_url": "https://www.mongodb.com/docs/deployment/",
+          "quote": "Fully managed cloud database",
+          "comparison_domain": "databases",
+          "observed_on": "2026-12-02",
+          "aliases": [],
+          "observations": [
+            {
+              "field": "facets.data_model",
+              "value": [
+                "document"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "document database",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.query_features",
+              "value": [
+                "aggregation"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "Data aggregation",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.transactions",
+              "value": [
+                "multi_document_acid"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/core/transactions/",
+              "quote": "multi-document ACID transactions",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.indexing",
+              "value": [
+                "indexes"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/indexes/",
+              "quote": "Indexes",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.distribution",
+              "value": [
+                "replication",
+                "horizontal_scaling"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "Replication and automatic failover",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "buyer_segments",
+              "value": [
+                "application_developers"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "developers",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "application_data"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "modern applications",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "api_families",
+              "value": [
+                "mongodb-wire"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "MongoDB",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.deployment",
+              "value": [
+                "managed"
+              ],
+              "url": "https://www.mongodb.com/docs/deployment/",
+              "quote": "Fully managed cloud database",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "migration_formats",
+              "value": [
+                "mongodb-data"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "MongoDB",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "database/managed"
+          ],
+          "limitations": [
+            "Edition-specific operational and enterprise support requirements must be checked."
+          ]
+        },
+        {
+          "product": "MongoDB Enterprise Advanced",
+          "workflow": "self-managed-document-databases",
+          "source_url": "https://www.mongodb.com/docs/deployment/",
+          "quote": "self-managed",
+          "comparison_domain": "databases",
+          "observed_on": "2026-12-02",
+          "aliases": [
+            "Enterprise Advanced"
+          ],
+          "observations": [
+            {
+              "field": "facets.data_model",
+              "value": [
+                "document"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "document database",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.query_features",
+              "value": [
+                "aggregation"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "Data aggregation",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.transactions",
+              "value": [
+                "multi_document_acid"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/core/transactions/",
+              "quote": "multi-document ACID transactions",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.indexing",
+              "value": [
+                "indexes"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/indexes/",
+              "quote": "Indexes",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.distribution",
+              "value": [
+                "replication",
+                "horizontal_scaling"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "Replication and automatic failover",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "buyer_segments",
+              "value": [
+                "application_developers"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "developers",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "application_data"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "modern applications",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "api_families",
+              "value": [
+                "mongodb-wire"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "MongoDB",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.deployment",
+              "value": [
+                "self_managed"
+              ],
+              "url": "https://www.mongodb.com/docs/deployment/",
+              "quote": "self-managed",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "migration_formats",
+              "value": [
+                "mongodb-data"
+              ],
+              "url": "https://www.mongodb.com/docs/manual/",
+              "quote": "MongoDB",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "database/self-managed"
+          ],
+          "limitations": [
+            "Edition-specific operational and enterprise support requirements must be checked."
+          ]
+        }
+      ],
+      "portfolio": {
+        "source_url": "https://www.mongodb.com/docs/deployment/",
+        "quote": "MongoDB Atlas",
+        "observed_on": "2026-12-02",
+        "scope": "Published managed/self-managed platform reference",
+        "segments": [
+          {
+            "id": "database/managed",
+            "name": "Managed document database",
+            "weight": 1
+          },
+          {
+            "id": "database/self-managed",
+            "name": "Self-managed document database",
+            "weight": 1
+          }
+        ],
+        "weight_basis": "Equal weights across the two published deployment products"
+      }
+    },
+    {
+      "name": "Couchbase",
+      "domain": "couchbase.com",
+      "aliases": [],
+      "offerings": [
+        {
+          "product": "Couchbase Capella",
+          "workflow": "operational-document-database",
+          "source_url": "https://www.couchbase.com/products/capella/",
+          "quote": "fully managed cloud database",
+          "comparison_domain": "databases",
+          "observed_on": "2026-12-02",
+          "aliases": [],
+          "observations": [
+            {
+              "field": "facets.data_model",
+              "value": [
+                "document"
+              ],
+              "url": "https://www.couchbase.com/products/capella/",
+              "quote": "JSON",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.query_features",
+              "value": [
+                "aggregation"
+              ],
+              "url": "https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html",
+              "quote": "Aggregate Functions",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.transactions",
+              "value": [
+                "multi_document_acid"
+              ],
+              "url": "https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/transactions.html",
+              "quote": "ACID transactions",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.indexing",
+              "value": [
+                "indexes"
+              ],
+              "url": "https://docs.couchbase.com/cloud/get-started/intro.html",
+              "quote": "Primary and Secondary Indexes",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.distribution",
+              "value": [
+                "replication"
+              ],
+              "url": "https://docs.couchbase.com/cloud/get-started/intro.html",
+              "quote": "Cross Data Center Replication",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.deployment",
+              "value": [
+                "managed"
+              ],
+              "url": "https://www.couchbase.com/products/capella/",
+              "quote": "fully managed",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "api_families",
+              "value": [
+                "sqlpp"
+              ],
+              "url": "https://docs.couchbase.com/cloud/get-started/intro.html",
+              "quote": "SQL++",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "migration_formats",
+              "value": [
+                "mongodb-data"
+              ],
+              "url": "https://docs.couchbase.com/server/current/install/couchbase-migrations.html",
+              "quote": "Mongo DB",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "buyer_segments",
+              "value": [
+                "application_developers"
+              ],
+              "url": "https://docs.couchbase.com/cloud/get-started/intro.html",
+              "quote": "Develop With Capella",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "application_data"
+              ],
+              "url": "https://docs.couchbase.com/cloud/get-started/intro.html",
+              "quote": "Operational",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "limitations": [
+            "SQL++ differs from MongoDB Query Language; migration requires query/application changes."
+          ]
+        },
+        {
+          "product": "Couchbase Server",
+          "workflow": "self-managed-document-databases",
+          "source_url": "https://www.couchbase.com/products/capella/",
+          "quote": "Couchbase Server",
+          "comparison_domain": "databases",
+          "observed_on": "2026-12-02",
+          "aliases": [],
+          "observations": [
+            {
+              "field": "facets.data_model",
+              "value": [
+                "document"
+              ],
+              "url": "https://www.couchbase.com/products/capella/",
+              "quote": "JSON",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.query_features",
+              "value": [
+                "aggregation"
+              ],
+              "url": "https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html",
+              "quote": "Aggregate Functions",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.transactions",
+              "value": [
+                "multi_document_acid"
+              ],
+              "url": "https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/transactions.html",
+              "quote": "ACID transactions",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.indexing",
+              "value": [
+                "indexes"
+              ],
+              "url": "https://docs.couchbase.com/cloud/get-started/intro.html",
+              "quote": "Primary and Secondary Indexes",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.distribution",
+              "value": [
+                "replication"
+              ],
+              "url": "https://docs.couchbase.com/cloud/get-started/intro.html",
+              "quote": "Cross Data Center Replication",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.deployment",
+              "value": [
+                "self_managed"
+              ],
+              "url": "https://www.couchbase.com/products/capella/",
+              "quote": "on premises",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "api_families",
+              "value": [
+                "sqlpp"
+              ],
+              "url": "https://docs.couchbase.com/cloud/get-started/intro.html",
+              "quote": "SQL++",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "migration_formats",
+              "value": [
+                "mongodb-data"
+              ],
+              "url": "https://docs.couchbase.com/server/current/install/couchbase-migrations.html",
+              "quote": "Mongo DB",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "buyer_segments",
+              "value": [
+                "application_developers"
+              ],
+              "url": "https://docs.couchbase.com/cloud/get-started/intro.html",
+              "quote": "Develop With Capella",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "application_data"
+              ],
+              "url": "https://docs.couchbase.com/cloud/get-started/intro.html",
+              "quote": "Operational",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "limitations": [
+            "SQL++ differs from MongoDB Query Language; migration requires query/application changes."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Microsoft",
+      "domain": "microsoft.com",
+      "aliases": [],
+      "offerings": [
+        {
+          "product": "Azure Cosmos DB for MongoDB 4.2 (RU)",
+          "workflow": "operational-document-database",
+          "source_url": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/feature-support-42",
+          "quote": "Azure Cosmos DB for MongoDB 4.2",
+          "comparison_domain": "databases",
+          "observed_on": "2026-12-02",
+          "aliases": [
+            "Azure Cosmos DB"
+          ],
+          "observations": [
+            {
+              "field": "facets.data_model",
+              "value": [
+                "document"
+              ],
+              "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/feature-support-42",
+              "quote": "MongoDB",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.query_features",
+              "value": [
+                "aggregation"
+              ],
+              "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/feature-support-42",
+              "quote": "Query language support",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.transactions",
+              "value": [
+                "single_collection_transactions"
+              ],
+              "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/feature-support-42",
+              "quote": "single nonsharded collection",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.indexing",
+              "value": [
+                "indexes"
+              ],
+              "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/feature-support-42",
+              "quote": "createIndexes",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.distribution",
+              "value": [
+                "horizontal_scaling"
+              ],
+              "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/feature-support-42",
+              "quote": "automatic sharding",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.deployment",
+              "value": [
+                "managed"
+              ],
+              "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/feature-support-42",
+              "quote": "Azure Cosmos DB",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "api_families",
+              "value": [
+                "mongodb-wire"
+              ],
+              "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/feature-support-42",
+              "quote": "Protocol support",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "application_data"
+              ],
+              "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/feature-support-42",
+              "quote": "MongoDB application",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "business_unit": "Azure",
+          "limitations": [
+            "MongoDB API 4.2 subset; transactions are limited to one nonsharded collection."
+          ]
+        },
+        {
+          "product": "Dynamics 365 Sales",
+          "workflow": "sales-pipeline-crm",
+          "source_url": "https://learn.microsoft.com/dynamics365/sales/overview",
+          "quote": "Dynamics 365 Sales enables salespeople to build strong relationships with their customers, take actions based on insights, and close deals faster. Use Dynamics 365 Sales to keep track of your accounts and contacts, nurture your sales from lead to order, and create sales collateral.",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.customer_lifecycle",
+              "value": [
+                "leads",
+                "opportunities"
+              ],
+              "url": "https://learn.microsoft.com/dynamics365/sales/overview",
+              "quote": "Dynamics 365 Sales enables salespeople to build strong relationships with their customers, take actions based on insights, and close deals faster. Use Dynamics 365 Sales to keep track of your accounts and contacts, nurture your sales from lead to order, and create sales collateral.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "sales_pipeline_management"
+              ],
+              "url": "https://learn.microsoft.com/dynamics365/sales/overview",
+              "quote": "Dynamics 365 Sales enables salespeople to build strong relationships with their customers, take actions based on insights, and close deals faster. Use Dynamics 365 Sales to keep track of your accounts and contacts, nurture your sales from lead to order, and create sales collateral.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "buyer_segments",
+              "value": [
+                "sales_teams"
+              ],
+              "url": "https://learn.microsoft.com/dynamics365/sales/overview",
+              "quote": "Dynamics 365 Sales enables salespeople to build strong relationships with their customers, take actions based on insights, and close deals faster. Use Dynamics 365 Sales to keep track of your accounts and contacts, nurture your sales from lead to order, and create sales collateral.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.automation",
+              "value": [
+                "sales_automation"
+              ],
+              "url": "https://learn.microsoft.com/dynamics365/sales/overview",
+              "quote": "your sales organization can automate the sales process from lead to cash",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "comparison_domain": "crm",
+          "facets": {
+            "customer_lifecycle": [
+              "leads",
+              "opportunities"
+            ]
+          },
+          "buyer_segments": [
+            "sales_teams"
+          ],
+          "use_cases": [
+            "sales_pipeline_management"
+          ],
+          "business_unit": "Dynamics 365"
+        },
+        {
+          "product": "Microsoft 365 Business Standard",
+          "workflow": "business-productivity-suite",
+          "source_url": "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-standard",
+          "quote": "Get apps such as Word, Excel, and PowerPoint across devices, plus video editing, professional email, cloud file storage, online meetings, and AI-powered chat.",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "capabilities",
+              "value": [
+                "word_processing",
+                "spreadsheets",
+                "presentations",
+                "business_email",
+                "file_storage",
+                "video_meetings"
+              ],
+              "url": "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-standard",
+              "quote": "Get apps such as Word, Excel, and PowerPoint across devices, plus video editing, professional email, cloud file storage, online meetings, and AI-powered chat.",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "comparison_domain": "generic",
+          "capabilities": [
+            "word_processing",
+            "spreadsheets",
+            "presentations",
+            "business_email",
+            "file_storage",
+            "video_meetings"
+          ],
+          "limitations": [
+            "Features vary between plans with and without Teams."
+          ],
+          "business_unit": "Microsoft 365"
+        },
+        {
+          "product": "Surface Laptop",
+          "workflow": "portable-computers",
+          "source_url": "https://www.microsoft.com/en-us/surface",
+          "quote": "Microsoft Surface is a line of premium Windows laptops and 2-in-1 devices made by Microsoft",
+          "observed_on": "2026-12-02"
+        },
+        {
+          "product": "Microsoft Copilot",
+          "workflow": "general-ai-assistant",
+          "source_url": "https://www.microsoft.com/en-us/copilot",
+          "quote": "Help legal teams draft, review, and manage work with purpose-built skills and trusted context.",
+          "observed_on": "2026-12-02"
+        },
+        {
+          "product": "Xbox Series X",
+          "workflow": "console-gaming",
+          "source_url": "https://www.microsoft.com/investor/reports/ar26/",
+          "quote": "Xbox hardware and Xbox content and services",
+          "observed_on": "2026-12-02",
+          "aliases": [
+            "Xbox"
+          ],
+          "capabilities": [
+            "console_gaming"
+          ],
+          "observations": [
+            {
+              "field": "capabilities",
+              "value": [
+                "console_gaming"
+              ],
+              "url": "https://www.microsoft.com/investor/reports/ar26/",
+              "quote": "Xbox hardware and Xbox content and services",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        },
+        {
+          "product": "Azure Virtual Machines",
+          "workflow": "cloud-iaas",
+          "source_url": "https://learn.microsoft.com/azure/virtual-machines/windows/overview",
+          "quote": "Overview of virtual machines in Azure",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.compute",
+              "value": [
+                "virtual_machines"
+              ],
+              "url": "https://learn.microsoft.com/azure/virtual-machines/windows/overview",
+              "quote": "Overview of virtual machines in Azure",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.storage",
+              "value": [
+                "block_storage"
+              ],
+              "url": "https://learn.microsoft.com/azure/virtual-machines/windows/overview",
+              "quote": "For more information about managed disks, see the managed disks Overview.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.availability",
+              "value": [
+                "availability_zones"
+              ],
+              "url": "https://learn.microsoft.com/azure/virtual-machines/windows/overview",
+              "quote": "virtual machines in a scale set can also be deployed into multiple availability zones",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "run_virtual_machines"
+              ],
+              "url": "https://learn.microsoft.com/azure/virtual-machines/windows/overview",
+              "quote": "Overview of virtual machines in Azure",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        }
+      ],
+      "portfolio": {
+        "source_url": "https://www.microsoft.com/investor/reports/ar26/",
+        "quote": "Productivity and Business Processes, Intelligent Cloud, and More Personal Computing",
+        "observed_on": "2026-12-02",
+        "scope": "FY2026 reportable business segments",
+        "segments": [
+          {
+            "id": "productivity",
+            "name": "Productivity and Business Processes",
+            "weight": 139996
+          },
+          {
+            "id": "cloud",
+            "name": "Intelligent Cloud",
+            "weight": 137791
+          },
+          {
+            "id": "personal-computing",
+            "name": "More Personal Computing",
+            "weight": 54052
+          }
+        ],
+        "weight_basis": "FY2026 reported segment revenue, USD millions",
+        "workflow_segments": {
+          "cloud-iaas": [
+            "cloud"
+          ],
+          "data-warehouse": [
+            "cloud"
+          ],
+          "operational-document-database": [
+            "cloud"
+          ],
+          "spot-virtual-machine-compute": [
+            "cloud"
+          ],
+          "hosted-gpu-compute": [
+            "cloud"
+          ],
+          "agile-issue-tracking": [
+            "cloud"
+          ],
+          "identity-access-management": [
+            "cloud"
+          ],
+          "business-productivity-suite": [
+            "productivity"
+          ],
+          "video-meetings": [
+            "productivity"
+          ],
+          "team-channel-messaging": [
+            "productivity"
+          ],
+          "sales-pipeline-crm": [
+            "productivity"
+          ],
+          "erp-financial-close": [
+            "productivity"
+          ],
+          "brand-template-design": [
+            "productivity"
+          ],
+          "desktop-operating-system": [
+            "personal-computing"
+          ],
+          "console-gaming": [
+            "personal-computing"
+          ],
+          "endpoint-security": [
+            "productivity"
+          ],
+          "portable-computers": [
+            "personal-computing"
+          ],
+          "general-ai-assistant": [
+            "productivity"
+          ]
+        }
+      },
+      "unit_by_workflow": {
+        "identity-access-management": "Microsoft Security",
+        "endpoint-security": "Microsoft Security",
+        "video-meetings": "Microsoft Teams",
+        "team-channel-messaging": "Microsoft Teams",
+        "sales-pipeline-crm": "Dynamics 365",
+        "business-productivity-suite": "Microsoft 365",
+        "operational-document-database": "Azure",
+        "cloud-iaas": "Azure",
+        "vector-similarity-search": "Azure"
+      }
+    },
+    {
+      "name": "Google",
+      "domain": "google.com",
+      "aliases": [
+        "Google Cloud",
+        "Google Workspace",
+        "Google Meet"
+      ],
+      "offerings": [
+        {
+          "product": "Firestore Enterprise with MongoDB compatibility",
+          "workflow": "operational-document-database",
+          "source_url": "https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/overview",
+          "quote": "Firestore with MongoDB compatibility",
+          "comparison_domain": "databases",
+          "observed_on": "2026-12-02",
+          "aliases": [],
+          "observations": [
+            {
+              "field": "facets.data_model",
+              "value": [
+                "document"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/overview",
+              "quote": "document database",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.query_features",
+              "value": [
+                "aggregation"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/supported-features-80",
+              "quote": "query and projection operators",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.transactions",
+              "value": [
+                "multi_document_acid"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/overview",
+              "quote": "transaction support",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.distribution",
+              "value": [
+                "replication",
+                "horizontal_scaling"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/overview",
+              "quote": "automatic multi-region data replication",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.deployment",
+              "value": [
+                "managed"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/overview",
+              "quote": "serverless",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "api_families",
+              "value": [
+                "mongodb-wire"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/overview",
+              "quote": "MongoDB compatible API",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "buyer_segments",
+              "value": [
+                "application_developers"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/overview",
+              "quote": "application code",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "application_data"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/overview",
+              "quote": "existing MongoDB applications",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "business_unit": "Google Cloud Platform",
+          "limitations": [
+            "Retryable writes and BSON/type behaviors differ; consult the version-specific support matrix."
+          ]
+        },
+        {
+          "product": "Firestore Native API",
+          "workflow": "operational-document-database",
+          "source_url": "https://docs.cloud.google.com/firestore/native/docs/overview",
+          "quote": "fully-managed document database",
+          "comparison_domain": "databases",
+          "observed_on": "2026-12-02",
+          "aliases": [
+            "Firestore"
+          ],
+          "observations": [
+            {
+              "field": "facets.data_model",
+              "value": [
+                "document"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/native/docs/overview",
+              "quote": "document database",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.deployment",
+              "value": [
+                "managed"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/native/docs/overview",
+              "quote": "fully-managed",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "api_families",
+              "value": [
+                "firestore-native"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/native/docs/overview",
+              "quote": "Firestore client libraries",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "mobile_realtime_apps"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/native/docs/overview",
+              "quote": "mobile and web app",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "buyer_segments",
+              "value": [
+                "application_developers"
+              ],
+              "url": "https://docs.cloud.google.com/firestore/native/docs/overview",
+              "quote": "app development",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "business_unit": "Google Cloud Platform",
+          "limitations": [
+            "Native client/query APIs are not a drop-in MongoDB interface."
+          ]
+        },
+        {
+          "product": "Google Workspace",
+          "workflow": "business-productivity-suite",
+          "source_url": "https://workspace.google.com/business/",
+          "quote": "Gmail Custom business email; Drive Cloud storage; Meet Video conferencing; Chat Messaging for teams; Docs Word processing; Sheets Spreadsheets; Slides Presentation builder.",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "capabilities",
+              "value": [
+                "word_processing",
+                "spreadsheets",
+                "presentations",
+                "business_email",
+                "file_storage",
+                "video_meetings"
+              ],
+              "url": "https://workspace.google.com/business/",
+              "quote": "Gmail Custom business email; Drive Cloud storage; Meet Video conferencing; Chat Messaging for teams; Docs Word processing; Sheets Spreadsheets; Slides Presentation builder.",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "comparison_domain": "generic",
+          "business_unit": "Google Workspace",
+          "capabilities": [
+            "word_processing",
+            "spreadsheets",
+            "presentations",
+            "business_email",
+            "file_storage",
+            "video_meetings"
+          ]
+        },
+        {
+          "product": "Compute Engine",
+          "workflow": "cloud-iaas",
+          "source_url": "https://docs.cloud.google.com/compute/docs/disks/persistent-disks",
+          "quote": "block storage for a virtual machine (VM) instance",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.compute",
+              "value": [
+                "virtual_machines"
+              ],
+              "url": "https://docs.cloud.google.com/compute/docs/disks/persistent-disks",
+              "quote": "block storage for a virtual machine (VM) instance",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.storage",
+              "value": [
+                "block_storage"
+              ],
+              "url": "https://docs.cloud.google.com/compute/docs/disks/persistent-disks",
+              "quote": "use Persistent Disk volumes if Google Cloud Hyperdisk isn't available for your compute instance",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.availability",
+              "value": [
+                "availability_zones"
+              ],
+              "url": "https://docs.cloud.google.com/compute/docs/regions-zones/global-regional-zonal-resources",
+              "quote": "Regional disks provide durable storage and replication of data between two zones within the same region.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "run_virtual_machines"
+              ],
+              "url": "https://docs.cloud.google.com/compute/docs/disks/persistent-disks",
+              "quote": "block storage for a virtual machine (VM) instance",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        }
+      ],
+      "ownership": {
+        "parent": "Alphabet",
+        "authority_domain": "abc.xyz",
+        "source_url": "https://abc.xyz/assets/e1/57/8a65483e43feaa709f6cc5cc0737/annualreport2024-web.pdf",
+        "observed_on": "2026-12-02"
+      },
+      "unit_by_workflow": {
+        "business-productivity-suite": "Google Workspace",
+        "video-meetings": "Google Workspace",
+        "cloud-iaas": "Google Cloud Platform",
+        "data-warehouse": "Google Cloud Platform",
+        "operational-document-database": "Google Cloud Platform",
+        "behavioral-analytics": "Google Marketing Platform"
+      }
+    },
+    {
+      "name": "Amazon",
+      "domain": "amazon.com",
+      "aliases": [
+        "Amazon Web Services",
+        "AWS"
+      ],
+      "offerings": [
+        {
+          "product": "Amazon DocumentDB",
+          "workflow": "operational-document-database",
+          "source_url": "https://docs.aws.amazon.com/documentdb/latest/devguide/how-it-works.html",
+          "quote": "fully managed, MongoDB-compatible database service",
+          "comparison_domain": "databases",
+          "observed_on": "2026-12-02",
+          "aliases": [],
+          "observations": [
+            {
+              "field": "facets.data_model",
+              "value": [
+                "document"
+              ],
+              "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/how-it-works.html",
+              "quote": "MongoDB-compatible",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.transactions",
+              "value": [
+                "multi_document_acid"
+              ],
+              "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/functional-differences.html",
+              "quote": "ACID properties",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.distribution",
+              "value": [
+                "replication"
+              ],
+              "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/how-it-works.html",
+              "quote": "six copies",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.deployment",
+              "value": [
+                "managed"
+              ],
+              "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/how-it-works.html",
+              "quote": "fully managed",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "api_families",
+              "value": [
+                "mongodb-wire"
+              ],
+              "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/how-it-works.html",
+              "quote": "MongoDB-compatible",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "application_data"
+              ],
+              "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/functional-differences.html",
+              "quote": "building applications",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "buyer_segments",
+              "value": [
+                "application_developers"
+              ],
+              "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/functional-differences.html",
+              "quote": "building applications",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "business_unit": "Amazon Web Services",
+          "limitations": [
+            "MongoDB API emulation has documented functional differences; not full MongoDB equivalence."
+          ]
+        },
+        {
+          "product": "Amazon EC2",
+          "workflow": "cloud-iaas",
+          "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+          "quote": "An EC2 instance is a virtual server in the AWS Cloud.",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.compute",
+              "value": [
+                "virtual_machines"
+              ],
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+              "quote": "An EC2 instance is a virtual server in the AWS Cloud.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.storage",
+              "value": [
+                "block_storage"
+              ],
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+              "quote": "Persistent storage volumes for your data using Amazon Elastic Block Store",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.availability",
+              "value": [
+                "availability_zones"
+              ],
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+              "quote": "Regions and Availability Zones",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "run_virtual_machines"
+              ],
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+              "quote": "An EC2 instance is a virtual server in the AWS Cloud.",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        }
+      ],
+      "ownership": {
+        "parent": "Amazon.com, Inc.",
+        "authority_domain": "amazon.com",
+        "source_url": "https://aws.amazon.com/about-aws/",
+        "observed_on": "2026-12-02"
+      },
+      "unit_by_workflow": {
+        "cloud-iaas": "Amazon Web Services",
+        "data-warehouse": "Amazon Web Services",
+        "operational-document-database": "Amazon Web Services",
+        "spot-virtual-machine-compute": "Amazon Web Services",
+        "hosted-gpu-compute": "Amazon Web Services",
+        "agile-issue-tracking": "Amazon Web Services",
+        "identity-access-management": "Amazon Web Services"
+      }
+    },
+    {
+      "name": "Salesforce",
+      "domain": "salesforce.com",
+      "aliases": [],
+      "offerings": [
+        {
+          "product": "Sales Cloud",
+          "workflow": "sales-pipeline-crm",
+          "source_url": "https://www.salesforce.com/sales/cloud/",
+          "quote": "Leading sales teams grow with sales force automation software. Manage activity data associated to the relevant leads, contacts, accounts, and opportunities in one spot. Pipeline Management: Maintain and manage pipeline in a single, consolidated view.",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.customer_lifecycle",
+              "value": [
+                "leads",
+                "opportunities"
+              ],
+              "url": "https://www.salesforce.com/sales/cloud/",
+              "quote": "Leading sales teams grow with sales force automation software. Manage activity data associated to the relevant leads, contacts, accounts, and opportunities in one spot. Pipeline Management: Maintain and manage pipeline in a single, consolidated view.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.automation",
+              "value": [
+                "sales_automation"
+              ],
+              "url": "https://www.salesforce.com/sales/cloud/",
+              "quote": "Leading sales teams grow with sales force automation software. Manage activity data associated to the relevant leads, contacts, accounts, and opportunities in one spot. Pipeline Management: Maintain and manage pipeline in a single, consolidated view.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "sales_pipeline_management"
+              ],
+              "url": "https://www.salesforce.com/sales/cloud/",
+              "quote": "Leading sales teams grow with sales force automation software. Manage activity data associated to the relevant leads, contacts, accounts, and opportunities in one spot. Pipeline Management: Maintain and manage pipeline in a single, consolidated view.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "buyer_segments",
+              "value": [
+                "sales_teams"
+              ],
+              "url": "https://www.salesforce.com/sales/cloud/",
+              "quote": "Leading sales teams grow with sales force automation software. Manage activity data associated to the relevant leads, contacts, accounts, and opportunities in one spot. Pipeline Management: Maintain and manage pipeline in a single, consolidated view.",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "comparison_domain": "crm",
+          "facets": {
+            "customer_lifecycle": [
+              "leads",
+              "opportunities"
+            ],
+            "automation": [
+              "sales_automation"
+            ]
+          },
+          "buyer_segments": [
+            "sales_teams"
+          ],
+          "use_cases": [
+            "sales_pipeline_management"
+          ]
+        },
+        {
+          "product": "Commerce Cloud",
+          "workflow": "digital-commerce-platform",
+          "source_url": "https://www.salesforce.com/commerce/cloud/",
+          "quote": "from customer-facing digital storefronts to back-end architecture and order management.",
+          "observed_on": "2026-12-02"
+        },
+        {
+          "product": "Marketing Cloud Engagement",
+          "workflow": "customer-journey-orchestration",
+          "source_url": "https://www.salesforce.com/ca/marketing/engagement/",
+          "quote": "Flow is the next-generation automation engine built on the core Salesforce Platform, powering journeys in Marketing Cloud Next.",
+          "observed_on": "2026-12-02",
+          "observations": []
+        }
+      ]
+    },
+    {
+      "name": "Canva",
+      "domain": "canva.com",
+      "aliases": [],
+      "offerings": [
+        {
+          "product": "Canva",
+          "workflow": "brand-template-design",
+          "source_url": "https://www.canva.com/",
+          "quote": "Brand templates",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.tools",
+              "value": [
+                "template_design"
+              ],
+              "url": "https://www.canva.com/",
+              "quote": "Brand templates",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wipro",
+      "domain": "wipro.com",
+      "offerings": [
+        {
+          "product": "XTOM application management",
+          "workflow": "it-services/management",
+          "source_url": "https://www.wipro.com/applications/services/next-gen-ams-powered-by-sprint/business-aligned-model/",
+          "quote": "integrated approach to deliver Application Management Services (AMS), Application Development, Quality Engineering and Cloud Operations.",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.wipro.com/applications/services/next-gen-ams-powered-by-sprint/business-aligned-model/",
+              "quote": "Wipro’s XTOM model equips enterprises to significantly boost agility and speed to value",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.lifecycle",
+              "value": [
+                "management"
+              ],
+              "url": "https://www.wipro.com/applications/services/next-gen-ams-powered-by-sprint/business-aligned-model/",
+              "quote": "Application Management Services (AMS)",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Infosys",
+      "domain": "infosys.com",
+      "offerings": [
+        {
+          "product": "Application Development & Maintenance (ADM) Services",
+          "workflow": "it-services/development",
+          "source_url": "https://www.infosys.com/services/application-development-maintenance.html",
+          "quote": "end-to-end application development, maintenance, and management services",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "buyer_segments",
+              "value": [
+                "enterprise"
+              ],
+              "url": "https://www.infosys.com/services/application-development-maintenance.html",
+              "quote": "Empowering enterprises through innovative use of technology",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.lifecycle",
+              "value": [
+                "development",
+                "maintenance",
+                "management"
+              ],
+              "url": "https://www.infosys.com/services/application-development-maintenance.html",
+              "quote": "application development, maintenance, and management services",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        },
+        {
+          "product": "Infosys Cloud Migration Services",
+          "workflow": "it-services/cloud",
+          "source_url": "https://www.infosys.com/services/application-modernization/offerings/cloud-migration/cloud-migration-overview.html",
+          "quote": "migrating and modernizing legacy applications to the cloud",
+          "observed_on": "2026-12-02",
+          "facets": {
+            "lifecycle": [
+              "cloud"
+            ],
+            "service_scope": [
+              "cloud_workload_migration"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Percona",
+      "domain": "percona.com",
+      "offerings": [
+        {
+          "product": "Percona Server for MongoDB",
+          "workflow": "self-managed-document-databases",
+          "source_url": "https://www.percona.com/mongodb/software/",
+          "quote": "A source-available, drop-in MongoDB server",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.data_model",
+              "value": [
+                "document"
+              ],
+              "url": "https://www.percona.com/mongodb/software/",
+              "quote": "fully compatible source-available replacement for MongoDB® Community",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "api_families",
+              "value": [
+                "mongodb-wire"
+              ],
+              "url": "https://www.percona.com/resource/percona-for-mongodb/",
+              "quote": "replaces Atlas or Enterprise with no application changes required",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "application_data"
+              ],
+              "url": "https://www.percona.com/resource/percona-for-mongodb/",
+              "quote": "replaces Atlas or Enterprise with no application changes required",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.deployment",
+              "value": [
+                "self_managed"
+              ],
+              "url": "https://www.percona.com/mongodb/software/",
+              "quote": "fully compatible with your current infrastructure",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "limitations": [
+            "Compare support, version and deployment choices before migration."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RavenDB",
+      "domain": "ravendb.net",
+      "offerings": [
+        {
+          "product": "RavenDB",
+          "workflow": "self-managed-document-databases",
+          "source_url": "https://ravendb.net/faq",
+          "quote": "document database designed to handle data using flexible JSON documents",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.data_model",
+              "value": [
+                "document"
+              ],
+              "url": "https://ravendb.net/faq",
+              "quote": "flexible JSON documents",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.indexing",
+              "value": [
+                "indexes"
+              ],
+              "url": "https://ravendb.net/faq",
+              "quote": "all queries are executed exclusively against indexes",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.deployment",
+              "value": [
+                "self_managed"
+              ],
+              "url": "https://ravendb.net/faq",
+              "quote": "For self-hosted instances",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.transactions",
+              "value": [
+                "multi_document_acid"
+              ],
+              "url": "https://docs.ravendb.net/7.2/client-api/faq/transaction-support",
+              "quote": "In RavenDB all actions performed on documents are fully ACID",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "limitations": [
+            "RavenDB has its own drivers and query model. MongoDB wire compatibility has not been established."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Adobe",
+      "domain": "adobe.com",
+      "offerings": [
+        {
+          "product": "Adobe Photoshop",
+          "workflow": "raster-photo-editing",
+          "source_url": "https://www.adobe.com/content/dam/cc/in/about-adobe/newsroom/pdfs/2025/Adobe%20Press%20Release-%20Photoshop%20Brings%20Worlds%20Leading%20Image%20and%20Design%20App%20to%20Mobile%20to%20Empower%20Next%20Generation%20of%20Creators.pdf#page=2",
+          "quote": "make advanced edits with Photoshop’s iconic tools like layering, masking and blending",
+          "observed_on": "2026-12-02",
+          "aliases": [
+            "Official Adobe Photoshop"
+          ],
+          "facets": {
+            "tools": [
+              "photo_editing",
+              "raster_layers",
+              "raster_masks"
+            ]
+          },
+          "observations": [
+            {
+              "field": "facets.tools",
+              "value": [
+                "photo_editing",
+                "raster_layers",
+                "raster_masks"
+              ],
+              "url": "https://www.adobe.com/content/dam/cc/in/about-adobe/newsroom/pdfs/2025/Adobe%20Press%20Release-%20Photoshop%20Brings%20Worlds%20Leading%20Image%20and%20Design%20App%20to%20Mobile%20to%20Empower%20Next%20Generation%20of%20Creators.pdf#page=2",
+              "quote": "make advanced edits with Photoshop’s iconic tools like layering, masking and blending",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        },
+        {
+          "product": "Adobe Express",
+          "workflow": "brand-template-design",
+          "source_url": "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-2025-stockholder-letter.pdf#page=2",
+          "quote": "Express for Business, including support for brand controls and template locking",
+          "observed_on": "2026-12-02",
+          "facets": {
+            "tools": [
+              "template_design"
+            ]
+          },
+          "observations": [
+            {
+              "field": "facets.tools",
+              "value": [
+                "template_design"
+              ],
+              "url": "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-2025-stockholder-letter.pdf#page=2",
+              "quote": "Express for Business, including support for brand controls and template locking",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        },
+        {
+          "product": "Adobe Commerce",
+          "workflow": "digital-commerce-platform",
+          "source_url": "https://experienceleague.adobe.com/en/docs/commerce-admin/merchandising-with-ccdm/setup/catalog-view",
+          "quote": "A catalog view brings together catalog data and configuration for a storefront context.",
+          "observed_on": "2026-12-02"
+        },
+        {
+          "product": "Adobe Acrobat",
+          "workflow": "pdf-editing",
+          "source_url": "https://www.adobe.com/acrobat/how-to/pdf-editor-pdf-files.html",
+          "quote": "How to edit a PDF",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.tools",
+              "value": [
+                "pdf_editing"
+              ],
+              "url": "https://www.adobe.com/acrobat/how-to/pdf-editor-pdf-files.html",
+              "quote": "How to edit a PDF",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.tools",
+              "value": [
+                "pdf_ocr"
+              ],
+              "url": "https://www.adobe.com/acrobat/acrobat-pro.html",
+              "quote": "Turn scanned documents into editable, searchable PDFs.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.tools",
+              "value": [
+                "pdf_forms"
+              ],
+              "url": "https://www.adobe.com/acrobat/acrobat-pro.html",
+              "quote": "Fill out forms, sign documents, and request e-signatures.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.tools",
+              "value": [
+                "pdf_redaction"
+              ],
+              "url": "https://www.adobe.com/acrobat/acrobat-pro.html",
+              "quote": "Password-protect and redact PDFs",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        },
+        {
+          "product": "Adobe Premiere",
+          "workflow": "video-editing",
+          "source_url": "https://www.adobe.com/products/premiere.html",
+          "quote": "the professional video editing app helps you stay in your creative flow",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.tools",
+              "value": [
+                "video_editing"
+              ],
+              "url": "https://www.adobe.com/products/premiere.html",
+              "quote": "the professional video editing app helps you stay in your creative flow",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.tools",
+              "value": [
+                "audio_post"
+              ],
+              "url": "https://www.adobe.com/products/premiere.html",
+              "quote": "Mix clear, crisp audio",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.tools",
+              "value": [
+                "color_grading"
+              ],
+              "url": "https://www.adobe.com/products/premiere.html",
+              "quote": "color grading system built from the ground up for video editors",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        },
+        {
+          "product": "Adobe Journey Optimizer",
+          "workflow": "customer-journey-orchestration",
+          "source_url": "https://business.adobe.com/products/experience-platform/journey-orchestration.html",
+          "quote": "orchestrate and deliver personalized customer engagement across all channels",
+          "observed_on": "2026-12-02",
+          "observations": []
+        },
+        {
+          "product": "Adobe Customer Journey Analytics",
+          "workflow": "behavioral-analytics",
+          "source_url": "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-landing",
+          "quote": "allowing you to do attribution, segments, flow, fallout, etc. across your customer data",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "capabilities",
+              "value": [
+                "behavioral_analytics",
+                "funnel_analytics"
+              ],
+              "url": "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/visualizations/fallout/fallout-flow",
+              "quote": "Fallout visualization shows where persons left (fell out) and continued through (fell through) a predefined sequence of pages.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "conversion_funnel_analysis"
+              ],
+              "url": "https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/visualizations/fallout/fallout-flow",
+              "quote": "Fallout visualization shows where persons left (fell out) and continued through (fell through) a predefined sequence of pages.",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        }
+      ],
+      "portfolio": {
+        "source_url": "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10k-fy24-final.pdf#page=66",
+        "quote": "Our segment revenue and results for fiscal 2024, 2023 and 2022 were as follows",
+        "observed_on": "2026-12-02",
+        "scope": "Creative, Document and Digital Experience businesses",
+        "weight_basis": "FY2024 reported revenue, USD millions, rounded to $10 million",
+        "segments": [
+          {
+            "id": "creative",
+            "name": "Creative businesses",
+            "weight": 12680
+          },
+          {
+            "id": "documents",
+            "name": "Document Cloud",
+            "weight": 3180
+          },
+          {
+            "id": "experience",
+            "name": "Digital Experience",
+            "weight": 5370
+          }
+        ],
+        "workflow_segments": {
+          "brand-template-design": [
+            "creative"
+          ],
+          "vector-illustration": [
+            "creative"
+          ],
+          "raster-photo-editing": [
+            "creative"
+          ],
+          "photo-editing": [
+            "creative"
+          ],
+          "video-editing": [
+            "creative"
+          ],
+          "3d-content-modeling": [
+            "creative"
+          ],
+          "pdf-editing": [
+            "documents"
+          ],
+          "electronic-signatures": [
+            "documents"
+          ],
+          "web-content-management": [
+            "experience"
+          ],
+          "marketing-automation": [
+            "experience"
+          ],
+          "behavioral-analytics": [
+            "experience"
+          ],
+          "customer-journey-orchestration": [
+            "experience"
+          ],
+          "digital-commerce-platform": [
+            "experience"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Affinity",
+      "domain": "affinity.studio",
+      "offerings": [
+        {
+          "product": "Affinity Photo Studio",
+          "workflow": "raster-photo-editing",
+          "source_url": "https://www.affinity.studio/photo-editing-software",
+          "quote": "Affinity gives you an entire photo editing toolkit — RAW development, retouching, HDR, batch, macros, unlimited layers",
+          "observed_on": "2026-12-02"
+        },
+        {
+          "product": "Affinity Vector Studio",
+          "workflow": "vector-illustration",
+          "source_url": "https://www.affinity.studio/graphic-design-software",
+          "quote": "vector design, graphic design, and digital illustration tools",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "Figma",
+      "domain": "figma.com",
+      "offerings": [
+        {
+          "product": "Figma Draw",
+          "workflow": "vector-illustration",
+          "source_url": "https://help.figma.com/hc/en-us/articles/31440438150935-Draw-with-illustration-tools",
+          "quote": "the Pencil and Brush tools automatically place vector points along the path you draw.",
+          "observed_on": "2026-12-02"
+        },
+        {
+          "product": "Figma Buzz",
+          "workflow": "brand-template-design",
+          "source_url": "https://www.figma.com/buzz/",
+          "quote": "Start with a brand template",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "Photopea",
+      "domain": "photopea.com",
+      "offerings": [
+        {
+          "product": "Photopea",
+          "workflow": "raster-photo-editing",
+          "source_url": "https://www.photopea.com/index.html",
+          "quote": "Photopea offers a full suite of editing tools, from basic features like cropping and resizing to advanced features such as layering, masking, and blending.",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "Pixlr",
+      "domain": "pixlr.com",
+      "offerings": [
+        {
+          "product": "Pixlr Suite",
+          "workflow": "raster-photo-editing",
+          "source_url": "https://pixlr.com/tools/pixlr-suite/",
+          "quote": "From photo editing to graphic design, Pixlr Suite has everything you need to create stunning visuals.",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "Autodesk",
+      "domain": "autodesk.com",
+      "offerings": [
+        {
+          "product": "Maya",
+          "workflow": "3d-content-modeling",
+          "source_url": "https://www.autodesk.com/products/maya/overview",
+          "quote": "Autodesk Maya is a professional 3D modeling, layout, animation, FX, and rendering toolset",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "Shopify",
+      "domain": "shopify.com",
+      "offerings": [
+        {
+          "product": "Shopify",
+          "workflow": "digital-commerce-platform",
+          "source_url": "https://www.shopify.com/complete-store",
+          "quote": "Create and customize an online store",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "SAP",
+      "domain": "sap.com",
+      "offerings": [
+        {
+          "product": "SAP Commerce Cloud",
+          "workflow": "digital-commerce-platform",
+          "source_url": "https://learning.sap.com/courses/commerce-and-s-4hana-end-to-end-integration/checking-out-a-cart-in-the-storefront_f8c010bc-85eb-4bf0-b3eb-76fedb249828",
+          "quote": "You can search by the order number you see on the storefront after checkout",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "FerretDB",
+      "domain": "ferretdb.io",
+      "offerings": [
+        {
+          "product": "FerretDB",
+          "workflow": "self-managed-document-databases",
+          "source_url": "https://docs.ferretdb.io/reference/supported-commands/",
+          "quote": "All drivers and applications compatible with MongoDB 5.0+ should be compatible with FerretDB.",
+          "observed_on": "2026-12-02",
+          "api_families": [
+            "mongodb-wire"
+          ],
+          "use_cases": [
+            "application_data"
+          ],
+          "facets": {
+            "data_model": [
+              "document"
+            ],
+            "deployment": [
+              "self_managed"
+            ]
+          },
+          "limitations": [
+            "See the supported command matrix for gaps."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IBM",
+      "domain": "ibm.com",
+      "offerings": [
+        {
+          "product": "IBM Cloudant",
+          "workflow": "operational-document-database",
+          "source_url": "https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-extensions-db-cloudant",
+          "quote": "IBM Cloudant supports flexible, schema-free JSON document storage",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.data_model",
+              "value": [
+                "document"
+              ],
+              "url": "https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-extensions-db-cloudant",
+              "quote": "supports flexible, schema-free JSON document storage",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.deployment",
+              "value": [
+                "managed"
+              ],
+              "url": "https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-extensions-db-cloudant",
+              "quote": "a fully managed NoSQL database service",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "application_data"
+              ],
+              "url": "https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-extensions-db-cloudant",
+              "quote": "ideal for applications that require rapid, iterative development",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Oracle",
+      "domain": "oracle.com",
+      "offerings": [
+        {
+          "product": "Oracle Database API for MongoDB",
+          "workflow": "operational-document-database",
+          "source_url": "https://docs.oracle.com/en/database/oracle/mongodb-api/mgapi/duality.html",
+          "quote": "You can use Oracle Database API for MongoDB with documents supported by a JSON-relational duality view.",
+          "observed_on": "2026-12-02",
+          "facets": {
+            "data_model": [
+              "document"
+            ]
+          },
+          "api_families": [
+            "mongodb-wire"
+          ],
+          "use_cases": [
+            "application_data"
+          ],
+          "limitations": [
+            "The comparison covers the MongoDB API for document workloads."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ArangoDB",
+      "domain": "arango.ai",
+      "offerings": [
+        {
+          "product": "ArangoDB",
+          "workflow": "self-managed-document-databases",
+          "source_url": "https://docs.arango.ai/arangodb/stable/concepts/data-models/",
+          "quote": "You can store data records as JSON objects in ArangoDB",
+          "observed_on": "2026-12-02",
+          "facets": {
+            "data_model": [
+              "document"
+            ]
+          },
+          "use_cases": [
+            "application_data"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SurrealDB",
+      "domain": "surrealdb.com",
+      "offerings": [
+        {
+          "product": "SurrealDB",
+          "workflow": "self-managed-document-databases",
+          "source_url": "https://surrealdb.com/docs/learn/data-models/architecture",
+          "quote": "SurrealDB is a document database at its core.",
+          "observed_on": "2026-12-02",
+          "facets": {
+            "data_model": [
+              "document"
+            ],
+            "indexing": [
+              "indexes"
+            ]
+          },
+          "use_cases": [
+            "application_data"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MarkLogic",
+      "domain": "marklogic.com",
+      "offerings": [
+        {
+          "product": "MarkLogic Server",
+          "workflow": "self-managed-document-databases",
+          "source_url": "https://docs.marklogic.com/10.0/guide/concepts.pdf#page=6",
+          "quote": "It uses XML and JSON documents as its data model, and stores the documents within a transactional repository.",
+          "observed_on": "2026-12-02",
+          "facets": {
+            "data_model": [
+              "document"
+            ]
+          },
+          "use_cases": [
+            "application_data"
+          ]
+        }
+      ],
+      "ownership": {
+        "parent": "Progress Software",
+        "authority_domain": "progress.com",
+        "source_url": "https://investors.progress.com/news-releases/news-release-details/progress-completes-acquisition-marklogic"
+      }
+    },
+    {
+      "name": "Accenture",
+      "domain": "accenture.com",
+      "offerings": [
+        {
+          "product": "Accenture Cloud and Infrastructure Services",
+          "workflow": "it-services/cloud",
+          "source_url": "https://www.accenture.com/en/edge/services/cloud-infrastructure",
+          "quote": "delivering end-to-end public cloud transformation services at scale",
+          "observed_on": "2026-12-02",
+          "facets": {
+            "lifecycle": [
+              "cloud"
+            ],
+            "service_scope": [
+              "cloud_workload_migration"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deloitte",
+      "domain": "deloitte.com",
+      "offerings": [
+        {
+          "product": "Deloitte AWS Cloud Transformation",
+          "workflow": "it-services/cloud",
+          "source_url": "https://www.deloitte.com/ie/en/services/consulting/services/deloitte-aws-relationship.html",
+          "quote": "Deloitte can guide your cloud transformation",
+          "observed_on": "2026-12-02",
+          "facets": {
+            "lifecycle": [
+              "cloud"
+            ],
+            "service_scope": [
+              "cloud_workload_migration"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "NTT DATA",
+      "domain": "nttdata.com",
+      "offerings": [
+        {
+          "product": "NTT DATA Cloud Migration Services",
+          "workflow": "it-services/cloud",
+          "source_url": "https://dam-americas.nttdata.com/api/public/content/fact-sheet-cloud-architecture-and-modernization-services?v=f5db65c8#page=2",
+          "quote": "Cloud Migration Services",
+          "observed_on": "2026-12-02",
+          "facets": {
+            "lifecycle": [
+              "cloud"
+            ],
+            "service_scope": [
+              "cloud_workload_migration"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "LG CNS",
+      "domain": "lgcns.com",
+      "offerings": [
+        {
+          "product": "LG CNS Cloud Migration Services",
+          "workflow": "it-services/cloud",
+          "source_url": "https://www.lgcns.com/en/service/modern-it-infra-on-cloud/cloud",
+          "quote": "LG CNS Cloud Migration and Implementation Services",
+          "observed_on": "2026-12-02",
+          "facets": {
+            "lifecycle": [
+              "cloud"
+            ],
+            "service_scope": [
+              "cloud_workload_migration"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SoftServe",
+      "domain": "softserveinc.com",
+      "offerings": [
+        {
+          "product": "SoftServe Cloud Migration and Modernization",
+          "workflow": "it-services/cloud",
+          "source_url": "https://www.softserveinc.com/en-us/services/cloud-devops",
+          "quote": "SoftServe streamlines cloud migration and modernization into one repeatable, scalable approach",
+          "observed_on": "2026-12-02",
+          "facets": {
+            "lifecycle": [
+              "cloud"
+            ],
+            "service_scope": [
+              "cloud_workload_migration"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apple",
+      "domain": "apple.com",
+      "offerings": [
+        {
+          "product": "MacBook Air",
+          "workflow": "portable-computers",
+          "source_url": "https://www.apple.com/macbook-air/",
+          "quote": "MacBook Air 13-inch and MacBook Air 15-inch",
+          "observed_on": "2026-12-02",
+          "capabilities": [
+            "portable_computing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dell Technologies",
+      "domain": "dell.com",
+      "offerings": [
+        {
+          "product": "Dell Laptop Computers",
+          "workflow": "portable-computers",
+          "source_url": "https://www.dell.com/en-us/shop/dell-laptops/scr/laptop",
+          "quote": "Laptop Computers",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "OpenAI",
+      "domain": "chatgpt.com",
+      "offerings": [
+        {
+          "product": "ChatGPT",
+          "workflow": "general-ai-assistant",
+          "source_url": "https://chatgpt.com/overview/",
+          "quote": "Turn rough notes and thoughts into clear, polished writing.",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "Anthropic",
+      "domain": "claude.com",
+      "offerings": [
+        {
+          "product": "Claude",
+          "workflow": "general-ai-assistant",
+          "source_url": "https://claude.com/product/overview",
+          "quote": "Write the brief",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "Sony Interactive Entertainment",
+      "domain": "playstation.com",
+      "offerings": [
+        {
+          "product": "PlayStation 5",
+          "workflow": "console-gaming",
+          "source_url": "https://www.playstation.com/en-us/ps5/",
+          "quote": "This product is only for PS5 Digital Edition consoles",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "Nintendo",
+      "domain": "nintendo.com",
+      "offerings": [
+        {
+          "product": "Nintendo Switch 2",
+          "workflow": "console-gaming",
+          "source_url": "https://www.nintendo.com/us/gaming-systems/switch-2/",
+          "quote": "Nintendo Switch 2: Power Up Your Play",
+          "observed_on": "2026-12-02",
+          "capabilities": [
+            "console_gaming"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Zoho",
+      "domain": "zoho.com",
+      "offerings": [
+        {
+          "product": "Zoho Workplace",
+          "workflow": "business-productivity-suite",
+          "source_url": "https://www.zoho.com/workplace/help/getting-started-with-zoho-workdrive.html",
+          "quote": "Select Zoho Writer (for document), Zoho Sheet (for spreadsheet), or Zoho Show (for presentation)",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "Workday",
+      "domain": "workday.com",
+      "offerings": [
+        {
+          "product": "Workday Financial Management",
+          "workflow": "erp-financial-close",
+          "source_url": "https://doc.workday.com/admin-guide/en-us/financial-management/financial-accounting/period-and-year-close/dan1370796978833.html",
+          "quote": "Workday provides several tools to help you complete close activities",
+          "observed_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "name": "Foxit",
+      "domain": "foxit.com",
+      "offerings": [
+        {
+          "product": "Foxit PDF Editor",
+          "workflow": "pdf-editing",
+          "source_url": "https://www.foxit.com/resource-hub/user-guide/foxit-pdf-editor-for-windows/editing/",
+          "quote": "Select this option to run OCR automatically when you use the Edit Text command in a scanned PDF.",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.tools",
+              "value": [
+                "pdf_editing"
+              ],
+              "url": "https://www.foxit.com/resource-hub/user-guide/foxit-pdf-editor-for-windows/editing/",
+              "quote": "Select this option to run OCR automatically when you use the Edit Text command in a scanned PDF.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.tools",
+              "value": [
+                "pdf_ocr"
+              ],
+              "url": "https://www.foxit.com/resource-hub/user-guide/foxit-pdf-editor-for-windows/editing/",
+              "quote": "run OCR automatically when you use the Edit Text command",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.tools",
+              "value": [
+                "pdf_forms"
+              ],
+              "url": "https://help.foxit.com/manuals/pdf-editor/mobile/en_us/2026.4.0/Work_with_Forms.html",
+              "quote": "Foxit PDF Editor highlights the form fields in PDF forms",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nitro",
+      "domain": "gonitro.com",
+      "offerings": [
+        {
+          "product": "Nitro PDF Pro",
+          "workflow": "pdf-editing",
+          "source_url": "https://www.gonitro.com/user-guide/mac/article/editing-pdfs",
+          "quote": "Nitro PDF Pro provides many tools to edit the content of your PDF documents.",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.tools",
+              "value": [
+                "pdf_editing"
+              ],
+              "url": "https://www.gonitro.com/user-guide/mac/article/editing-pdfs",
+              "quote": "Nitro PDF Pro provides many tools to edit the content of your PDF documents.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.tools",
+              "value": [
+                "pdf_ocr"
+              ],
+              "url": "https://www.gonitro.com/user-guide/pro/article/ocr-an-existing-pdf",
+              "quote": "Optical Character Recognition (OCR) feature to convert it into a searchable or editable document",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.tools",
+              "value": [
+                "pdf_forms"
+              ],
+              "url": "https://www.gonitro.com/user-guide/pro/article/fill-out-and-save-forms-in-a-pdf",
+              "quote": "Nitro PDF Pro lets you complete interactive PDF forms",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.tools",
+              "value": [
+                "pdf_redaction"
+              ],
+              "url": "https://www.gonitro.com/pdf-editor",
+              "quote": "form extraction, smart redact, and a PDF chat assistant",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Blackmagic Design",
+      "domain": "blackmagicdesign.com",
+      "offerings": [
+        {
+          "product": "DaVinci Resolve",
+          "workflow": "video-editing",
+          "source_url": "https://www.blackmagicdesign.com/products/davinciresolve",
+          "quote": "editing, visual effects, motion graphics, color correction and audio post production",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.tools",
+              "value": [
+                "video_editing",
+                "color_grading",
+                "audio_post"
+              ],
+              "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+              "quote": "color correction and audio post production",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mixpanel",
+      "domain": "mixpanel.com",
+      "offerings": [
+        {
+          "product": "Mixpanel Product Analytics",
+          "workflow": "behavioral-analytics",
+          "source_url": "https://mixpanel.com/ai/info-page",
+          "quote": "analyze user behavior with tools like funnels, retention analysis, cohorts, and segmentation",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "capabilities",
+              "value": [
+                "behavioral_analytics",
+                "funnel_analytics"
+              ],
+              "url": "https://mixpanel.com/ai/info-page",
+              "quote": "analyze user behavior with tools like funnels, retention analysis, cohorts, and segmentation",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "conversion_funnel_analysis"
+              ],
+              "url": "https://mixpanel.com/ai/info-page",
+              "quote": "analyze user behavior with tools like funnels, retention analysis, cohorts, and segmentation",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Amplitude",
+      "domain": "amplitude.com",
+      "offerings": [
+        {
+          "product": "Amplitude Analytics",
+          "workflow": "behavioral-analytics",
+          "source_url": "https://amplitude.com/docs/analytics",
+          "quote": "Use Funnel Analysis to measure conversion across a sequence of steps and pinpoint the leak.",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "capabilities",
+              "value": [
+                "behavioral_analytics",
+                "funnel_analytics"
+              ],
+              "url": "https://amplitude.com/docs/analytics",
+              "quote": "Use Funnel Analysis to measure conversion across a sequence of steps and pinpoint the leak.",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "use_cases",
+              "value": [
+                "conversion_funnel_analysis"
+              ],
+              "url": "https://amplitude.com/docs/analytics",
+              "quote": "Use Funnel Analysis to measure conversion across a sequence of steps and pinpoint the leak.",
+              "observed_on": "2026-12-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Genpact",
+      "domain": "genpact.com",
+      "offerings": [
+        {
+          "product": "Genpact Finance and Accounting Services",
+          "workflow": "it-services/business-operations",
+          "source_url": "https://www.genpact.com/services/finance-and-accounting",
+          "quote": "We provide cutting-edge finance transformation and managed accounting services to over 320 enterprises",
+          "observed_on": "2026-12-02",
+          "observations": [
+            {
+              "field": "facets.lifecycle",
+              "value": [
+                "business-operations"
+              ],
+              "url": "https://www.genpact.com/services/finance-and-accounting",
+              "quote": "We provide cutting-edge finance transformation and managed accounting services to over 320 enterprises",
+              "observed_on": "2026-12-02"
+            },
+            {
+              "field": "facets.service_scope",
+              "value": [
+                "finance_accounting_operations"
+              ],
+              "url": "https://www.genpact.com/services/finance-and-accounting",
+              "quote": "We provide cutting-edge finance transformation and managed accounting services to over 320 enterprises",
+              "observed_on": "2026-12-02"
+            }
+          ],
+          "segments": [
+            "it-services/business-operations"
+          ]
+        }
+      ]
+    }
+  ]
+}

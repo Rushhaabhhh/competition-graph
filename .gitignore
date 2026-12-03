@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.DS_Store
+
+# generated data (rebuilt by `make build`, `make setup`, `make evaluate`)
+data/runtime/
+data/models/
+data/reports/
+data/raw/*
+!data/raw/README.md
+
+# historical material kept outside the product
+archive/

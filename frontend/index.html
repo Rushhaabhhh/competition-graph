@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Competitor Finder</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Competitor Finder</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" id="hero">
+      <h1>Find a company's real competitors</h1>
+      <p class="lede">Ranked by how directly each rival competes across the company's products, with the evidence behind every match.</p>
+    </section>
+
+    <form class="search" id="search-form" role="search" autocomplete="off">
+      <label class="visually-hidden" for="query">Company name or website</label>
+      <div class="search-field">
+        <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 3a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64a.75.75 0 1 1-1.06 1.06l-3.64-3.65A5.5 5.5 0 1 1 8.5 3Zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg>
+        <input id="query" name="q" type="search" placeholder="Company name or website, e.g. Adobe or mongodb.com"
+               aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" spellcheck="false" maxlength="200" required>
+        <button type="submit" class="button primary">Search</button>
+      </div>
+      <ul class="suggestions" id="suggestions" role="listbox" hidden></ul>
+    </form>
+
+    <div id="notice"></div>
+    <section id="overview" class="overview" hidden></section>
+
+    <section id="results-section" hidden>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <h2 id="results-title">Competitors</h2>
+          <span class="muted" id="results-meta"></span>
+        </div>
+        <div class="toolbar-right">
+          <label class="visually-hidden" for="filter">Filter competitors</label>
+          <input id="filter" class="input small" type="search" placeholder="Filter by name">
+          <button type="button" class="button ghost" id="copy-link">Copy link</button>
+          <button type="button" class="button ghost" id="export">Export CSV</button>
+        </div>
+      </div>
+      <div class="chips line-filter" id="line-filter" aria-label="Filter by product line"></div>
+      <ol class="results" id="results"></ol>
+      <details class="excluded" id="excluded" hidden>
+        <summary id="excluded-summary"></summary>
+        <ul id="excluded-list"></ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Rankings combine product-line overlap, market weight and independent evidence. Matches are generated automatically; check the evidence before acting on them.
+  </footer>
+</body>
+</html>

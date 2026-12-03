@@ -1,0 +1,5534 @@
+[
+  {
+    "name": "Infosys",
+    "website": "https://www.infosys.com/",
+    "sector": "IT services",
+    "industry": "IT consulting and delivery",
+    "offering": "Application development and maintenance",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.infosys.com/services/application-development-maintenance.html"
+  },
+  {
+    "name": "Wipro",
+    "website": "https://www.wipro.com/",
+    "sector": "IT services",
+    "industry": "IT consulting and delivery",
+    "offering": "Enterprise application management services",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.wipro.com/infrastructure/application-management-services/"
+  },
+  {
+    "name": "Snowflake",
+    "website": "https://www.snowflake.com/",
+    "sector": "Technology",
+    "industry": "Data & Analytics",
+    "offering": "Enterprise cloud data platform",
+    "tag": "data-platform",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.snowflake.com/en/product/platform/"
+  },
+  {
+    "name": "BSNL",
+    "website": "https://www.bsnl.co.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Business broadband and internet leased lines",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "geography": [
+      "IN"
+    ],
+    "evidence_url": "https://eb.bsnl.co.in/"
+  },
+  {
+    "name": "Bharti Airtel",
+    "website": "https://www.airtel.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Business internet leased lines",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "geography": [
+      "IN"
+    ],
+    "evidence_url": "https://www.airtel.in/b2b/internet-leased-line"
+  },
+  {
+    "name": "Reliance Jio",
+    "website": "https://www.jio.com/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Business broadband and high-speed internet",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "geography": [
+      "IN"
+    ],
+    "evidence_url": "https://www.jio.com/business/services/connectivity/high-speed-internet/"
+  },
+  {
+    "name": "Vodafone Idea",
+    "website": "https://www.myvi.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Business internet leased lines",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "geography": [
+      "IN"
+    ],
+    "evidence_url": "https://www.myvi.in/business/connectivity-solutions"
+  },
+  {
+    "name": "Razorpay",
+    "website": "https://razorpay.com/",
+    "sector": "Fintech and payments",
+    "industry": "Digital payment services",
+    "offering": "Payment processing and acceptance",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "geography": [
+      "IN"
+    ],
+    "evidence_url": "https://razorpay.com/payment-gateway/"
+  },
+  {
+    "name": "Ola Electric",
+    "website": "https://olaelectric.com/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "Ola S1 electric scooters",
+    "tag": "electric-scooters",
+    "customer_type": "B2C",
+    "geography": [
+      "IN"
+    ],
+    "evidence_url": "https://www.olaelectric.com/"
+  },
+  {
+    "name": "Rolls-Royce",
+    "website": "https://rolls-royce.com/",
+    "sector": "Aerospace and power systems",
+    "industry": "Aerospace propulsion",
+    "offering": "Trent XWB and Trent 7000 widebody aircraft engines",
+    "tag": "widebody-aircraft-engines",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.rolls-royce.com/media/press-releases/2026/28-01-2026-rr-wins-delta-air-lines-order-for-30-trent-xwb-84-ep-and-32-trent-7000-engines.aspx"
+  },
+  {
+    "name": "Accenture",
+    "website": "https://accenture.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.accenture.com/en/services/cloud/application-managed-services"
+  },
+  {
+    "name": "ACDSee",
+    "website": "https://acdsee.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.acdsee.com/en/products/photo-studio-ultimate/features/"
+  },
+  {
+    "name": "ACT Fibernet",
+    "website": "https://actcorp.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.actcorp.in/enterprise-business/leased-line",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Act!",
+    "website": "https://act.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.act.com/en-gb/sales-crm/"
+  },
+  {
+    "name": "Actian",
+    "website": "https://actian.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.actian.com/actiandataplatform/User/Introducing_Actian_Warehouse.html"
+  },
+  {
+    "name": "Adapt Broadband",
+    "website": "https://adapt-india.net/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.adapt-india.net/locations/bengaluru/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Adobe",
+    "website": "http://www.adobe.com",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.adobe.com/products/photoshop.html"
+  },
+  {
+    "name": "ADP",
+    "website": "https://adp.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.adp.com/what-we-offer/products/adp-workforce-now/capabilities"
+  },
+  {
+    "name": "Adyen",
+    "website": "https://adyen.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.adyen.com/standard/integration"
+  },
+  {
+    "name": "Ahold Delhaize USA",
+    "website": "https://adusa.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.adusa.com/news-releases/news-release-details/ahold-delhaize-usa-expands-omnichannel-commerce-capabilities/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Air India",
+    "website": "https://www.airindia.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.airindia.com/en-in/book-flights/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "AirAsia",
+    "website": "https://www.airasia.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.airasia.com/flights/"
+  },
+  {
+    "name": "Airtable",
+    "website": "https://www.airtable.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Low-code business application and workflow platform",
+    "tag": "low-code-app-development",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.airtable.com/"
+  },
+  {
+    "name": "Airwallex",
+    "website": "https://airwallex.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.airwallex.com/docs/payments/payment-methods"
+  },
+  {
+    "name": "Airwire",
+    "website": "https://airwire.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://airwire.in/pricing-plan/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Akamai",
+    "website": "https://akamai.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.akamai.com/cloud",
+    "additional_profiles": [
+      {
+        "name": "Akamai",
+        "website": "https://www.akamai.com/",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "offering": "Akamai App & API Protector",
+        "tag": "web-application-firewall",
+        "customer_type": "B2B",
+        "evidence_url": "https://www.akamai.com/products/app-and-api-protector",
+        "buyer_segments": [
+          "web and API operators"
+        ],
+        "use_cases": [
+          "application threat mitigation",
+          "API security"
+        ],
+        "geography": []
+      }
+    ]
+  },
+  {
+    "name": "Akasa Air",
+    "website": "https://akasaair.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.akasaair.com/"
+  },
+  {
+    "name": "Albertsons",
+    "website": "https://local.albertsons.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://local.albertsons.com/id/boise/7100-w-state-st/produce.html",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Aldi",
+    "website": "https://aldi.us/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.aldi.us/store/aldi/pages/fresh-produce",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Alibaba Cloud",
+    "website": "https://alibabacloud.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.alibabacloud.com/en/product/ecs"
+  },
+  {
+    "name": "AlixPartners",
+    "website": "https://alixpartners.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.alixpartners.com/what-we-do/organizational-transformation/"
+  },
+  {
+    "name": "Allcargo Logistics",
+    "website": "https://allcargologistics.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Parcel logistics",
+    "offering": "Domestic parcel delivery for businesses in India",
+    "tag": "in-domestic-business-parcel",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.allcargologistics.com/express-logistics/express-surface",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Ally Bank",
+    "website": "https://ally.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.ally.com/bank/interest-checking-account/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Altinity",
+    "website": "https://altinity.com/",
+    "sector": "Technology",
+    "industry": "Data warehousing",
+    "offering": "Analytical data warehouse",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.altinity.com/altinitycloud/altinity-cloud-101/"
+  },
+  {
+    "name": "Alvarez & Marsal",
+    "website": "https://alvarezandmarsal.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.alvarezandmarsal.com/expertise/corporate-performance-improvement"
+  },
+  {
+    "name": "Amalgamated Bank",
+    "website": "https://amalgamatedbank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.amalgamatedbank.com/purpose-checking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Amazon Web Services",
+    "website": "https://aws.amazon.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Content delivery network (CDN) services",
+    "tag": "content-delivery-network",
+    "customer_type": "B2B",
+    "evidence_url": "https://aws.amazon.com/cloudfront/"
+  },
+  {
+    "name": "AMD",
+    "website": "http://www.amd.com",
+    "sector": "Technology",
+    "industry": "Data center semiconductors",
+    "offering": "Data center AI accelerator hardware",
+    "tag": "data-center-ai-accelerators",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.amd.com/en/products/accelerators/instinct/mi350.html"
+  },
+  {
+    "name": "American Airlines",
+    "website": "https://www.aa.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.aa.com/en-in/flights-from-india",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Apple",
+    "website": "https://apple.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.apple.com/pixelmator-pro/"
+  },
+  {
+    "name": "Argon & Co",
+    "website": "https://argonandco.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.argonandco.com/en/about/what-we-do/"
+  },
+  {
+    "name": "Asana",
+    "website": "https://asana.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Collaborative project and work management software",
+    "tag": "work-management",
+    "customer_type": "B2B",
+    "evidence_url": "https://asana.com/product"
+  },
+  {
+    "name": "Asianet Broadband",
+    "website": "https://asianetbroadband.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://asianetbroadband.in/kerala/corporate-plans/internet-leased-line-lite/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Ather Energy",
+    "website": "https://atherenergy.com/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "Ather 450 and Rizta electric scooters",
+    "tag": "electric-scooters",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.atherenergy.com/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Atlantic.Net",
+    "website": "https://atlantic.net/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.atlantic.net/cloud-platform/"
+  },
+  {
+    "name": "Atlassian",
+    "website": "https://www.atlassian.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Collaborative project and work management software",
+    "tag": "work-management",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.atlassian.com/software/jira",
+    "additional_profiles": [
+      {
+        "name": "Atlassian",
+        "website": "https://www.atlassian.com/",
+        "sector": "Technology",
+        "industry": "Enterprise software",
+        "offering": "Jira project management",
+        "tag": "work-management",
+        "customer_type": "B2B",
+        "evidence_url": "https://www.atlassian.com/solutions/work-management/project-management",
+        "buyer_segments": [
+          "technology teams",
+          "business teams",
+          "enterprise project teams"
+        ],
+        "use_cases": [
+          "project planning",
+          "work tracking",
+          "collaboration"
+        ],
+        "geography": []
+      }
+    ]
+  },
+  {
+    "name": "AurigaNet",
+    "website": "https://auriganet.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://auriganet.in/enterprise-service/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Authorize.net",
+    "website": "https://authorize.net/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.authorize.net/sign-up/pricing.html",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Axis Bank",
+    "website": "https://axisbank.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://cug.axisbank.com/business-banking/internet-payment-gateway",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Bain & Company",
+    "website": "https://bain.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.bain.com/contentassets/d02167d1ef5b40c2a460ab374b8ec4cd/bain_brief_operational_performance_improvement_in_industrials.pdf"
+  },
+  {
+    "name": "Bajaj Auto",
+    "website": "https://bajajauto.com/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "Bajaj Chetak electric scooters",
+    "tag": "electric-scooters",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.bajajauto.com/news-media/press-releases/electric-chetak-expands-its-portfolio-now-starting-at-inr-95-998",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "BambooHR",
+    "website": "https://bamboohr.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.bamboohr.com/platform/"
+  },
+  {
+    "name": "BancFirst",
+    "website": "https://bancfirst.bank/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.bancfirst.bank/Personal/Banking/Personal-Checking-Accounts/E-Connect-Checking-Account",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Bandhan Bank",
+    "website": "https://bandhan.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.bandhan.bank.in/personal/savings-accounts",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Bangor Savings Bank",
+    "website": "https://bangor.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.bangor.com/personal-banking/checking/benefit-promise-account/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Bank of America",
+    "website": "https://bankofamerica.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.bankofamerica.com/deposits/checking/advantage-banking/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Bank of Baroda",
+    "website": "https://bankofbaroda.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://bankofbaroda.bank.in/accounts/saving-accounts/super-savings-personal-account",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Bank of India",
+    "website": "https://bankofindia.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://bankofindia.bank.in/savings-account",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Banner Bank",
+    "website": "https://bannerbank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.bannerbank.com/personal/personal-checking/banners-digital-account",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "BDO",
+    "website": "https://bdo.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.bdo.com/services/advisory/management-consulting/operational-excellence"
+  },
+  {
+    "name": "BearingPoint",
+    "website": "https://bearingpoint.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.bearingpoint.com/en/services/operations/"
+  },
+  {
+    "name": "BeFunky",
+    "website": "https://befunky.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.befunky.com/create/glow/"
+  },
+  {
+    "name": "Berkshire Bank",
+    "website": "https://berkshirebank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.berkshirebank.com/personal/checking-savings/in-branch-banking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Big Y",
+    "website": "https://bigy.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.bigy.com/store-sitemap",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Birlasoft",
+    "website": "https://birlasoft.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.birlasoft.com/services/application-infrastructure-services/application-services"
+  },
+  {
+    "name": "Bitrix24",
+    "website": "https://helpdesk.bitrix24.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://helpdesk.bitrix24.com/open/25797227/"
+  },
+  {
+    "name": "Blue Dart",
+    "website": "https://bluedart.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Parcel logistics",
+    "offering": "Domestic parcel delivery for businesses in India",
+    "tag": "in-domestic-business-parcel",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.bluedart.com/documents/d/guest/annual-report-2024-25",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "BMO Bank US",
+    "website": "https://bmo.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.bmo.com/en-us/main/personal/checking-accounts/smart-money/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Boston Consulting Group",
+    "website": "https://bcg.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.bcg.com/capabilities/operations/overview"
+  },
+  {
+    "name": "Box",
+    "website": "https://www.box.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Enterprise content management and collaboration",
+    "tag": "enterprise-content-management",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.box.com/"
+  },
+  {
+    "name": "Braze",
+    "website": "https://www.braze.com/",
+    "sector": "Technology",
+    "industry": "Marketing software",
+    "offering": "Customer engagement and journey orchestration platform",
+    "tag": "customer-engagement",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.braze.com/"
+  },
+  {
+    "name": "British Airways",
+    "website": "https://www.britishairways.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.britishairways.com/content/en/in/flights",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Broadcom",
+    "website": "https://broadcom.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum-k8s/1-0/tgp-for-kubernetes.html"
+  },
+  {
+    "name": "BrowserStack",
+    "website": "https://www.browserstack.com/",
+    "sector": "Technology",
+    "industry": "Developer tools",
+    "offering": "Cloud browser and application test automation",
+    "tag": "software-test-automation",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.browserstack.com/"
+  },
+  {
+    "name": "Busey Bank",
+    "website": "https://busey.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.busey.com/personal/products-and-services/banking/checkingservices",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "C&S Wholesale Grocers",
+    "website": "https://cswg.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.cswg.com/about/our-stores/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "C.H. Robinson",
+    "website": "https://chrobinson.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.chrobinson.com/en-gb/shippers/freight-services/ocean/"
+  },
+  {
+    "name": "Canara Bank",
+    "website": "https://canarabank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://canarabank.com/savings-bank-account",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Canva",
+    "website": "canva.com",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.canva.com/photo-editor/"
+  },
+  {
+    "name": "Capgemini",
+    "website": "https://capgemini.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed enterprise application services",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.capgemini.com/solutions/ai-powered-adm-services/"
+  },
+  {
+    "name": "Capital One",
+    "website": "https://capitalone.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.capitalone.com/bank/checking-accounts/online-checking-account/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Capsule",
+    "website": "https://capsulecrm.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://capsulecrm.com/features/sales-pipeline/"
+  },
+  {
+    "name": "Capture One",
+    "website": "https://captureone.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.captureone.com/en/explore-features/assisted-editing"
+  },
+  {
+    "name": "Cashfree Payments",
+    "website": "https://cashfree.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.cashfree.com/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Caterpillar",
+    "website": "https://cat.com/",
+    "sector": "Industrial equipment",
+    "industry": "Industrial power generation",
+    "offering": "Cat industrial diesel generator sets",
+    "tag": "industrial-diesel-generator-sets",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.cat.com/en_US/by-industry/electric-power/ep-prod-ser-guide/diesel.html"
+  },
+  {
+    "name": "Cathay Bank",
+    "website": "https://cathaybank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.cathaybank.com/personal/checking/everyday-checking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "CCAvenue",
+    "website": "https://ccavenue.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.ccavenue.com/faq",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Central Bank of India",
+    "website": "https://centralbank.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://centralbank.bank.in/en/cent-samvridhi-savings-account",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "CEVA Logistics",
+    "website": "https://cevalogistics.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.cevalogistics.com/en/what-we-do/ocean-freight"
+  },
+  {
+    "name": "CGI",
+    "website": "https://cgi.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.cgi.com/en/application-services"
+  },
+  {
+    "name": "Chargebee",
+    "website": "https://www.chargebee.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Subscription billing and monetization software",
+    "tag": "subscription-billing",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.chargebee.com/"
+  },
+  {
+    "name": "Charles Schwab",
+    "website": "https://schwab.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.schwab.com/checking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Checkout.com",
+    "website": "https://checkout.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.checkout.com/products/accept-online"
+  },
+  {
+    "name": "Cherry Servers",
+    "website": "https://cherryservers.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.cherryservers.com/knowledge/docs/compute/virtual-servers"
+  },
+  {
+    "name": "Chroma",
+    "website": "https://trychroma.com/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.trychroma.com/pricing"
+  },
+  {
+    "name": "CIBC Bank USA",
+    "website": "https://us.cibc.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://us.cibc.com/en/personal/checking/easypath-access.html",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Citigroup",
+    "website": "https://citi.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://online.citi.com/US/banking/checking/citi.action",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Citizens Bank",
+    "website": "https://citizensbank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.citizensbank.com/checking/evervalue.aspx",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "City Union Bank",
+    "website": "https://cityunionbank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.cityunionbank.com/cub-basic-savings-account",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Civo",
+    "website": "https://civo.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.civo.com/docs/compute/gpu-instances"
+  },
+  {
+    "name": "ClickHouse",
+    "website": "https://clickhouse.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Cloud analytical database",
+    "tag": "analytical-database",
+    "customer_type": "B2B",
+    "evidence_url": "https://clickhouse.com/cloud"
+  },
+  {
+    "name": "Close",
+    "website": "https://close.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://close.com/"
+  },
+  {
+    "name": "Cloudera",
+    "website": "https://cloudera.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.cloudera.com/products/data-warehouse.html"
+  },
+  {
+    "name": "Cloudflare",
+    "website": "https://www.cloudflare.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Content delivery network (CDN) services",
+    "tag": "content-delivery-network",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.cloudflare.com/products/cdn/",
+    "additional_profiles": [
+      {
+        "name": "Cloudflare",
+        "website": "https://www.cloudflare.com/",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "offering": "Cloudflare WAF",
+        "tag": "web-application-firewall",
+        "customer_type": "B2B",
+        "evidence_url": "https://www.cloudflare.com/en-in/application-services/products/waf/",
+        "buyer_segments": [
+          "enterprise web application operators"
+        ],
+        "use_cases": [
+          "web application protection",
+          "file upload malware screening"
+        ],
+        "geography": []
+      },
+      {
+        "name": "Cloudflare",
+        "website": "https://www.cloudflare.com/",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "offering": "Cloudflare Access",
+        "tag": "zero-trust-network-access",
+        "customer_type": "B2B",
+        "evidence_url": "https://www.cloudflare.com/en-in/sase/products/access/",
+        "buyer_segments": [
+          "business IT and security teams"
+        ],
+        "use_cases": [
+          "private application access",
+          "VPN replacement"
+        ],
+        "geography": []
+      }
+    ]
+  },
+  {
+    "name": "CloudSigma",
+    "website": "https://cloudsigma.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.cloudsigma.com/pages/cloud-servers"
+  },
+  {
+    "name": "Cockroach Labs",
+    "website": "https://www.cockroachlabs.com/",
+    "sector": "Technology",
+    "industry": "Database software",
+    "offering": "Distributed SQL database cloud service",
+    "tag": "distributed-sql-database",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.cockroachlabs.com/pricing/"
+  },
+  {
+    "name": "Coforge",
+    "website": "https://coforge.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.coforge.com/capabilities/engineering/modern-application-management-services"
+  },
+  {
+    "name": "Cognizant",
+    "website": "https://cognizant.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.cognizant.com/us/en/services/application-services"
+  },
+  {
+    "name": "Cohere",
+    "website": "https://cohere.com/",
+    "sector": "Technology",
+    "industry": "AI platforms",
+    "offering": "Enterprise generative language model platform",
+    "tag": "enterprise-llm-platform",
+    "customer_type": "B2B",
+    "evidence_url": "https://cohere.com/"
+  },
+  {
+    "name": "Columbia Bank",
+    "website": "https://columbiabank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.columbiabank.com/personal-banking/checking/foundation/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Confluent",
+    "website": "https://www.confluent.io/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Managed data streaming platform",
+    "tag": "data-streaming",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.confluent.io/confluent-cloud/"
+  },
+  {
+    "name": "Contabo",
+    "website": "https://contabo.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.contabo.com/docs/products/cloud-vps/"
+  },
+  {
+    "name": "Copper",
+    "website": "https://copper.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.copper.com/"
+  },
+  {
+    "name": "Corel",
+    "website": "https://paintshoppro.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.paintshoppro.com/en/tips/basics/enhance-a-photo/"
+  },
+  {
+    "name": "CoreWeave",
+    "website": "https://coreweave.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://coreweave.com/pricing?trk=article-ssr-frontend-pulse_little-text-block"
+  },
+  {
+    "name": "Costco",
+    "website": "https://www.costco.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.costco.com/f/-/costco-grocery-faq",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Couchbase",
+    "website": "https://www.couchbase.com/?utm_source=linkedin&utm_medium=organicsocial",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.couchbase.com/cloud/vector-search/vector-search.html"
+  },
+  {
+    "name": "CrateDB",
+    "website": "https://docs.cratedb.com/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.cratedb.com/projects/guide/start/modelling/vector.html"
+  },
+  {
+    "name": "Creatio",
+    "website": "https://creatio.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.creatio.com/en-gb/glossary/sales-crm"
+  },
+  {
+    "name": "CrowdStrike",
+    "website": "https://www.crowdstrike.com/",
+    "sector": "Technology",
+    "industry": "Cybersecurity",
+    "offering": "Enterprise endpoint protection",
+    "tag": "endpoint-security",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/"
+  },
+  {
+    "name": "Crusoe",
+    "website": "https://docs.crusoe.ai/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.crusoe.ai/compute/virtual-machines/overview/"
+  },
+  {
+    "name": "Cummins",
+    "website": "https://cummins.com/",
+    "sector": "Industrial equipment",
+    "industry": "Industrial power generation",
+    "offering": "Cummins Centum industrial diesel generators",
+    "tag": "industrial-diesel-generator-sets",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.cummins.com/en-apac/generators/products/c1250d6e-c1500d6e-centum-series"
+  },
+  {
+    "name": "CyberLink",
+    "website": "https://cyberlink.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.cyberlink.com/prog/product/main.do?fileName=overview&lang=en_US&param3=8333&productName=photodirector-photo-editing-software-365"
+  },
+  {
+    "name": "DACHSER",
+    "website": "https://dachser.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.dachser.com/en/air-sea-logistics-network-53"
+  },
+  {
+    "name": "Darwinbox",
+    "website": "https://darwinbox.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://newsroom.darwinbox.com/darwinbox-launches-cortex-ai-native-hcm-platform"
+  },
+  {
+    "name": "Databricks",
+    "website": "https://databricks.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.databricks.com/aws/en/sql/"
+  },
+  {
+    "name": "Datadog",
+    "website": "https://www.datadoghq.com/",
+    "sector": "Technology",
+    "industry": "Developer tools",
+    "offering": "Infrastructure and application observability platform",
+    "tag": "observability",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.datadoghq.com/product/"
+  },
+  {
+    "name": "Dayforce",
+    "website": "https://dayforce.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://help.dayforce.com/r/documents/HR-Administration-Guide/Add-and-Update-Employees-in-Dayforce"
+  },
+  {
+    "name": "DBS Bank",
+    "website": "https://dbs.com/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.dbs.com/iwov-resources/pdf/in/DBS%20Deposit%20Policy/2024-08/Comprehensive%20Deposit%20policy%20August%202024.pdf",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Deel",
+    "website": "https://deel.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.deel.com/solutions/hr/"
+  },
+  {
+    "name": "Delhivery",
+    "website": "https://delhivery.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Freight forwarding and intermodal logistics",
+    "offering": "Cross-border freight logistics",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.delhivery.com/uploads/2025/08/Annual_Report_FY25.pdf"
+  },
+  {
+    "name": "Deloitte",
+    "website": "https://deloitte.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed enterprise application services",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.deloitte.com/an/en/services/consulting/services/deloitte-application-management-services.html"
+  },
+  {
+    "name": "Delta Air Lines",
+    "website": "https://www.delta.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.delta.com/flightsearch/book-a-flight"
+  },
+  {
+    "name": "deugro",
+    "website": "https://deugro.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://deugro.com/services/ocean-freight/"
+  },
+  {
+    "name": "DHL Group",
+    "website": "https://dhl.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://group.dhl.com/en/about-us/corporate-divisions/global-forwarding-freight.html"
+  },
+  {
+    "name": "DigitalOcean",
+    "website": "https://digitalocean.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.digitalocean.com/products/droplets"
+  },
+  {
+    "name": "dLocal",
+    "website": "https://dlocal.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.dlocal.com/faqs/"
+  },
+  {
+    "name": "Dollar Bank",
+    "website": "https://dollar.bank/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://dollar.bank/personal/banking/start-smart-banking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "DP World",
+    "website": "https://dpworld.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.dpworld.com/en/supply-chain-solutions/freight-forwarding/ocean"
+  },
+  {
+    "name": "DreamHost",
+    "website": "https://dreamhost.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://help.dreamhost.com/hc/en-us/articles/115001728332-DreamCompute-FAQs"
+  },
+  {
+    "name": "Dremio",
+    "website": "https://dremio.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.dremio.com/wp-content/uploads/2024/01/Data-Warehouse-to-Data-Lakehouse-Migration-Playbook.pdf"
+  },
+  {
+    "name": "DSV",
+    "website": "https://dsv.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.dsv.com/en/our-solutions/modes-of-transport/sea-freight"
+  },
+  {
+    "name": "DXC Technology",
+    "website": "https://dxc.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://dxc.com/solutions/application-services/software-development"
+  },
+  {
+    "name": "DxO",
+    "website": "https://dxo.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.dxo.com/en/dxo-photolab/whats-new/"
+  },
+  {
+    "name": "E2E Networks",
+    "website": "https://e2enetworks.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.e2enetworks.com/gpu-cloud"
+  },
+  {
+    "name": "Easebuzz",
+    "website": "https://easebuzz.in/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://easebuzz.in/pricing/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "EFESO",
+    "website": "https://efeso.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.efeso.com/services/manufacturing/operational-excellence/"
+  },
+  {
+    "name": "Efficy",
+    "website": "https://efficy.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.efficy.com/features/opportunities-management/"
+  },
+  {
+    "name": "Ekart",
+    "website": "https://ekartlogistics.in/",
+    "sector": "Logistics and transportation",
+    "industry": "Parcel logistics",
+    "offering": "Domestic parcel delivery for businesses in India",
+    "tag": "in-domestic-business-parcel",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.ekartlogistics.in/b2c-express",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Elastic",
+    "website": "https://www.elastic.co/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.elastic.co/docs/solutions/search/vector"
+  },
+  {
+    "name": "Emirates",
+    "website": "https://www.emirates.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.emirates.com/in/english/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Employment Hero",
+    "website": "https://employmenthero.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://employmenthero.com/products/"
+  },
+  {
+    "name": "Endava",
+    "website": "https://endava.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.endava.com/capabilities/modern-managed-services/modern-application-management"
+  },
+  {
+    "name": "Enterpret",
+    "website": "https://www.enterpret.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Customer feedback analytics for product teams",
+    "tag": "customer-feedback-analytics",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.enterpret.com/"
+  },
+  {
+    "name": "EPAM Systems",
+    "website": "https://epam.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.epam.com/services/engineering"
+  },
+  {
+    "name": "Equitas Small Finance Bank",
+    "website": "https://equitas.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://equitas.bank.in/strapi-dev/uploads/SOC_Regular_Savings_79dbb9adb8_4a04f56139.pdf",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Ethernet Xpress",
+    "website": "https://expl.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://expl.in/corporate/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Etihad Airways",
+    "website": "https://www.etihad.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.etihad.com/en-in/flights/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Exasol",
+    "website": "https://exasol.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.exasol.com/use-cases/data-warehouse/"
+  },
+  {
+    "name": "EXL",
+    "website": "https://exlservice.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.exlservice.com/services-and-solutions/digital-operations/business-operations"
+  },
+  {
+    "name": "Exoscale",
+    "website": "https://exoscale.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.exoscale.com/compute/"
+  },
+  {
+    "name": "Expeditors",
+    "website": "https://expeditors.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.expeditors.com/services/transportation/ocean"
+  },
+  {
+    "name": "Exposure Software",
+    "website": "https://exposure.software/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://exposure.software/"
+  },
+  {
+    "name": "EY",
+    "website": "https://ey.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed enterprise application services",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.ey.com/en_us/services/managed-services"
+  },
+  {
+    "name": "factoHR",
+    "website": "https://factohr.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://factohr.com/hr-software/"
+  },
+  {
+    "name": "Factorial",
+    "website": "https://factorial.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://factorial.com/employee-data-platform"
+  },
+  {
+    "name": "Fareway",
+    "website": "https://fareway.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.fareway.com/stores",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Fastly",
+    "website": "https://www.fastly.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Content delivery network (CDN) services",
+    "tag": "content-delivery-network",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.fastly.com/products/cdn",
+    "additional_profiles": [
+      {
+        "name": "Fastly",
+        "website": "https://www.fastly.com/",
+        "sector": "Technology",
+        "industry": "Cybersecurity",
+        "offering": "Fastly Next-Gen WAF",
+        "tag": "web-application-firewall",
+        "customer_type": "B2B",
+        "evidence_url": "https://www.fastly.com/products/web-application-api-protection",
+        "buyer_segments": [
+          "web application operators",
+          "enterprise security teams"
+        ],
+        "use_cases": [
+          "HTTP threat blocking",
+          "edge deployment"
+        ],
+        "geography": []
+      }
+    ]
+  },
+  {
+    "name": "Federal Bank",
+    "website": "https://federal.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.federal.bank.in/savings-accounts",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "FedEx",
+    "website": "https://fedex.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.fedex.com/en-us/logistics/ocean-freight-forwarding.html"
+  },
+  {
+    "name": "Fifth Third Bank",
+    "website": "https://53.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.53.com/content/fifth-third/en/personal-banking/bank/checking-accounts/express-banking.html",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Figma",
+    "website": "https://www.figma.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Collaborative digital design and prototyping",
+    "tag": "collaborative-design",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.figma.com/design/"
+  },
+  {
+    "name": "Firebolt",
+    "website": "https://firebolt.io/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.firebolt.io/"
+  },
+  {
+    "name": "First Citizens Bank",
+    "website": "https://firstcitizens.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.firstcitizens.com/personal/checking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "First Financial Bank",
+    "website": "https://bankatfirst.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.bankatfirst.com/personal/bank/checking.html",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Fiserv",
+    "website": "https://fiserv.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.fiserv.com/"
+  },
+  {
+    "name": "Fivetran",
+    "website": "https://www.fivetran.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Automated data movement and integration",
+    "tag": "data-integration",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.fivetran.com/"
+  },
+  {
+    "name": "Flagstar Bank",
+    "website": "https://flagstar.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.flagstar.com/personal/bank/checking/flagstar-one-checking.html",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Flexport",
+    "website": "https://flexport.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.flexport.com/products/ocean-freight/"
+  },
+  {
+    "name": "flydubai",
+    "website": "https://www.flydubai.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.flydubai.com/en-in/flights/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Fortinet",
+    "website": "https://www.fortinet.com/",
+    "sector": "Technology",
+    "industry": "Cybersecurity",
+    "offering": "Enterprise endpoint protection",
+    "tag": "endpoint-security",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.fortinet.com/products/endpoint-security/forticlient"
+  },
+  {
+    "name": "Fotor",
+    "website": "https://fotor.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.fotor.com/"
+  },
+  {
+    "name": "FPT Software",
+    "website": "https://fptsoftware.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://fptsoftware.com/services/it-services/application-services"
+  },
+  {
+    "name": "Freshworks",
+    "website": "https://freshworks.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.freshworks.com/crm/sales/"
+  },
+  {
+    "name": "FTI Consulting",
+    "website": "https://fticonsulting.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.fticonsulting.com/australia/services/business-transformation"
+  },
+  {
+    "name": "Fujitsu",
+    "website": "https://global.fujitsu/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed enterprise application services",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://global.fujitsu/en-us/capabilities/business-applications/application-development-management"
+  },
+  {
+    "name": "Fulton Bank",
+    "website": "https://fultonbank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.fultonbank.com/Personal/Banking/Checking/Xpress-Account",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "FusionNet",
+    "website": "https://stage.fusionnet.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://stage.fusionnet.in/business.php",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Gcore",
+    "website": "https://gcore.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://gcore.com/cloud/virtual-machines"
+  },
+  {
+    "name": "GE Aerospace",
+    "website": "https://geaerospace.com/",
+    "sector": "Aerospace and power systems",
+    "industry": "Aerospace propulsion",
+    "offering": "GEnx widebody aircraft engines",
+    "tag": "widebody-aircraft-engines",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.geaerospace.com/commercial/aircraft-engines/genx"
+  },
+  {
+    "name": "Gebrüder Weiss",
+    "website": "https://gw-world.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.gw-world.com/solutions/transport/sea-freight"
+  },
+  {
+    "name": "Generac",
+    "website": "https://generac.com/",
+    "sector": "Industrial equipment",
+    "industry": "Industrial power generation",
+    "offering": "Generac industrial diesel standby generators",
+    "tag": "industrial-diesel-generator-sets",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.generac.com/industrial-products/stationary-generators/stationary-generator-3000kw-diesel-87-5l/"
+  },
+  {
+    "name": "Genpact",
+    "website": "https://genpact.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed enterprise application services",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.genpact.com/case-studies/operational-excellence-for-a-global-beverage-brand-with-dynamics-365-ams"
+  },
+  {
+    "name": "GEODIS",
+    "website": "https://geodis.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://geodis.com/transport-services/ocean-freight"
+  },
+  {
+    "name": "Giant Eagle",
+    "website": "https://gianteagle.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.gianteagle.com/everyday-savings",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Globant",
+    "website": "https://globant.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://now.globant.com/en/software-development-service/"
+  },
+  {
+    "name": "GMI Cloud",
+    "website": "https://gmicloud.ai/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.gmicloud.ai/en/gpus"
+  },
+  {
+    "name": "GoCardless",
+    "website": "https://gocardless.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://gocardless.com/"
+  },
+  {
+    "name": "Google Cloud",
+    "website": "https://cloud.google.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://cloud.google.com/products/compute"
+  },
+  {
+    "name": "Grafana Labs",
+    "website": "https://grafana.com/",
+    "sector": "Technology",
+    "industry": "Developer tools",
+    "offering": "Infrastructure and application observability platform",
+    "tag": "observability",
+    "customer_type": "B2B",
+    "evidence_url": "https://grafana.com/products/cloud/"
+  },
+  {
+    "name": "Grant Thornton",
+    "website": "https://grantthornton.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://grantthornton.com/services/advisory-services/business-consulting/operations-and-performance"
+  },
+  {
+    "name": "Greaves Electric Mobility",
+    "website": "https://greaveselectricmobility.com/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "Ampere Nexus electric scooters",
+    "tag": "electric-scooters",
+    "customer_type": "B2C",
+    "evidence_url": "https://greaveselectricmobility.com/ampere-vehicles",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "greytHR",
+    "website": "https://greythr.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.greythr.com/help-admin/core-hr/"
+  },
+  {
+    "name": "Grocery Outlet",
+    "website": "https://shop.groceryoutlet.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://shop.groceryoutlet.com/store/grocery-outlet/storefront?return_to=%2Fhelp%2Fsection%2F507104353%2F3652509584",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "H Mart",
+    "website": "https://sameday.hmart.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://sameday.hmart.com/store/hmart/storefront?return_to=%2Fhelp%2Fsection%2F360007797992",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "H-E-B",
+    "website": "https://heb.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.heb.com/product.jsp?productId=1610274",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Hapag-Lloyd",
+    "website": "https://hapag-lloyd.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Freight forwarding and intermodal logistics",
+    "offering": "Cross-border freight logistics",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.hapag-lloyd.com/en/online-business/digital-insights-dock/insights/2025/09/intermodal-and-multimodal-transport-from-ocean-to-inland.html"
+  },
+  {
+    "name": "Happiest Minds Technologies",
+    "website": "https://happiestminds.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.happiestminds.com/services/application-maintenance-support-ams/"
+  },
+  {
+    "name": "HCLTech",
+    "website": "https://hcltech.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.hcltech.com/en-us/application-development-services"
+  },
+  {
+    "name": "HDFC Bank",
+    "website": "https://hdfcbank.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://smartgateway.hdfcbank.com/docs/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Helcim",
+    "website": "https://helcim.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.helcim.com/ach-payment-processing/"
+  },
+  {
+    "name": "Hellmann Worldwide Logistics",
+    "website": "https://hellmann.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.hellmann.com/en/products/seafreight"
+  },
+  {
+    "name": "Hero MotoCorp",
+    "website": "https://heromotocorp.com/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "VIDA VX2 electric scooters",
+    "tag": "electric-scooters",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/press-releases/2025/november-pdf/hero_motocorp_expands_vida_evooter_vx2_line_upwith_new_3_4_kwh_variant_further_strengthening_its_electric_mobility_portfolio_10112025.pdf",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Hetzner",
+    "website": "https://hetzner.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.hetzner.com/cloud/"
+  },
+  {
+    "name": "Hexaware Technologies",
+    "website": "https://hexaware.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed enterprise application services",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://hexaware.com/wp-content/uploads/2023/11/NextGen-Application-Managed-Services-saves-1.6M-over-3-years-for-a-leading-US-based-employee-benefits-company.pdf"
+  },
+  {
+    "name": "HiBob",
+    "website": "https://hibob.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.hibob.com/platform/core/"
+  },
+  {
+    "name": "Honda Motor",
+    "website": "https://global.honda/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "Honda Activa e: and QC1 electric scooters",
+    "tag": "electric-scooters",
+    "customer_type": "B2C",
+    "evidence_url": "https://global.honda/en/newsroom/news/2024/c241127aeng.html?from=motorcycle",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Hostinger",
+    "website": "https://hostinger.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.hostinger.com/support/6988144-what-is-kvm-virtualization-at-hostinger/"
+  },
+  {
+    "name": "HR Cloud",
+    "website": "https://hrcloud.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.hrcloud.com/platform"
+  },
+  {
+    "name": "HROne",
+    "website": "https://hrone.cloud/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://hrone.cloud/pricing/"
+  },
+  {
+    "name": "HSBC",
+    "website": "https://hsbc.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.hsbc.bank.in/accounts/products/savings/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Huawei Cloud",
+    "website": "https://huaweicloud.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.huaweicloud.com/intl/en-us/product/ecs.html"
+  },
+  {
+    "name": "HubSpot",
+    "website": "https://hubspot.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.hubspot.com/products/sales?product=crm"
+  },
+  {
+    "name": "Huntington Bank",
+    "website": "https://huntington.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.huntington.com/Personal/checking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Huron",
+    "website": "https://huronconsultinggroup.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.huronconsultinggroup.com/en/services/operations-performance-improvement"
+  },
+  {
+    "name": "Hy-Vee",
+    "website": "https://hy-vee.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.hy-vee.com/stores/detail.aspx?sc=1296",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Hyperstack",
+    "website": "https://hyperstack.cloud/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.hyperstack.cloud/"
+  },
+  {
+    "name": "I-ON",
+    "website": "https://i-on.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://i-on.in/business/corporate-isp/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "IBM",
+    "website": "https://ibm.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.ibm.com/products/virtual-servers"
+  },
+  {
+    "name": "ICICI Bank",
+    "website": "https://icici.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.icici.bank.in/personal-banking/accounts/savings-account/savings-account-faqs",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "IDFC FIRST Bank",
+    "website": "https://idfcfirst.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.idfcfirst.bank.in/personal-banking/accounts/savings-account/monthly-interest-credit-faqs",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "India Post",
+    "website": "https://indiapost.gov.in/",
+    "sector": "Logistics and transportation",
+    "industry": "Parcel logistics",
+    "offering": "Domestic parcel delivery for businesses in India",
+    "tag": "in-domestic-business-parcel",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.indiapost.gov.in/mail%26Parcel/mailproducts/premiumservices/businessparcel",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Indian Bank",
+    "website": "https://indianbank.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://indianbank.bank.in/en/web/guest/savings-bank-a/c",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Indian Overseas Bank",
+    "website": "https://iob.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.iob.in/upload/Saving%20Bank%20Rules.pdf",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "IndusInd Bank",
+    "website": "https://indusind.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.indusind.bank.in/in/en/personal/accounts/saving-account.html",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Ingles Markets",
+    "website": "https://shop.ingles-markets.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://shop.ingles-markets.com/stores/ingles-markets-77",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Insightly",
+    "website": "https://insightly.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.insightly.com/pricing-plans/?plan=crm"
+  },
+  {
+    "name": "Instamojo",
+    "website": "https://instamojo.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.instamojo.com/payment-gateway/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Intech Online",
+    "website": "https://intechonline.net/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.intechonline.net/corporate-bandwidth.php",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Intel",
+    "website": "http://www.intel.com",
+    "sector": "Technology",
+    "industry": "Data center semiconductors",
+    "offering": "Data center AI accelerator hardware",
+    "tag": "data-center-ai-accelerators",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html"
+  },
+  {
+    "name": "Interglobo",
+    "website": "https://interglobo.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.interglobo.com/"
+  },
+  {
+    "name": "IONOS",
+    "website": "https://cloud.ionos.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://cloud.ionos.com/compute"
+  },
+  {
+    "name": "isolved",
+    "website": "https://isolvedhcm.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.isolvedhcm.com/about/our-purpose"
+  },
+  {
+    "name": "ITC Infotech",
+    "website": "https://itcinfotech.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed enterprise application services",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.itcinfotech.com/services-details-2/"
+  },
+  {
+    "name": "JPMorgan Chase",
+    "website": "https://chase.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://chase.com/securebanking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Kamatera",
+    "website": "https://kamatera.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.kamatera.com/products/cloud-servers/"
+  },
+  {
+    "name": "Karur Vysya Bank",
+    "website": "https://kvb.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.kvb.bank.in/personal/accounts/savings-account/regular-savings/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Keap",
+    "website": "https://keap.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://keap.com/compare"
+  },
+  {
+    "name": "Kearney",
+    "website": "https://middle-east.kearney.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.middle-east.kearney.com/service/operations-performance/"
+  },
+  {
+    "name": "Keka",
+    "website": "https://keka.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.keka.com/pricing"
+  },
+  {
+    "name": "Kerry Indev Logistics",
+    "website": "https://kerryindev.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Freight forwarding and intermodal logistics",
+    "offering": "Cross-border freight logistics",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.kerryindev.com/wp-content/uploads/2023/04/kilpl_corporate-presentation_feb-2023.pdf"
+  },
+  {
+    "name": "KeyBank",
+    "website": "https://key.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.key.com/personal/checking/key-bank-hassle-free-account.jsp",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Kinetica",
+    "website": "https://kinetica.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://legacydocs.kinetica.com/latest/overview/"
+  },
+  {
+    "name": "Kintetsu World Express",
+    "website": "https://kwe.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.kwe.com/local/japan/en/services/"
+  },
+  {
+    "name": "KLM",
+    "website": "https://www.klm.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.klm.com/en-us/flights",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Kotak Mahindra Bank",
+    "website": "https://kotak.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.kotak.bank.in/en/personal-banking/accounts/savings-account.html",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "KPMG",
+    "website": "https://kpmg.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed enterprise application services",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://kpmg.com/us/en/capabilities-services/advisory-services/kpmg-managed-services.html"
+  },
+  {
+    "name": "Kroger",
+    "website": "https://kroger.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.kroger.com/d/produce",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Kuehne+Nagel",
+    "website": "https://kuehne-nagel.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.kuehne-nagel.com/services/sea-freight"
+  },
+  {
+    "name": "Kyndryl",
+    "website": "https://kyndryl.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.kyndryl.com/us/en/services/applications/application-management"
+  },
+  {
+    "name": "Lambda",
+    "website": "https://docs.lambda.ai/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.lambda.ai/on-demand-cloud/overview/"
+  },
+  {
+    "name": "LanceDB",
+    "website": "https://lancedb.com/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.lancedb.com/"
+  },
+  {
+    "name": "Latitude.sh",
+    "website": "https://latitude.sh/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.latitude.sh/pricing?computeTab=gpu-vms"
+  },
+  {
+    "name": "LeadSquared",
+    "website": "https://leadsquared.com/",
+    "sector": "Technology",
+    "industry": "Enterprise software",
+    "offering": "Customer relationship management",
+    "tag": "crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.leadsquared.com/"
+  },
+  {
+    "name": "Leaseweb",
+    "website": "https://leaseweb.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.leaseweb.com/en/Public-Cloud/c/public-cloud"
+  },
+  {
+    "name": "Less Annoying CRM",
+    "website": "https://lessannoyingcrm.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://lessannoyingcrm.com/industry/sales"
+  },
+  {
+    "name": "Lidl",
+    "website": "https://lidl.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.lidl.com/s/en-US/stores/commack/e-jericho-turnpike-210/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "LOGISTEED",
+    "website": "https://logisteed.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Freight forwarding and intermodal logistics",
+    "offering": "Cross-border freight logistics",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.logisteed.com/en/service/forwarding/our/"
+  },
+  {
+    "name": "Lufthansa",
+    "website": "https://www.lufthansa.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.lufthansa.com/lhg/in/en",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "M&T Bank",
+    "website": "https://www3.mtb.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www3.mtb.com/personal/personal-banking/checking-accounts-mandt-bank/myway-banking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Mach1 Broadband",
+    "website": "https://mach1broadband.com/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://mach1broadband.com/internet-leased-line",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Maersk",
+    "website": "https://maersk.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://delivers.maersk.com/services/global-transportation/"
+  },
+  {
+    "name": "Mahindra Logistics",
+    "website": "https://mahindralogistics.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://mahindralogistics.com/freight-forwarding-solutions/ocean-freight/"
+  },
+  {
+    "name": "Mainfreight",
+    "website": "https://mainfreight.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.mainfreight.com/services/air-and-ocean"
+  },
+  {
+    "name": "Marqo",
+    "website": "https://docs.marqo.ai/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.marqo.ai/home/ai-search/"
+  },
+  {
+    "name": "Matter",
+    "website": "https://matter.in/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "Matter AERA electric motorcycles",
+    "tag": "electric-motorcycles",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.matter.in/motorbike",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "McKinsey & Company",
+    "website": "https://mckinsey.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.mckinsey.com/capabilities/operations/how-we-help-clients"
+  },
+  {
+    "name": "Meijer",
+    "website": "https://meijer.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.meijer.com/shopping/collections/juicing-produce",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Meitu",
+    "website": "https://pc.meitu.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://pc.meitu.com/en/pc"
+  },
+  {
+    "name": "Microscan",
+    "website": "https://microscan.co.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.microscan.co.in/industries-it-ites",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Microsoft",
+    "website": "https://microsoft.com/",
+    "sector": "Technology",
+    "industry": "Cybersecurity",
+    "offering": "Enterprise identity and access management",
+    "tag": "identity-access-management",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id"
+  },
+  {
+    "name": "Miebach",
+    "website": "https://miebach.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.miebach.com/us/en/news-and-resources/news-and-publications/2026/global-miebach-named-a-leader-in-gartner-magic-quadrant-for-specialist-supply-chain-strategy-planning-and-operations-consulting"
+  },
+  {
+    "name": "Miro",
+    "website": "https://miro.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Digital visual collaboration workspace",
+    "tag": "visual-collaboration",
+    "customer_type": "B2B",
+    "evidence_url": "https://miro.com/"
+  },
+  {
+    "name": "MoEngage",
+    "website": "https://www.moengage.com/",
+    "sector": "Technology",
+    "industry": "Marketing software",
+    "offering": "Customer engagement and journey orchestration platform",
+    "tag": "customer-engagement",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.moengage.com/"
+  },
+  {
+    "name": "Mollie",
+    "website": "https://mollie.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.mollie.com/payments"
+  },
+  {
+    "name": "Monday.com",
+    "website": "https://monday.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Collaborative project and work management software",
+    "tag": "work-management",
+    "customer_type": "B2B",
+    "evidence_url": "https://monday.com/"
+  },
+  {
+    "name": "MongoDB",
+    "website": "http://www.mongodb.com",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.mongodb.com/docs/vector-search/"
+  },
+  {
+    "name": "MotherDuck",
+    "website": "https://motherduck.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://motherduck.com/product/"
+  },
+  {
+    "name": "Movavi",
+    "website": "https://movavi.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.movavi.com/photo-editor/buynow.html"
+  },
+  {
+    "name": "Mphasis",
+    "website": "https://mphasis.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.mphasis.com/home/services/application-services/application-management-services.html"
+  },
+  {
+    "name": "MSC Mediterranean Shipping Company",
+    "website": "https://msc.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Freight forwarding and intermodal logistics",
+    "offering": "Cross-border freight logistics",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.msc.com/solutions"
+  },
+  {
+    "name": "Nagarro",
+    "website": "https://nagarro.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.nagarro.com/en/services/ams"
+  },
+  {
+    "name": "Namely",
+    "website": "https://namely.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://namely.com/lp/namely-hris/"
+  },
+  {
+    "name": "Nebius",
+    "website": "https://nebius.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://nebius.com/prices"
+  },
+  {
+    "name": "Neo4j",
+    "website": "https://neo4j.com/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://neo4j.com/docs/cypher-manual/current/indexes/search-indexes/"
+  },
+  {
+    "name": "netcup",
+    "website": "https://netcup.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.netcup.com/en/server/vps"
+  },
+  {
+    "name": "Netplus Broadband",
+    "website": "https://netplus.co.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.netplus.co.in/enterprise",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "New Seasons Market",
+    "website": "https://newseasonsmarket.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.newseasonsmarket.com/?bmv3c=886636",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Nextra Communications",
+    "website": "https://nextracommunications.com/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.nextracommunications.com/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Nimble",
+    "website": "https://nimble.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.nimble.com/sales-crm-for-small-business/"
+  },
+  {
+    "name": "Nippon Express",
+    "website": "https://nipponexpress.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.nipponexpress.com/service/transportation/ocean/"
+  },
+  {
+    "name": "North Highland",
+    "website": "https://northhighland.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://northhighland.com/services/org-and-ops"
+  },
+  {
+    "name": "Nscale",
+    "website": "https://nscale.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.nscale.com/ai-infrastructure"
+  },
+  {
+    "name": "NTT DATA",
+    "website": "https://nttdata.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.nttdata.com/global/en/services/adm"
+  },
+  {
+    "name": "Nuvei",
+    "website": "https://nuvei.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.nuvei.com/api/v2/main/docs/introduction/"
+  },
+  {
+    "name": "NVIDIA",
+    "website": "http://www.nvidia.com",
+    "sector": "Technology",
+    "industry": "Data center semiconductors",
+    "offering": "Data center AI accelerator hardware",
+    "tag": "data-center-ai-accelerators",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.nvidia.com/en-us/data-center/h200/"
+  },
+  {
+    "name": "Oben Electric",
+    "website": "https://obenelectric.com/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "Oben Rorr electric motorcycles",
+    "tag": "electric-motorcycles",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.obenelectric.com/rorr-evo",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "OceanBase",
+    "website": "https://docs.oceanbase.com/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.oceanbase.com/oceanseek"
+  },
+  {
+    "name": "Ocient",
+    "website": "https://ocient.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://ocient.com/core-data-warehouse/"
+  },
+  {
+    "name": "Odoo",
+    "website": "https://odoo.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.odoo.com/documentation/master/applications/sales/crm/performance/win_loss.html"
+  },
+  {
+    "name": "Okinawa Autotech",
+    "website": "https://okinawascooters.com/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "Okinawa Praisepro and OKHI-90 electric scooters",
+    "tag": "electric-scooters",
+    "customer_type": "B2C",
+    "evidence_url": "https://okinawascooters.com/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Okta",
+    "website": "https://www.okta.com/",
+    "sector": "Technology",
+    "industry": "Cybersecurity",
+    "offering": "Enterprise identity and access management",
+    "tag": "identity-access-management",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.okta.com/products/single-sign-on-workforce-identity/"
+  },
+  {
+    "name": "Old National Bank",
+    "website": "https://oldnational.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.oldnational.com/personal/bank/checking/onb-ez-access",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Oliver Wyman",
+    "website": "https://oliverwyman.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.oliverwyman.com/en-ca/our-expertise/capabilities/operations.html"
+  },
+  {
+    "name": "ON1",
+    "website": "https://on1.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.on1.com/products/photo-raw/"
+  },
+  {
+    "name": "One Broadband",
+    "website": "https://onebusiness.onebroadband.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://onebusiness.onebroadband.in/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "OpenAI",
+    "website": "https://openai.com/",
+    "sector": "Technology",
+    "industry": "AI platforms",
+    "offering": "Enterprise generative language model platform",
+    "tag": "enterprise-llm-platform",
+    "customer_type": "B2B",
+    "evidence_url": "https://openai.com/api/"
+  },
+  {
+    "name": "OpenText",
+    "website": "https://opentext.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://community.opentext.com/data-analytics/analytics-db"
+  },
+  {
+    "name": "Oracle",
+    "website": "https://oracle.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/instances.htm"
+  },
+  {
+    "name": "OVHcloud",
+    "website": "https://ovhcloud.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.ovhcloud.com/en/public-cloud/prices/"
+  },
+  {
+    "name": "PA Consulting",
+    "website": "https://paconsulting.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.paconsulting.com/services/improve-organisational-performance/performance-improvement"
+  },
+  {
+    "name": "Palo Alto Networks",
+    "website": "https://www.paloaltonetworks.com/",
+    "sector": "Technology",
+    "industry": "Cybersecurity",
+    "offering": "Enterprise endpoint protection",
+    "tag": "endpoint-security",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.paloaltonetworks.com/cortex/cortex-xdr"
+  },
+  {
+    "name": "Park National Bank",
+    "website": "https://parknationalbank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://parknationalbank.com/safe-start-checking/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Paychex",
+    "website": "https://paychex.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.paychex.com/video/paychex-flex-platform-demo"
+  },
+  {
+    "name": "Paycom",
+    "website": "https://paycom.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://ca.paycom.com/software/hr-management/"
+  },
+  {
+    "name": "Paylocity",
+    "website": "https://paylocity.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.paylocity.com/products/hr/"
+  },
+  {
+    "name": "PayPal",
+    "website": "https://paypal.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://developer.paypal.com/api/nvp-soap/payflow/payflow-gateway/"
+  },
+  {
+    "name": "Paytm",
+    "website": "https://paytm.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://business.paytm.com/support/how-can-i-start-collecting-payments-on-my-website-and-mobile-app-with-paytm-payment-gateway",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "PayU India",
+    "website": "https://payu.in/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://payu.in/payment-gateway/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "peopleHum",
+    "website": "https://peoplehum.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.peoplehum.com/global/lebanon"
+  },
+  {
+    "name": "PeopleStrong",
+    "website": "https://peoplestrong.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.peoplestrong.com/"
+  },
+  {
+    "name": "Persistent Systems",
+    "website": "https://persistent.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.persistent.com/services/application-development-and-management/"
+  },
+  {
+    "name": "Personio",
+    "website": "https://personio.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.personio.com/product/core-hr-software/"
+  },
+  {
+    "name": "PhonePe",
+    "website": "https://phonepe.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://business.phonepe.com/payment-gateway",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Photopea",
+    "website": "https://photopea.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.photopea.com/learn/layers"
+  },
+  {
+    "name": "Picsart",
+    "website": "https://picsart.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://picsart.com/image-to-layers/"
+  },
+  {
+    "name": "Pine Labs",
+    "website": "https://pinelabs.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.pinelabs.com/online-payment-gateway",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Pinecone",
+    "website": "https://pinecone.io/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.pinecone.io/product/"
+  },
+  {
+    "name": "Ping Identity",
+    "website": "https://www.pingidentity.com/",
+    "sector": "Technology",
+    "industry": "Cybersecurity",
+    "offering": "Enterprise identity and access management",
+    "tag": "identity-access-management",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.pingidentity.com/en.html"
+  },
+  {
+    "name": "Pipedrive",
+    "website": "https://pipedrive.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.pipedrive.com/"
+  },
+  {
+    "name": "Pixlr",
+    "website": "https://pixlr.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://pixlr.com/editor/"
+  },
+  {
+    "name": "PNC Bank",
+    "website": "https://pnc.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.pnc.com/simplechecking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Polarr",
+    "website": "https://polarr.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.polarr.com/web/?trk=products_details_guest_secondary_call_to_action"
+  },
+  {
+    "name": "Postman",
+    "website": "https://www.postman.com/",
+    "sector": "Technology",
+    "industry": "Developer tools",
+    "offering": "API development and engineering platform",
+    "tag": "api-development",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.postman.com/product/"
+  },
+  {
+    "name": "Protiviti",
+    "website": "https://protiviti.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.protiviti.com/uk-en/operations-consulting"
+  },
+  {
+    "name": "Proudfoot",
+    "website": "https://proudfoot.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://proudfoot.com/operations/"
+  },
+  {
+    "name": "Publix",
+    "website": "https://publix.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.publix.com/pages/asheville-tourism",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Punjab & Sind Bank",
+    "website": "https://punjabandsind.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.punjabandsind.bank.in/content/saving-account",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Punjab National Bank",
+    "website": "https://pnb.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://pnb.bank.in/saving.aspx",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "PwC",
+    "website": "https://pwc.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed enterprise application services",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.pwc.com/us/en/services/managed-services/technology/application-evolution.html"
+  },
+  {
+    "name": "Qatar Airways",
+    "website": "https://www.qatarairways.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.qatarairways.com/en-in/homepage.html/Book",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Qdrant",
+    "website": "https://qdrant.tech/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://qdrant.tech/documentation/cloud/"
+  },
+  {
+    "name": "Rackspace Technology",
+    "website": "https://rackspace.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://spot.rackspace.com/docs/en/virtual-machines"
+  },
+  {
+    "name": "RailTel",
+    "website": "https://railtel.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.railtel.in/our-expertise/leased-line.html",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Raley's",
+    "website": "https://raleys.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.raleys.com/?os=__",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Ramco Systems",
+    "website": "https://ramco.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.ramco.com/resources/case-study/payroll/madura-fashion-lifestyle-weaves-growth-with-ramco-hcm"
+  },
+  {
+    "name": "Rapyd",
+    "website": "https://rapyd.net/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.rapyd.net/products/payments/gateway/"
+  },
+  {
+    "name": "RBL Bank",
+    "website": "https://rbl.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.rbl.bank.in/personal-banking/accounts/savings-accounts/digital-savings-account-prime",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Recurly",
+    "website": "https://recurly.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Subscription billing and monetization software",
+    "tag": "subscription-billing",
+    "customer_type": "B2B",
+    "evidence_url": "https://recurly.com/"
+  },
+  {
+    "name": "Redis",
+    "website": "https://redis.io/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://redis.io/docs/latest/develop/ai/redisvl/concepts/search-and-indexing/"
+  },
+  {
+    "name": "Redwood Software",
+    "website": "https://www.redwood.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Enterprise business process automation",
+    "tag": "business-process-automation",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.redwood.com/"
+  },
+  {
+    "name": "Rehlko",
+    "website": "https://rehlko.com/",
+    "sector": "Industrial equipment",
+    "industry": "Industrial power generation",
+    "offering": "Rehlko industrial diesel backup generators",
+    "tag": "industrial-diesel-generator-sets",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.powersystems.rehlko.com/diesel"
+  },
+  {
+    "name": "Revolt Motors",
+    "website": "https://revoltmotors.com/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "Revolt RV400 electric motorcycles",
+    "tag": "electric-motorcycles",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.revoltmotors.com/rv400",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Rhenus Logistics",
+    "website": "https://rhenus.group/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.rhenus.group/in/en/ocean-freight/"
+  },
+  {
+    "name": "Rippling",
+    "website": "https://rippling.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.rippling.com/products/hr/hris"
+  },
+  {
+    "name": "River",
+    "website": "https://rideriver.com/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "River Indie electric scooters",
+    "tag": "electric-scooters",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.rideriver.com/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Roland Berger",
+    "website": "https://rolandberger.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.rolandberger.com/en/Expertise/Solutions/Achieve-optimum-performance-through-operational-efficiency.html"
+  },
+  {
+    "name": "RSM International",
+    "website": "https://rsm.global/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.rsm.global/kuwait/kuwait/service/business-advisory-services"
+  },
+  {
+    "name": "RTX Corporation",
+    "website": "https://rtx.com/",
+    "sector": "Aerospace and power systems",
+    "industry": "Aerospace propulsion",
+    "offering": "Pratt & Whitney PW4000 widebody aircraft engines",
+    "tag": "widebody-aircraft-engines",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.rtx.com/en/prattwhitney/products/commercial-engines/pw4000-94"
+  },
+  {
+    "name": "Runpod",
+    "website": "https://runpod.io/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.runpod.io/pricing?sid=a35e4537-4f0e-48dd-8a45-2dbe0ba32cfa"
+  },
+  {
+    "name": "Sage",
+    "website": "https://sage.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.sage.com/en-us/products/sage-crm/sales/"
+  },
+  {
+    "name": "Salesforce",
+    "website": "https://salesforce.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.salesforce.com/sales/cloud/"
+  },
+  {
+    "name": "Salesmate",
+    "website": "https://salesmate.io/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.salesmate.io/simple-crm/"
+  },
+  {
+    "name": "Santander Bank US",
+    "website": "https://santanderbank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.santanderbank.com/personal/checking/essential-checking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "SAP",
+    "website": "https://sap.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.sap.com/datasphere"
+  },
+  {
+    "name": "Sauce Labs",
+    "website": "https://saucelabs.com/",
+    "sector": "Technology",
+    "industry": "Developer tools",
+    "offering": "Cloud browser and application test automation",
+    "tag": "software-test-automation",
+    "customer_type": "B2B",
+    "evidence_url": "https://saucelabs.com/"
+  },
+  {
+    "name": "Save Mart",
+    "website": "https://shop.savemart.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://shop.savemart.com/store/savemart/products/75054-fresh-express-lettuce-shreds-8-oz",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Scaleway",
+    "website": "https://scaleway.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.scaleway.com/en/virtual-instances/"
+  },
+  {
+    "name": "Scan Global Logistics",
+    "website": "https://scangl.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.scangl.com/services/ocean-freight/"
+  },
+  {
+    "name": "Schnucks",
+    "website": "https://schnucks.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://schnucks.com/locations/742",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Scoot",
+    "website": "https://www.flyscoot.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.flyscoot.com/flights/en-in/flights-from-india",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "SEKO Logistics",
+    "website": "https://sekologistics.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.sekologistics.com/en/services/freight-forwarding/ocean-freight-forwarding/"
+  },
+  {
+    "name": "SentinelOne",
+    "website": "https://www.sentinelone.com/",
+    "sector": "Technology",
+    "industry": "Cybersecurity",
+    "offering": "Enterprise endpoint protection",
+    "tag": "endpoint-security",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.sentinelone.com/platform/"
+  },
+  {
+    "name": "Servers.com",
+    "website": "https://servers.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.servers.com/products/cloud-servers"
+  },
+  {
+    "name": "ServiceNow",
+    "website": "https://servicenow.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.servicenow.com/docs/r/order-management/opportunity-management.html"
+  },
+  {
+    "name": "Sesterce",
+    "website": "https://cloud.sesterce.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://cloud.sesterce.com/compute"
+  },
+  {
+    "name": "Shadowfax",
+    "website": "https://shadowfax.in/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Express parcel delivery",
+    "tag": "1.0.0-pilot/mobility_courier",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.shadowfax.in/"
+  },
+  {
+    "name": "Shipco Transport",
+    "website": "https://shipco.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.shipco.com/ocean-freight/ict"
+  },
+  {
+    "name": "Shree Maruti",
+    "website": "https://shreemaruti.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Parcel logistics",
+    "offering": "Domestic parcel delivery for businesses in India",
+    "tag": "in-domestic-business-parcel",
+    "customer_type": "B2B",
+    "evidence_url": "https://shreemaruti.com/innofulfill/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Sify Technologies",
+    "website": "https://sifytechnologies.com/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.sifytechnologies.com/investors/wp-content/uploads/2025/07/Sify_Form_20-F_FY_2024-25.pdf",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Sikka Broadband",
+    "website": "https://sikkanet.com/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.sikkanet.com/leased-line.aspx",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Simple Energy",
+    "website": "https://simpleenergy.in/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "Simple One electric scooters",
+    "tag": "electric-scooters",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.simpleenergy.in/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Singapore Airlines",
+    "website": "https://singaporeair.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.singaporeair.com/en_UK/in/home/"
+  },
+  {
+    "name": "SingleStore",
+    "website": "https://singlestore.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.singlestore.com/"
+  },
+  {
+    "name": "Skrill",
+    "website": "https://skrill.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.skrill.com/en/business/shopping-carts/"
+  },
+  {
+    "name": "Skylum",
+    "website": "https://support.skylum.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://support.skylum.com/editing-tools"
+  },
+  {
+    "name": "Smartsheet",
+    "website": "https://www.smartsheet.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Collaborative project and work management software",
+    "tag": "work-management",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.smartsheet.com/"
+  },
+  {
+    "name": "Sonata Software",
+    "website": "https://sonata-software.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.sonata-software.com/platformation-services/application-management-services"
+  },
+  {
+    "name": "Sophos",
+    "website": "https://www.sophos.com/",
+    "sector": "Technology",
+    "industry": "Cybersecurity",
+    "offering": "Enterprise endpoint protection",
+    "tag": "endpoint-security",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.sophos.com/en-us/products/endpoint-security"
+  },
+  {
+    "name": "Sopra Steria",
+    "website": "https://soprasteria.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.soprasteria.com/services/systems-integration/smart-application-management"
+  },
+  {
+    "name": "South Indian Bank",
+    "website": "https://southindianbank.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.southindianbank.bank.in/personal/accounts-and-deposits/savings-account",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Spectra",
+    "website": "https://spectra.co/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.spectra.co/connectivity/internet-leased-line-connection-in-mumbai",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Speednet",
+    "website": "https://speednetonline.com/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://speednetonline.com/services",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "SpiceJet",
+    "website": "https://spicejet.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.spicejet.com/"
+  },
+  {
+    "name": "Sprouts Farmers Market",
+    "website": "https://shop.sprouts.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://shop.sprouts.com/store/sprouts/pages/sprouts-brand",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Square",
+    "website": "https://squareup.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://squareup.com/us/en/payments",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "STACKIT",
+    "website": "https://stackit.de/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.stackit.de/en/general-terms-and-conditions/service-certificates/stackit-compute-engine/"
+  },
+  {
+    "name": "Standard Chartered",
+    "website": "https://sc.com/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.sc.com/in/deposits/supervalue-account/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Starburst",
+    "website": "https://starburst.io/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.starburst.io/starburst-galaxy/"
+  },
+  {
+    "name": "State Bank of India",
+    "website": "https://sbi.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://sbi.bank.in/web/personal-banking/accounts/saving-account/savings-bank-account",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Stripe",
+    "website": "https://stripe.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://stripe.com/in/payments"
+  },
+  {
+    "name": "SugarCRM",
+    "website": "https://sugarcrm.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.sugarcrm.com/"
+  },
+  {
+    "name": "Supabase",
+    "website": "https://supabase.com/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://supabase.com/docs/guides/ai/vector-indexes"
+  },
+  {
+    "name": "SuperOffice",
+    "website": "https://superoffice.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.superoffice.com/crm/sales"
+  },
+  {
+    "name": "Suryoday Small Finance Bank",
+    "website": "https://suryoday.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://suryoday.bank.in/account/savings",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Suzuki Motorcycle India",
+    "website": "https://suzukimotorcycle.co.in/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "Suzuki e-ACCESS electric scooters",
+    "tag": "electric-scooters",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.suzukimotorcycle.co.in/product-details/e-access",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Synovus Bank",
+    "website": "https://synovus.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.synovus.com/personal/bank/checking-account/budget-checking/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Sysmex",
+    "website": "https://sysmex.co.jp/",
+    "sector": "Healthcare and life sciences",
+    "industry": "Medical equipment",
+    "offering": "Diagnostic equipment",
+    "tag": "1.0.0-pilot/health_diagnostic_equipment",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.sysmex.co.jp/en/"
+  },
+  {
+    "name": "Target",
+    "website": "https://www.target.com/careers",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.target.com/c/produce-grocery/-/N-u7fty",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Tata Tele Business Services",
+    "website": "https://tatatelebusiness.com/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.tatatelebusiness.com/data-services/smart-internet/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "TD Bank US",
+    "website": "https://td.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.td.com/us/en/personal-banking/checking-accounts/essential-banking/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Tech Mahindra",
+    "website": "https://techmahindra.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.techmahindra.com/services/application-services/"
+  },
+  {
+    "name": "Tencent Cloud",
+    "website": "https://tencentcloud.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://indonesia.tencentcloud.com/products/tchousep"
+  },
+  {
+    "name": "Teradata",
+    "website": "https://teradata.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.teradata.com/r/Teradata-VantageCloud-Enterprise/Welcome-to-VantageCloud-Enterprise"
+  },
+  {
+    "name": "The Professional Couriers",
+    "website": "https://tpcindia.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Parcel logistics",
+    "offering": "Domestic parcel delivery for businesses in India",
+    "tag": "in-domestic-business-parcel",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.tpcindia.com/domestic_sector.aspx",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "TiDB",
+    "website": "https://docs.pingcap.com/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.pingcap.com/tidbcloud/pg-vector-search/"
+  },
+  {
+    "name": "TigerData",
+    "website": "https://tigerdata.com/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.tigerdata.com/docs/learn/tutorials/hybrid-search"
+  },
+  {
+    "name": "Tikona",
+    "website": "https://tikona.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.tikona.in/business/ebb",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Timbl",
+    "website": "https://timbl.co.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.timbl.co.in/internet-leased-line-for-business",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Toll Group",
+    "website": "https://tollgroup.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.tollgroup.com/locations/emea/netherlands/ocean-freight"
+  },
+  {
+    "name": "Trader Joe's",
+    "website": "https://locations.traderjoes.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://locations.traderjoes.com/sc/greenville/751/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Transport Corporation of India",
+    "website": "https://tcil.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Freight forwarding and intermodal logistics",
+    "offering": "Cross-border freight logistics",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://tcil.com/services/"
+  },
+  {
+    "name": "TriNet",
+    "website": "https://trinet.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.trinet.com/solutions/hr-platform/hr"
+  },
+  {
+    "name": "Triple Play",
+    "website": "https://tripleplay.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.tripleplay.in/internet-leased-line-for-businesses",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Truist",
+    "website": "https://truist.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.truist.com/checking/truist-confidence-banking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Turbopuffer",
+    "website": "https://marketplace.turbopuffer.com/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://marketplace.turbopuffer.com/docs/vector"
+  },
+  {
+    "name": "TVS Motor Company",
+    "website": "https://tvsmotor.com/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "TVS iQube electric scooters",
+    "tag": "electric-scooters",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.tvsmotor.com/electric-scooters/tvs-iqube",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Typesense",
+    "website": "https://typesense.org/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://typesense.org/docs/27.0/api/search.html"
+  },
+  {
+    "name": "U.S. Bank",
+    "website": "https://usbank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.usbank.com/bank-accounts/checking-accounts/checkless-checking.html",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "UCO Bank",
+    "website": "https://ucobank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://ucobank.com/savings-account",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Ujjivan Small Finance Bank",
+    "website": "https://ujjivansfb.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.ujjivansfb.bank.in/personal/savings-account/regular-savings-account",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "UKG",
+    "website": "https://ukg.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.ukg.com/products/ukg-pro"
+  },
+  {
+    "name": "Ultraviolette Automotive",
+    "website": "https://ultraviolette.com/",
+    "sector": "Automotive",
+    "industry": "Electric two-wheelers",
+    "offering": "Ultraviolette F77 electric motorcycles",
+    "tag": "electric-motorcycles",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.ultraviolette.com/f77",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Union Bank of India",
+    "website": "https://unionbankofindia.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.unionbankofindia.bank.in/en/details/savings-bank-account-sbgen",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Unisys",
+    "website": "https://unisys.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.unisys.com/solutions/cai/application-development-transformation-management/"
+  },
+  {
+    "name": "United Airlines",
+    "website": "https://www.united.com/",
+    "sector": "Travel and aviation",
+    "industry": "Airlines",
+    "offering": "Passenger flights",
+    "tag": "1.0.0-pilot/travel_airline_operations",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.united.com/en/us/book-flight/united-reservations",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "UpCloud",
+    "website": "https://upcloud.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://upcloud.com/global/products/linux-cloud-servers/"
+  },
+  {
+    "name": "UPS",
+    "website": "https://ups.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.ups.com/us/en/supplychain/freight/ocean"
+  },
+  {
+    "name": "UST",
+    "website": "https://ust.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.ust.com/en/what-we-do/strategy-implementation-operations/custom-application-engineering"
+  },
+  {
+    "name": "Valley National Bank",
+    "website": "https://valley.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.valley.com/personal/banking/checking/journey-checking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Vast.ai",
+    "website": "https://vast.ai/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://vast.ai/article/how-much-does-it-cost-to-rent-a-gpu-in-the-cloud-live-pricing-guide"
+  },
+  {
+    "name": "Vercel",
+    "website": "https://vercel.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Web application deployment and hosting platform",
+    "tag": "web-application-hosting",
+    "customer_type": "B2B",
+    "evidence_url": "https://vercel.com/"
+  },
+  {
+    "name": "Verda",
+    "website": "https://verda.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://verda.com/gpu-instances"
+  },
+  {
+    "name": "Verifone",
+    "website": "https://verifone.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.verifone.com/verifone-payment-services/payment-gateway"
+  },
+  {
+    "name": "Vespa",
+    "website": "https://docs.vespa.ai/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.vespa.ai/en/querying/nearest-neighbor-search.html"
+  },
+  {
+    "name": "Virtusa",
+    "website": "https://virtusa.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.virtusa.com/services/engineer-automate/enterprise-platforms/sap-services/sap-application-management"
+  },
+  {
+    "name": "Voltage Park",
+    "website": "https://voltagepark.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://voltagepark.com/pricing?tier=on-demand"
+  },
+  {
+    "name": "VRL Logistics",
+    "website": "https://vrlgroup.in/",
+    "sector": "Logistics and transportation",
+    "industry": "Parcel logistics",
+    "offering": "Domestic parcel delivery for businesses in India",
+    "tag": "in-domestic-business-parcel",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.vrlgroup.in/Services?Service=All+India+Parcel+Service",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Vtiger",
+    "website": "https://vtiger.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.vtiger.com/"
+  },
+  {
+    "name": "Vultr",
+    "website": "https://vultr.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Cloud virtual servers",
+    "tag": "cloud-iaas",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.vultr.com/product-overviews/cloud-compute"
+  },
+  {
+    "name": "Walmart",
+    "website": "https://www.walmart.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.walmart.com/cp/fresh-produce/976793",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Washington Trust",
+    "website": "https://washtrust.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.washtrust.com/personal/checking-accounts",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Weaviate",
+    "website": "https://docs.weaviate.io/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.weaviate.io/weaviate"
+  },
+  {
+    "name": "Wegmans",
+    "website": "https://wegmans.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.wegmans.com/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Wells Fargo",
+    "website": "https://wellsfargo.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.wellsfargo.com/checking/clear-access-banking",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "West Monroe",
+    "website": "https://westmonroe.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.westmonroe.com/press-releases/douglas-rabeneck-joins-west-monroes-operations-excellence-practice"
+  },
+  {
+    "name": "Whole Foods Market",
+    "website": "https://wholefoodsmarket.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.wholefoodsmarket.com/alm/category?_encoding=UTF8&almBrandId=VUZHIFdob2xlIEZvb2Rz&node=6506977011&pf_rd_p=e16ea5e8-b9d3-4af3-9ed1-812cb5fd5e0b&pf_rd_r=XSQZD785JBMQ0C67EPRA",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Wipfli",
+    "website": "https://wipfli.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.wipfli.com/services/organizational-performance-consulting/operations"
+  },
+  {
+    "name": "Woodman's Markets",
+    "website": "https://woodmans-food.com/",
+    "sector": "Retail",
+    "industry": "Grocery retail",
+    "offering": "Retail grocery baskets with fresh produce in the United States",
+    "tag": "us-fresh-grocery-retail",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.woodmans-food.com/store-locations/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Workday",
+    "website": "https://workday.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Core HR and human capital management software",
+    "tag": "hcm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.workday.com/en-us/products/human-capital-management/overview.html"
+  },
+  {
+    "name": "World Phone Internet Services",
+    "website": "https://worldphone.in/",
+    "sector": "Telecommunications and media",
+    "industry": "Telecommunications",
+    "offering": "Dedicated internet and business broadband in India",
+    "tag": "business-broadband",
+    "customer_type": "B2B",
+    "evidence_url": "https://worldphone.in/internet-leased-line/",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Worldpay",
+    "website": "https://worldpay.com/",
+    "sector": "Fintech and payments",
+    "industry": "Payments",
+    "offering": "Online payment processing",
+    "tag": "payments",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.worldpay.com/en-GB/products/worldpay-ecommerce",
+    "geography": [
+      "GB"
+    ]
+  },
+  {
+    "name": "Xpressbees",
+    "website": "https://xpressbees.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Parcel logistics",
+    "offering": "Domestic parcel delivery for businesses in India",
+    "tag": "in-domestic-business-parcel",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.xpressbees.com/services/courier-services-in-bhubaneswar",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Yellowbrick Data",
+    "website": "https://yellowbrick.com/",
+    "sector": "Technology",
+    "industry": "Data platforms",
+    "offering": "Enterprise SQL data warehousing",
+    "tag": "data-warehouse",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.yellowbrick.com/6.9.3/getting_started/provisioning_data_warehouse.html"
+  },
+  {
+    "name": "YES BANK",
+    "website": "https://yes.bank.in/",
+    "sector": "Banking and financial services",
+    "industry": "Retail banking",
+    "offering": "Personal savings account in India",
+    "tag": "in-personal-savings",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.yes.bank.in/personal-banking/yes-individual/savings-account",
+    "geography": [
+      "IN"
+    ]
+  },
+  {
+    "name": "Yotta",
+    "website": "https://yotta.com/",
+    "sector": "Technology",
+    "industry": "Cloud infrastructure",
+    "offering": "Hosted GPU compute for AI and high-performance computing",
+    "tag": "hosted-gpu-compute",
+    "customer_type": "B2B",
+    "evidence_url": "https://yotta.com/shakticloud/Pricing.html"
+  },
+  {
+    "name": "Yugabyte",
+    "website": "https://docs.yugabyte.com/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.yugabyte.com/stable/additional-features/pg-extensions/extension-pgvector/"
+  },
+  {
+    "name": "Yusen Logistics",
+    "website": "https://yusen-logistics.com/",
+    "sector": "Logistics and transportation",
+    "industry": "Logistics",
+    "offering": "Freight forwarding",
+    "tag": "1.0.0-pilot/mobility_freight",
+    "customer_type": "B2B",
+    "evidence_url": "https://blogs.yvf.yusen-logistics.com/ca/ocean-freight-forwarding"
+  },
+  {
+    "name": "Zensar Technologies",
+    "website": "https://zensar.com/",
+    "sector": "IT services",
+    "industry": "IT services",
+    "offering": "Managed IT services and consulting",
+    "tag": "1.0.0-pilot/it_services_delivery",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.zensar.com/newsroom/press-releases/zensars-smart-application-development-and-maintenance-services-incorporate-artificial-intelligence"
+  },
+  {
+    "name": "Zilliz",
+    "website": "https://docs.zilliz.com/",
+    "sector": "Technology",
+    "industry": "Database and search software",
+    "offering": "Vector similarity search and retrieval",
+    "tag": "vector-similarity-search",
+    "customer_type": "B2B",
+    "evidence_url": "https://docs.zilliz.com/docs/migrate-from-milvus"
+  },
+  {
+    "name": "Zions Bank",
+    "website": "https://zionsbank.com/",
+    "sector": "Banking and financial services",
+    "industry": "Banking",
+    "offering": "US personal checking accounts",
+    "tag": "us-personal-checking",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.zionsbank.com/personal/personal-checking/onbudget-banking/",
+    "geography": [
+      "US"
+    ]
+  },
+  {
+    "name": "Zoho",
+    "website": "https://zoho.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Sales pipeline and opportunity management CRM",
+    "tag": "sales-pipeline-crm",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.zoho.com/crm/cx-platform/features/sales.html"
+  },
+  {
+    "name": "Zoner",
+    "website": "https://zoner.com/",
+    "sector": "Technology",
+    "industry": "Creative software",
+    "offering": "Photography and raster-image editing software",
+    "tag": "raster-photo-editing",
+    "customer_type": "B2C",
+    "evidence_url": "https://www.zoner.com/functions"
+  },
+  {
+    "name": "ZS Associates",
+    "website": "https://zs.com/",
+    "sector": "Professional services",
+    "industry": "Management consulting",
+    "offering": "Business operations transformation and performance improvement consulting",
+    "tag": "operations-performance-consulting",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.zs.com/capabilities/supply-chain-and-manufacturing"
+  },
+  {
+    "name": "Zscaler",
+    "website": "https://www.zscaler.com/",
+    "sector": "Technology",
+    "industry": "Cybersecurity",
+    "offering": "Zero trust private application access",
+    "tag": "zero-trust-network-access",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.zscaler.com/products-and-solutions/zscaler-private-access"
+  },
+  {
+    "name": "Zuora",
+    "website": "https://www.zuora.com/",
+    "sector": "Technology",
+    "industry": "Business software",
+    "offering": "Subscription billing and monetization software",
+    "tag": "subscription-billing",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.zuora.com/"
+  },
+  {
+    "name": "Anthropic",
+    "website": "https://www.anthropic.com/",
+    "sector": "Technology",
+    "industry": "AI platforms",
+    "offering": "Enterprise generative language model platform",
+    "tag": "enterprise-llm-platform",
+    "customer_type": "B2B",
+    "evidence_url": "https://www-cdn.anthropic.com/files/4zrzovbb/website/34783bca828d7fa331f515ced26f1c9232151b2c.pdf",
+    "original_evidence_url": "https://claude.com/platform/api",
+    "additional_profiles": [
+      {
+        "name": "Anthropic",
+        "website": "https://www.anthropic.com/",
+        "sector": "Technology",
+        "industry": "AI platforms",
+        "offering": "Enterprise generative language model platform",
+        "tag": "enterprise-llm-platform",
+        "customer_type": "B2B",
+        "evidence_url": "https://claude.com/platform/api"
+      }
+    ]
+  },
+  {
+    "name": "Netskope",
+    "website": "https://www.netskope.com/",
+    "sector": "Technology",
+    "industry": "Cybersecurity",
+    "offering": "Netskope One Private Access",
+    "tag": "zero-trust-network-access",
+    "customer_type": "B2B",
+    "evidence_url": "https://www.netskope.com/products/private-access",
+    "buyer_segments": [
+      "organizations operating private applications"
+    ],
+    "use_cases": [
+      "VPN replacement",
+      "device posture checks"
+    ],
+    "geography": []
+  },
+  {
+    "name": "Teamwork.com",
+    "website": "https://www.teamwork.com/",
+    "sector": "Technology",
+    "industry": "Enterprise software",
+    "offering": "Teamwork client project management",
+    "tag": "work-management",
+    "customer_type": "B2B",
+    "evidence_url": "https://support.teamwork.com/projects/getting-started/manage-client-work-pipeline-to-project",
+    "buyer_segments": [
+      "client-facing service teams"
+    ],
+    "use_cases": [
+      "project delivery",
+      "resource planning",
+      "client work coordination"
+    ],
+    "geography": []
+  }
+]

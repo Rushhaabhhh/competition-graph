@@ -1,0 +1,25 @@
+target,scope_kind,scope_id,candidate,source_url
+Microsoft,company,,Amazon Web Services,https://docs.aws.amazon.com/sap/latest/general/sap-hana-aws-ec2.html
+Microsoft,company,,Google Cloud,https://docs.cloud.google.com/sap/docs/sap-hana-planning-guide
+Microsoft,company,,Apple,https://support.apple.com/en-us/109033
+Microsoft,company,,Salesforce,https://www.salesforce.com/sales/cloud/
+Microsoft,company,,ServiceNow,https://www.servicenow.com/docs/r/customer-relationship-management/crm-product-portfolio.html
+Microsoft,company,,SAP,https://www.sap.com/uk/products/crm/sales-cloud.html
+Microsoft,company,,CrowdStrike,https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/
+Microsoft,company,,Palo Alto Networks,https://www.paloaltonetworks.com/cortex/cortex-xdr
+Microsoft,product,microsoft-teams,Slack,https://slack.com/features/channels
+Microsoft,product,microsoft-teams,Zoom,https://www.zoom.com/en/products/virtual-meetings/
+Microsoft,product,microsoft-teams,Google Workspace,https://workspace.google.com/products/meet/
+Microsoft,product,microsoft-teams,Cisco Webex,https://www.webex.com/video-conferencing.html
+Microsoft,product,microsoft-entra-id,Okta,https://www.okta.com/products/single-sign-on/
+Microsoft,product,microsoft-entra-id,Ping Identity,https://docs.pingidentity.com/pingone/introduction_to_pingone/p1_introduction.html
+MongoDB,company,,IBM,https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm
+MongoDB,company,,Oracle,https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm
+MongoDB,company,,Microsoft,https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm
+MongoDB,company,,Amazon Web Services,https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm
+MongoDB,company,,Google Cloud,https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm
+MongoDB,company,,Couchbase,https://www.couchbase.com/products/server/
+MongoDB,product,mongodb-enterprise-advanced,Couchbase,https://www.couchbase.com/products/server/
+MongoDB,feature,vector-similarity-search,Pinecone,https://www.pinecone.io/product/
+MongoDB,feature,vector-similarity-search,Qdrant,https://qdrant.tech/documentation/cloud/
+MongoDB,feature,vector-similarity-search,Weaviate,https://docs.weaviate.io/weaviate

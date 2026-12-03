@@ -1,0 +1,179 @@
+{
+ "Adobe": [
+  [
+   "Canva",
+   "Affinity"
+  ],
+  [
+   "Figma"
+  ],
+  [
+   "Microsoft"
+  ],
+  [
+   "Salesforce"
+  ],
+  [
+   "Apple"
+  ],
+  [
+   "Google",
+   "Google Cloud",
+   "Google Workspace",
+   "Alphabet"
+  ],
+  [
+   "Oracle"
+  ],
+  [
+   "Blackmagic Design",
+   "DaVinci Resolve"
+  ],
+  [
+   "Corel",
+   "Alludo"
+  ],
+  [
+   "Autodesk"
+  ],
+  [
+   "Sketch"
+  ],
+  [
+   "Blender"
+  ],
+  [
+   "GIMP"
+  ],
+  [
+   "Inkscape"
+  ],
+  [
+   "Photopea"
+  ],
+  [
+   "Krita"
+  ],
+  [
+   "Procreate"
+  ],
+  [
+   "ByteDance",
+   "CapCut"
+  ],
+  [
+   "DocuSign",
+   "Docusign"
+  ],
+  [
+   "Foxit"
+  ],
+  [
+   "Nitro"
+  ],
+  [
+   "HubSpot"
+  ],
+  [
+   "Sitecore"
+  ],
+  [
+   "Shopify"
+  ],
+  [
+   "OpenText"
+  ]
+ ],
+ "NVIDIA": [
+  [
+   "AMD",
+   "Advanced Micro Devices"
+  ],
+  [
+   "Intel"
+  ],
+  [
+   "Huawei",
+   "Huawei Cloud"
+  ],
+  [
+   "Qualcomm"
+  ],
+  [
+   "Moore Threads"
+  ],
+  [
+   "Alphabet",
+   "Google",
+   "Google Cloud"
+  ],
+  [
+   "Amazon",
+   "Amazon Web Services",
+   "AWS"
+  ],
+  [
+   "Microsoft"
+  ],
+  [
+   "Meta",
+   "Meta Platforms"
+  ],
+  [
+   "Alibaba",
+   "Alibaba Cloud"
+  ],
+  [
+   "Baidu"
+  ],
+  [
+   "Apple"
+  ],
+  [
+   "Broadcom"
+  ],
+  [
+   "Marvell",
+   "Marvell Technology"
+  ],
+  [
+   "Arm",
+   "Arm Holdings"
+  ],
+  [
+   "Cisco",
+   "Cisco Systems"
+  ],
+  [
+   "Arista Networks",
+   "Arista"
+  ],
+  [
+   "Hewlett Packard Enterprise",
+   "HPE"
+  ],
+  [
+   "Astera Labs"
+  ],
+  [
+   "Cerebras",
+   "Cerebras Systems"
+  ],
+  [
+   "Mobileye"
+  ],
+  [
+   "NXP",
+   "NXP Semiconductors"
+  ],
+  [
+   "Texas Instruments"
+  ],
+  [
+   "Ambarella"
+  ],
+  [
+   "Horizon Robotics"
+  ]
+ ]
+}

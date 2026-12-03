@@ -1,0 +1,22 @@
+[project]
+name = "compete"
+version = "1.0.0"
+description = "Find a company's top competitors: enrichment, dynamic bucketing, discovery, verification, scoring and ranking."
+requires-python = ">=3.9"
+dependencies = []  # the core runs on the Python standard library
+
+[project.optional-dependencies]
+semantic = ["onnxruntime>=1.17", "tokenizers>=0.15", "numpy>=1.24"]
+anthropic = ["anthropic"]
+
+[project.scripts]
+compete = "compete.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["compete*"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 140
+src = ["."]
+extend-exclude = ["archive", ".venv"]

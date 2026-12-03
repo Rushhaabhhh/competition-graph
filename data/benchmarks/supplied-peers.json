@@ -1,0 +1,341 @@
+{
+  "Adobe": [
+    [
+      "Canva",
+      "Affinity"
+    ],
+    [
+      "Figma"
+    ],
+    [
+      "Blackmagic Design",
+      "DaVinci Resolve"
+    ],
+    [
+      "Apple"
+    ],
+    [
+      "Corel",
+      "CorelDRAW"
+    ],
+    [
+      "Autodesk"
+    ],
+    [
+      "Photopea"
+    ],
+    [
+      "GIMP"
+    ],
+    [
+      "Inkscape"
+    ],
+    [
+      "Pixlr"
+    ],
+    [
+      "Runway"
+    ],
+    [
+      "Foxit"
+    ],
+    [
+      "Nitro"
+    ],
+    [
+      "DocuSign"
+    ],
+    [
+      "ABBYY"
+    ],
+    [
+      "Tungsten Automation",
+      "Kofax"
+    ],
+    [
+      "PDFgear"
+    ],
+    [
+      "Salesforce"
+    ],
+    [
+      "HubSpot"
+    ],
+    [
+      "Oracle"
+    ],
+    [
+      "Shopify"
+    ],
+    [
+      "SAP"
+    ],
+    [
+      "Amplitude"
+    ],
+    [
+      "Mixpanel"
+    ]
+  ],
+  "MongoDB": [
+    [
+      "Amazon",
+      "AWS",
+      "Amazon Web Services",
+      "Amazon DynamoDB",
+      "Amazon DocumentDB"
+    ],
+    [
+      "Microsoft",
+      "Azure Cosmos DB",
+      "Microsoft SQL Server"
+    ],
+    [
+      "Google",
+      "Google Cloud",
+      "Google Cloud Firestore"
+    ],
+    [
+      "Couchbase"
+    ],
+    [
+      "DataStax",
+      "Apache Cassandra"
+    ],
+    [
+      "IBM",
+      "IBM Cloudant",
+      "Apache CouchDB"
+    ],
+    [
+      "Oracle",
+      "Oracle NoSQL Database",
+      "Oracle Database"
+    ],
+    [
+      "FerretDB"
+    ],
+    [
+      "RavenDB"
+    ],
+    [
+      "ArangoDB",
+      "Arango"
+    ],
+    [
+      "SurrealDB"
+    ],
+    [
+      "OrientDB"
+    ],
+    [
+      "MarkLogic",
+      "Progress Software"
+    ],
+    [
+      "Fauna"
+    ],
+    [
+      "PostgreSQL",
+      "Supabase",
+      "Neon"
+    ],
+    [
+      "MySQL",
+      "PlanetScale"
+    ],
+    [
+      "CockroachDB"
+    ],
+    [
+      "TiDB",
+      "PingCAP"
+    ],
+    [
+      "SingleStore"
+    ],
+    [
+      "Redis"
+    ],
+    [
+      "Elastic",
+      "Elasticsearch"
+    ],
+    [
+      "Neo4j"
+    ]
+  ],
+  "Microsoft": [
+    [
+      "Amazon",
+      "AWS",
+      "Amazon Web Services"
+    ],
+    [
+      "Google",
+      "Alphabet",
+      "Google Cloud",
+      "Google Search",
+      "Google Workspace"
+    ],
+    [
+      "Oracle"
+    ],
+    [
+      "IBM"
+    ],
+    [
+      "Alibaba Group",
+      "Alibaba Cloud"
+    ],
+    [
+      "Tencent",
+      "Tencent Cloud"
+    ],
+    [
+      "Salesforce",
+      "Slack"
+    ],
+    [
+      "Zoom"
+    ],
+    [
+      "Cisco Systems",
+      "Cisco Webex",
+      "Cisco"
+    ],
+    [
+      "Zoho"
+    ],
+    [
+      "Atlassian"
+    ],
+    [
+      "Asana"
+    ],
+    [
+      "SAP"
+    ],
+    [
+      "ServiceNow"
+    ],
+    [
+      "Workday"
+    ],
+    [
+      "Adobe"
+    ],
+    [
+      "OpenAI",
+      "ChatGPT"
+    ],
+    [
+      "Anthropic",
+      "Claude"
+    ],
+    [
+      "Apple"
+    ],
+    [
+      "Sony Group",
+      "Sony Interactive Entertainment"
+    ],
+    [
+      "Nintendo"
+    ],
+    [
+      "HP",
+      "HP Inc",
+      "Dell Technologies"
+    ]
+  ],
+  "Tata Consultancy Services": [
+    [
+      "Accenture"
+    ],
+    [
+      "Infosys"
+    ],
+    [
+      "Wipro"
+    ],
+    [
+      "HCLTech",
+      "HCL Technologies"
+    ],
+    [
+      "Cognizant"
+    ],
+    [
+      "Capgemini"
+    ],
+    [
+      "IBM"
+    ],
+    [
+      "Tech Mahindra"
+    ],
+    [
+      "LTIMindtree",
+      "LTI",
+      "Mindtree"
+    ],
+    [
+      "Deloitte"
+    ],
+    [
+      "NTT DATA"
+    ],
+    [
+      "DXC Technology",
+      "DXC"
+    ],
+    [
+      "Genpact"
+    ],
+    [
+      "Mphasis"
+    ],
+    [
+      "Hexaware Technologies",
+      "Hexaware"
+    ],
+    [
+      "Zensar Technologies",
+      "Zensar"
+    ],
+    [
+      "EY",
+      "Ernst & Young"
+    ],
+    [
+      "PwC",
+      "PricewaterhouseCoopers"
+    ],
+    [
+      "SAP"
+    ],
+    [
+      "Virtusa"
+    ],
+    [
+      "Perficient"
+    ],
+    [
+      "SoftServe"
+    ],
+    [
+      "LG CNS"
+    ],
+    [
+      "Cisco Systems",
+      "Cisco"
+    ],
+    [
+      "HP",
+      "HP Inc",
+      "HPE",
+      "Hewlett Packard Enterprise"
+    ]
+  ]
+}
