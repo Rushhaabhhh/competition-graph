@@ -1,7 +1,8 @@
 import unittest
 
+from compete.core import text
 from compete.indexing import buckets
-from compete.search import verify
+from compete.search import verify, web
 from compete.search.pipeline import Engine
 from compete.integrations.providers import ProviderError
 from tests import fixtures
@@ -193,12 +194,61 @@ class OnlinePipelineTests(unittest.TestCase):
         self.assertTrue(any(n.startswith("web") for n in row["nominated_by"]))
         self.assertEqual(row["status"], "verified")
 
+    def test_repeated_feature_headings_do_not_become_competitors(self):
+        pages = [
+            {"url": f"https://{publisher}.example/alternatives", "title": "PixelForge alternatives",
+             "text": "## Page-Level Tracking\nTrack online photo edits and reuse your image layers.\n"
+                     "## RasterPro\nGreat for RAW.\n## SnapEdit\nOnline editor."}
+            for publisher in ("reviewer", "roundup")
+        ]
+        engine = self.engine(search=fixtures.FakeSearch(pages))
+        report = engine.search("PixelForge", fresh=True)
+        self.assertNotIn("Page-Level Tracking", {r["name"] for r in report["pool"]})
+        self.assertIn("RasterPro", {r["name"] for r in report["results"]})
+        cached = self.store.get("nominations", text.name_key("PixelForge"))
+        self.assertFalse(any("Page-Level Tracking" in page["names"] for page in cached))
+
+    def test_cached_leads_need_company_identity_before_being_ranked(self):
+        cases = (
+            ("Page-Level Tracking", None, None),
+            ("Technology", "technologyreview.example", "MIT Technology Review"),
+            ("Lumina Photo", "luminaphoto.example", "Lumina Photo | Photo editing"),
+        )
+        description = "Online photo editing software with layers, masks, RAW retouching and image editing tools."
+        for name, domain, title in cases:
+            candidate_id = text.name_key(name)
+            self.store.upsert_company({"id": candidate_id, "name": name, "domain": domain, "status": "discovered"})
+            self.store.add_offering(candidate_id, {"name": name, "description": description, "source_tier": 3,
+                                                  "source_url": "https://reviews.example/alternatives"})
+            if title:
+                self.store.save_page(f"https://{domain}/", candidate_id, 200, title, description, "test")
+        self.store.put("nominations", "pixelforge", [
+            {"url": f"https://{publisher}.example/alternatives", "names": [name for name, _, _ in cases]}
+            for publisher in ("reviews", "guide")
+        ])
+
+        engine = Engine(self.store, self.config, online=False)
+        report = engine.search("PixelForge", fresh=True)
+        results = {row["name"] for row in report["results"]}
+        self.assertNotIn("Page-Level Tracking", results)
+        self.assertNotIn("Technology", results)
+        self.assertIn("Lumina Photo", results)
+        self.assertIn({"id": "technology", "name": "Technology", "reason": "identity_unresolved"}, report["dropped"])
+        self.assertEqual(engine.peek("PixelForge")["results"], report["results"])
+
 
 class VerifierUnitTests(unittest.TestCase):
     def test_identity_gate(self):
         a = {"id": "a", "name_key": "acme", "group_id": "acme.com", "domain": "acme.com", "fields": {}}
         self.assertEqual(verify.identity_gate(a, {"id": "b", "name_key": "acme cloud", "group_id": "acme.com", "domain": "acme.com", "fields": {}}), "same_group")
         self.assertIsNone(verify.identity_gate(a, {"id": "c", "name_key": "other", "group_id": "o.com", "domain": "o.com", "fields": {}}))
+
+    def test_first_party_homepage_brand(self):
+        self.assertFalse(web.homepage_names_entity("Technology", "https://technologyreview.example/", "MIT Technology Review"))
+        self.assertFalse(web.homepage_names_entity("Page-Level Tracking", "https://metrics.example/tracking", "Page-Level Tracking"))
+        self.assertFalse(web.homepage_names_entity("Lumina Photo", "https://quora.com/", "Lumina Photo"))
+        self.assertTrue(web.homepage_names_entity("Lumina Photo", "https://luminaphoto.example/", "LuminaPhoto | Photo editing"))
+        self.assertTrue(web.homepage_names_entity("Lumina Photo", "https://lumina.example/", "Photo editing | Lumina Photo"))
 
 
 if __name__ == "__main__":

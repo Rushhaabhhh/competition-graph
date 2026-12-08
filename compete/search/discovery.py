@@ -13,7 +13,7 @@ from collections import defaultdict
 
 from ..indexing import buckets
 from ..core import text
-from . import web
+from . import verify, web
 from ..config import fingerprint
 from ..integrations.providers import ProviderError, as_object
 from ..core.vectors import cosine, normalize, support
@@ -47,11 +47,11 @@ def plausible_name(name):
 
 
 def _adopt_domain(store, company_id, domain):
-    """A known company without a website adopts one a nominator supplied, if unclaimed."""
+    """Keep an unclaimed website lead for a provisional company."""
     if not domain:
         return
     company = store.company(company_id)
-    if company and not company.get("domain") and not store.by_alias("domain:" + domain):
+    if company and company.get("status") == "discovered" and not company.get("domain") and not store.by_alias("domain:" + domain):
         store.update_company(company_id, domain=domain)
         store.add_alias("domain:" + domain, company_id, "domain")
 
@@ -76,10 +76,8 @@ def resolve(ctx, name, website=None, note=None, source="discovery"):
     if not name:
         return None
     domain = text.root_domain(website) if website else None
-    if domain:
-        found = store.by_alias("domain:" + domain)
-        if found:
-            return found[0]
+    if web.is_publisher(domain):
+        domain = website = None
     key = text.name_key(name)
     if not key:
         return None
@@ -92,6 +90,10 @@ def resolve(ctx, name, website=None, note=None, source="discovery"):
             chosen = max(rows.values(), key=lambda c: (c.get("domain") == domain, c.get("employees") or 0, c.get("quality") == "A"))["id"]
         _adopt_domain(store, chosen, domain)
         return chosen
+    if domain and store.by_alias("domain:" + domain):
+        # A third-party link to an established site does not make its anchor text
+        # a company alias. Keep resolving the name without the conflicting domain.
+        domain = website = None
     # "Cerebras" when "Cerebras Systems" is known (and the reverse, below).
     longer = [c for k, c in store.by_name_prefix(key) if k.startswith(key + " ")]
     if len(set(longer)) == 1:
@@ -537,7 +539,11 @@ def web_channel(ctx, target, offerings):
                 page = next(p for p in pending if p["url"] == url)
                 ctx.store.put("page_names", fingerprint([name, url, page["text"][:12000]]), names_found, ctx.config["ttl_days"]["search"] * 86400)
                 read_cache[url] = names_found
-    read_results = [read_cache.get(page["url"]) or [] for page in readable]
+    read_results = [
+        [entry for entry in read_cache.get(page["url"]) or []
+         if web.names_entity(entry["name"], entry.get("description"))]
+        for page in readable
+    ]
     for page, found in zip(readable, read_results):
         if not found:
             found = web.entries(page, exclude)
@@ -549,8 +555,8 @@ def web_channel(ctx, target, offerings):
             if entry.get("website") and not names[key]["entry"].get("website"):
                 names[key]["entry"] = entry
             titles[page["url"]] = page.get("title")
-    # A parsed name becomes a candidate only if it is a known company, links to its own
-    # site, or is named by two independent publishers (filters headings like "Major").
+    # Agreement between publishers can justify looking up a lead's site. It cannot
+    # establish the lead's identity.
     for key, item in names.items():
         entry = item["entry"]
         domains = {text.root_domain(u) for u in item["pages"]}
@@ -563,6 +569,7 @@ def web_channel(ctx, target, offerings):
         mentions[company_id].update(item["pages"])
     _attach_web_evidence(ctx, mentions)
     _find_websites(ctx, mentions)
+    mentions = {cid: pages for cid, pages in mentions.items() if verify.can_resolve_identity(ctx.store.company(cid))}
     # Cache readable comparison pages as nominations for later offline searches.
     if mentions:
         cached = ctx.store.get("nominations", text.name_key(name)) or []
@@ -627,13 +634,12 @@ def _find_websites(ctx, mentions):
     with ThreadPoolExecutor(max_workers=conf["web_workers"]) as pool:
         found = list(pool.map(lookup, sorted(pending)[: conf["website_lookups"]]))
     for company_id, name, rows in found:
-        key = text.name_key(name).replace(" ", "")
         for row in rows:
             domain = text.root_domain(row.get("url"))
-            if domain and not web.is_publisher(domain) and key[:6] and key[:6] in domain.replace("-", "").replace(".", ""):
+            if domain and web.homepage_names_entity(name, row["url"], row.get("title")):
                 existing = ctx.store.by_alias("domain:" + domain)
                 if existing and existing[0] != company_id:
-                    break
+                    continue
                 ctx.store.update_company(company_id, domain=domain, group_id=domain)
                 ctx.store.add_alias("domain:" + domain, company_id, "domain")
                 ctx.created.add(company_id)
@@ -683,6 +689,8 @@ def build_pool(ctx, target, offerings):
             if not company or entry["id"] in excluded:
                 continue
             if group and company.get("group_id") == group:
+                continue
+            if not verify.can_resolve_identity(company):
                 continue
             result.append(entry)
         return result

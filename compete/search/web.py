@@ -7,6 +7,7 @@ entries generically. Names are leads; descriptions are third-party text (tier 3)
 """
 
 import re
+from urllib.parse import urlsplit
 
 from ..core import text
 
@@ -34,6 +35,28 @@ _COMPARISON = re.compile(r"\b(?:alternatives?|competitors?|vs\.?|versus|compared
 
 def is_publisher(domain):
     return bool(domain) and any(domain == site or domain.endswith("." + site) for site in NON_COMPANY_SITES)
+
+
+def names_entity(name, value):
+    """Check for the full normalized name at word boundaries."""
+    key = text.name_key(name)
+    words = text.name_key(re.sub(r"[()]", " ", text.clean(value)))
+    keys = {key, key.replace(" ", "")} if len(key) >= 5 else {key}
+    return any(key and f" {key} " in f" {words} " for key in keys)
+
+
+def homepage_names_entity(name, url, title):
+    """Check a home page for its site brand, excluding incidental title mentions."""
+    domain = text.root_domain(url)
+    if not domain or is_publisher(domain) or urlsplit(url).path not in ("", "/"):
+        return False
+    key = text.name_key(name)
+    if not key or not names_entity(name, title):
+        return False
+    if domain.split(".")[0].replace("-", "") == key.replace(" ", ""):
+        return True
+    brand_parts = re.split(r"\s+[–—-]\s+|\s*\|\s*|:\s+", title)
+    return any(text.name_key(part) == key for part in brand_parts)
 
 
 def _clean_name(raw):

@@ -165,11 +165,11 @@ tiny profiles that both say "enterprise" from looking identical.
 
 ## 3. Buckets (dynamic categories)
 
-| Kind | Built from | Use |
-| --- | --- | --- |
-| `industry:<label>` | Every industry or offering-tag label in the data | Industry channel (buckets ≤5,000 members) |
-| `cluster:<i>` and `cluster:<i>.<j>` | Two-level spherical k-means on company vectors | Vector channel; cluster labels |
-| `learned:<cluster or industry>` | Verified and probable competitors written back after each search | Learned channel (retrieval only) |
+| Kind                                | Built from                                                       | Use                                       |
+| ----------------------------------- | ---------------------------------------------------------------- | ----------------------------------------- |
+| `industry:<label>`                  | Every industry or offering-tag label in the data                 | Industry channel (buckets ≤5,000 members) |
+| `cluster:<i>` and `cluster:<i>.<j>` | Two-level spherical k-means on company vectors                   | Vector channel; cluster labels            |
+| `learned:<cluster or industry>`     | Verified and probable competitors written back after each search | Learned channel (retrieval only)          |
 
 **Clustering** (`indexing/buckets.py`):
 

@@ -32,18 +32,18 @@ The candidate is **dropped** if its id is the target's, or it shares the target'
 Roles come from [labels §1.1](labels-and-features.md#11-business-role). Compatibility is set in
 `config.roles.compatible`:
 
-| Target role | Compatible candidate roles |
-| --- | --- |
-| vendor | vendor, marketplace, services (partial) |
-| services | services, vendor (partial) |
-| marketplace | marketplace, vendor (partial) |
-| job_board | job_board, staffing |
-| publisher | publisher, review_directory |
-| education, investor, association | the same role |
+| Target role                      | Compatible candidate roles              |
+| -------------------------------- | --------------------------------------- |
+| vendor                           | vendor, marketplace, services (partial) |
+| services                         | services, vendor (partial)              |
+| marketplace                      | marketplace, vendor (partial)           |
+| job_board                        | job_board, staffing                     |
+| publisher                        | publisher, review_directory             |
+| education, investor, association | the same role                           |
 
 How the gate resolves:
 
-- **Incompatible + both confident** (`role_score ≥ 2.0`): rejected as `role_mismatch`, with
+- **Incompatible + both confident** (`role_score ≥ 2.0`) : rejected as `role_mismatch`, with
   both role quotes. This is the design-job-board case.
 - **Role from third-party text only:** never rejects (treated as unknown).
 - **Semantic override:** an incompatible but *weakly* evidenced role (`role_score < 4.0`)

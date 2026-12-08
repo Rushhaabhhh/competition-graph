@@ -204,7 +204,8 @@ class Engine:
         jobs = []
         for entry in shortlist:
             company = companies[entry["id"]]
-            thin = company.get("enriched_at") is None or company.get("quality") == "C"
+            needs_identity = self.online and self.providers.crawl and not verify.resolved_identity(self.store, company)
+            thin = company.get("enriched_at") is None or company.get("quality") == "C" or needs_identity
             if thin or entry["id"] in ctx.created:
                 crawl = self.online and len([j for j in jobs if j[1]]) < conf["evidence_fetch_limit"] and bool(company.get("domain"))
                 jobs.append((entry["id"], crawl))
@@ -239,6 +240,9 @@ class Engine:
         for position, entry in enumerate(shortlist):
             candidate = companies.get(entry["id"])
             if not candidate:
+                continue
+            if not verify.resolved_identity(self.store, candidate):
+                dropped.append({"id": candidate["id"], "name": candidate["name"], "reason": "identity_unresolved"})
                 continue
             cand_vecs = vectors.get(entry["id"], ({}, []))
             use_judge = judge_ok and position < conf["judge_limit"]

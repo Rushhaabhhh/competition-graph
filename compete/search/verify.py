@@ -17,6 +17,7 @@ import json
 import re
 
 from ..core import text
+from . import web
 from ..integrations.providers import ProviderError, as_object
 from ..core.vectors import display, shared_terms, support
 
@@ -40,6 +41,26 @@ def identity_gate(target, candidate):
     if candidate["name_key"] in affiliated or target["name_key"] in affiliated:
         return "affiliated"
     return None
+
+
+def can_resolve_identity(candidate):
+    """Directory entities can compete with sparse data; discoveries need a site to check."""
+    domain = candidate.get("domain")
+    return candidate.get("status") != "discovered" or bool(domain and not web.is_publisher(domain))
+
+
+def resolved_identity(store, candidate):
+    """Require a discovered name to be corroborated by the brand on its own homepage."""
+    if candidate.get("status") != "discovered":
+        return True
+    if not can_resolve_identity(candidate):
+        return False
+    domain = candidate["domain"]
+    return any(
+        text.root_domain(page["url"]) == domain
+        and web.homepage_names_entity(candidate["name"], page["url"], page["title"])
+        for page in store.pages_for(candidate["id"])
+    )
 
 
 def role_gate(target, candidate, config):
